@@ -309,12 +309,81 @@ def load_annotations(path: str | Path, *, expected_clip_id: str | None = None) -
     return ClipAnnotations(1, clip_id, tuple(frames), tuple(events))
 
 
-def validate_dataset(path: str | Path) -> DatasetManifest:
-    manifest = load_manifest(path, require_files=True)
-    for clip in manifest.clips:
-        load_annotations(clip.annotations, expected_clip_id=clip.id)
-        if clip.telemetry is not None:
-            from deadlineai.telemetry import load_telemetry
+def derive_hazard_events(annotations: ClipAnnotations) -> tuple[HazardEvent, ...]:
+    """Return declared events or derive them from annotated event IDs/transitions."""
+    if annotations.events:
+        return annotations.events
 
-            load_telemetry(clip.telemetry)
-    return manifest
+    grouped: dict[str, list[FrameAnnotation]] = {}
+    for frame in annotations.frames:
+        if frame.event_id:
+            grouped.setdefault(frame.event_id, []).append(frame)
+
+    events: list[HazardEvent] = []
+    for event_id in sorted(grouped):
+        frames = grouped[event_id]
+        frame_indices = [item.frame_index for item in frames if item.frame_index is not None]
+        timestamps = [item.timestamp_ms for item in frames if item.timestamp_ms is not None]
+        expected = next(
+            (item.expected_action for item in frames if item.expected_action is not None),
+            None,
+        )
+        events.append(
+            HazardEvent(
+                id=event_id,
+                start_frame=min(frame_indices) if frame_indices else None,
+                end_frame=max(frame_indices) if frame_indices else None,
+                start_timestamp_ms=min(timestamps) if timestamps else None,
+                end_timestamp_ms=max(timestamps) if timestamps else None,
+                expected_action=expected or Action.STOP,
+            )
+        )
+    if events:
+        return tuple(events)
+
+    ordered_frames = sorted(
+        annotations.frames,
+        key=lambda item: (
+            item.frame_index if item.frame_index is not None else float("inf"),
+            item.timestamp_ms if item.timestamp_ms is not None else float("inf"),
+        ),
+    )
+    open_frame: FrameAnnotation | None = None
+    transition_number = 0
+    for frame in ordered_frames:
+        if frame.hazard_start and open_frame is None:
+            open_frame = frame
+        if frame.hazard_end and open_frame is not None:
+            transition_number += 1
+            events.append(
+                HazardEvent(
+                    id=f"derived-transition-{transition_number:03d}",
+                    start_frame=open_frame.frame_index,
+                    end_frame=frame.frame_index,
+                    start_timestamp_ms=open_frame.timestamp_ms,
+                    end_timestamp_ms=frame.timestamp_ms,
+                    expected_action=open_frame.expected_action or Action.STOP,
+                )
+            )
+            open_frame = None
+    if open_frame is not None and ordered_frames:
+        last_frame = ordered_frames[-1]
+        transition_number += 1
+        events.append(
+            HazardEvent(
+                id=f"derived-transition-{transition_number:03d}",
+                start_frame=open_frame.frame_index,
+                end_frame=last_frame.frame_index,
+                start_timestamp_ms=open_frame.timestamp_ms,
+                end_timestamp_ms=last_frame.timestamp_ms,
+                expected_action=open_frame.expected_action or Action.STOP,
+            )
+        )
+    return tuple(events)
+
+
+def validate_dataset(path: str | Path) -> DatasetManifest:
+    # Lazy import avoids a module cycle while preserving the Phase 1 public function.
+    from deadlineai.dataset_tools import validate_dataset_files
+
+    return validate_dataset_files(path).manifest

@@ -38,6 +38,7 @@ def test_environment_command_outputs_json(capsys):
         ["benchmark", "--runs", "0"],
         ["benchmark", "--cpu-threads", "0"],
         ["benchmark", "--confidence-threshold", "1.1"],
+        ["benchmark", "--iou-threshold", "1.1"],
         ["benchmark", "--backend", "unknown"],
     ],
 )

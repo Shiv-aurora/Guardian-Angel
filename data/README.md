@@ -5,7 +5,8 @@ outputs as benchmark evidence.
 
 ## Manifest
 
-Create `data/manifest.json` (or pass another path to `--manifest`):
+The externally supplied working dataset will use `data/warehouse-v1/manifest.json`. The following is
+a **FORMAT EXAMPLE only**, not a real manifest or a claim that any clip exists:
 
 ```json
 {
@@ -14,10 +15,10 @@ Create `data/manifest.json` (or pass another path to `--manifest`):
   "dataset_version": "1.0.0",
   "clips": [
     {
-      "id": "clip_001",
-      "video": "clips/clip_001.mp4",
-      "telemetry": "telemetry/clip_001.jsonl",
-      "annotations": "annotations/clip_001.json"
+      "id": "<clip-id>",
+      "video": "clips/<video-file>",
+      "telemetry": "telemetry/<telemetry-file>",
+      "annotations": "annotations/<annotation-file>"
     }
   ]
 }
@@ -84,9 +85,20 @@ video frame with the latest telemetry sample at or before the frame timestamp.
 ## Validation
 
 ```bash
-deadlineai validate-dataset --manifest data/manifest.json
+deadlineai dataset validate --manifest data/warehouse-v1/manifest.json
 ```
 
-Validation checks structure and referenced files. It does not assert that labels are scientifically
-correct; dataset provenance and labeling methodology must be documented separately.
+`validate-dataset` remains as a compatibility alias. Validation checks referenced files, JSON
+structure, IDs, timestamps, telemetry ordering, event ordering, boxes, video metadata, and
+video-relative bounds where metadata is available. It never runs inference and never repairs source
+data. A valid dataset prints `VALID`; invalid input returns a non-zero exit status.
 
+Audit and fingerprint commands are also read-only:
+
+```bash
+deadlineai dataset audit --manifest data/warehouse-v1/manifest.json --json
+deadlineai dataset fingerprint --manifest data/warehouse-v1/manifest.json --json
+```
+
+Validation cannot establish that labels are scientifically correct. Dataset provenance, labeling
+methodology, licensing, and redistribution rights must be documented and reviewed separately.

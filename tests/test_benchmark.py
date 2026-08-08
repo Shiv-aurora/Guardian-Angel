@@ -3,13 +3,14 @@ import json
 import numpy as np
 
 import deadlineai.benchmark as benchmark_module
+import deadlineai.dataset_tools as dataset_tools
 from deadlineai.benchmark import (
     BenchmarkConfig,
-    _derived_events,
     _intersection_over_union,
     run_benchmark,
 )
-from deadlineai.dataset import ClipAnnotations, FrameAnnotation
+from deadlineai.dataset import ClipAnnotations, FrameAnnotation, derive_hazard_events
+from deadlineai.dataset_tools import VideoMetadata
 from deadlineai.decision import Action
 from deadlineai.detector.base import Detection, Detector
 
@@ -113,6 +114,11 @@ def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     monkeypatch.setattr(benchmark_module, "_open_video", lambda _path: MockCapture())
+    monkeypatch.setattr(
+        dataset_tools,
+        "inspect_video",
+        lambda _path: VideoMetadata(2, 10.0, 200.0, 100, 100),
+    )
     output = tmp_path / "evidence"
 
     result = run_benchmark(
@@ -125,11 +131,23 @@ def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
         json.loads(line) for line in (output / "raw_frames.jsonl").read_text().splitlines()
     ]
     config = json.loads((output / "config.json").read_text())
+    environment = json.loads((output / "environment.json").read_text())
     assert result.summary["deadline"]["evaluated_frames"] == 2
     assert result.summary["quality"]["decisions"]["accuracy"] == 1.0
     assert result.summary["quality"]["hazard_events"]["recall"] == 1.0
     assert all(record["total_ns"] >= record["inference_ns"] for record in raw_records)
-    assert config["manifest_sha256"]
+    assert len(config["dataset_fingerprint_sha256"]) == 64
+    assert config["dataset_fingerprint"]["algorithm"] == "sha256"
+    assert config["experiment"] == "baseline"
+    assert config["optimization_stage"] == 0
+    assert config["precision"] == "fp32"
+    assert (
+        result.summary["run"]["dataset_fingerprint_sha256"] == config["dataset_fingerprint_sha256"]
+    )
+    assert (
+        environment["benchmark_runtime"]["dataset_fingerprint_sha256"]
+        == config["dataset_fingerprint_sha256"]
+    )
     assert config["model_initialization_timed"] is False
 
 
@@ -149,7 +167,7 @@ def test_hazard_events_can_be_derived_from_transitions():
         events=(),
     )
 
-    events = _derived_events(annotations)
+    events = derive_hazard_events(annotations)
 
     assert len(events) == 1
     assert events[0].start_frame == 2

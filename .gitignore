@@ -9,6 +9,19 @@ __pycache__/
 htmlcov/
 results/*
 !results/.gitkeep
+
+# Benchmark inputs are external until provenance and redistribution rights are reviewed.
 data/*
 !data/README.md
-
+!data/warehouse-v1/
+data/warehouse-v1/*
+!data/warehouse-v1/README.md
+!data/warehouse-v1/clips/
+data/warehouse-v1/clips/*
+!data/warehouse-v1/clips/.gitkeep
+!data/warehouse-v1/annotations/
+data/warehouse-v1/annotations/*
+!data/warehouse-v1/annotations/.gitkeep
+!data/warehouse-v1/telemetry/
+data/warehouse-v1/telemetry/*
+!data/warehouse-v1/telemetry/.gitkeep

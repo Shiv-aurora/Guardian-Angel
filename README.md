@@ -5,8 +5,9 @@ pipelines on Arm hardware. The Phase 1 scenario is a simulated warehouse robot w
 camera feeds a person detector and a deterministic hazard-zone policy that produces `GO`, `SLOW`, or
 `STOP`.
 
-> **Current status: BASELINE IMPLEMENTATION.** Optimization work has not started. This repository
-> contains no benchmark dataset and makes no performance, quality, or safety claims.
+> **Current status: PHASE 1.5 — FROZEN STAGE 0 BASELINE PROTOCOL.** Optimization work has not
+> started. This repository contains no benchmark dataset and makes no performance, quality, or
+> safety claims. The governing methodology is [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
 
 ## Research question
 
@@ -64,10 +65,14 @@ The core tests mock detector outputs and never download or run the model.
 
 No videos, labels, telemetry, or fabricated benchmark values are included. The complete manifest,
 annotation, event, and telemetry JSON contracts are documented in [`data/README.md`](data/README.md).
-Validate external data before benchmarking:
+The empty placement contract for the externally supplied working dataset is in
+[`data/warehouse-v1/README.md`](data/warehouse-v1/README.md). Validate, audit, and fingerprint it
+before benchmarking:
 
 ```bash
-deadlineai validate-dataset --manifest data/manifest.json
+deadlineai dataset validate --manifest data/warehouse-v1/manifest.json
+deadlineai dataset audit --manifest data/warehouse-v1/manifest.json --json
+deadlineai dataset fingerprint --manifest data/warehouse-v1/manifest.json --json
 ```
 
 Sparse frame annotations are allowed. Performance is measured on every decoded frame, while quality
@@ -78,12 +83,8 @@ serialized as `null`, never as invented precision.
 
 ```bash
 deadlineai benchmark \
-  --manifest data/manifest.json \
-  --backend torch-cpu \
-  --deadline-ms 100 \
-  --warmup 20 \
-  --runs 5 \
-  --cpu-threads 1 \
+  --manifest data/warehouse-v1/manifest.json \
+  --config configs/baseline.toml \
   --output results/baseline
 ```
 
@@ -91,6 +92,10 @@ The output directory must be new or empty; existing evidence is never overwritte
 is absent, the CLI lists the required inputs and exits without initializing the model or writing
 results. Benchmark lifecycle logs are structured JSON on stderr; the final machine-readable status
 is printed on stdout.
+
+The frozen configuration identifies this implementation as experiment `baseline`, backend
+`torch-cpu`, device `cpu`, precision `fp32`, and optimization Stage 0. The benchmark validates and
+fingerprints all dataset source files before constructing the model.
 
 Each run writes:
 
@@ -123,8 +128,9 @@ detection must reach IoU 0.5 to match that positive frame; otherwise presence/ab
 - Aggregates are calculated only after raw measurements have been collected.
 - The environment report records UTC time, Git commit/dirty state, Python/macOS/architecture/CPU,
   dependency versions, backend, model, weights, and thread count.
-- The config records dataset identifier, absolute manifest path and SHA-256, seed, thresholds, regions,
-  deadline, warmup, repeat count, and timing scope.
+- The config records dataset identifier, a canonical SHA-256 over the manifest and every referenced
+  video/annotation/telemetry file, seed, thresholds, regions, deadline, warmup, repeat count, and
+  timing scope.
 - Throughput covers the measured frame loop (including decode/orchestration); per-frame end-to-end
   latency begins with preprocessing and ends after the deterministic decision.
 - RSS is sampled after measured frames; it is explicitly labeled as sampled process RSS.

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import logging
 import random
 import time
@@ -20,17 +19,17 @@ from deadlineai.dataset import (
     DatasetManifest,
     FrameAnnotation,
     HazardEvent,
-    load_annotations,
-    load_manifest,
+    derive_hazard_events,
 )
-from deadlineai.decision import Action, DecisionConfig, HazardZoneDecision, NormalizedRegion
+from deadlineai.dataset_tools import compute_dataset_fingerprint, validate_dataset_files
+from deadlineai.decision import DecisionConfig, HazardZoneDecision, NormalizedRegion
 from deadlineai.detector.base import Detector
 from deadlineai.detector.torch_ssdlite import COCO_PERSON_CLASS_ID, TorchSSDLiteDetector
 from deadlineai.environment import collect_environment
 from deadlineai.evidence import EvidenceWriter
 from deadlineai.metrics import calculate_summary
 from deadlineai.pipeline import PerceptionPipeline
-from deadlineai.telemetry import TelemetrySeries, load_telemetry
+from deadlineai.telemetry import TelemetrySeries
 
 LOGGER = logging.getLogger(__name__)
 
@@ -39,11 +38,19 @@ LOGGER = logging.getLogger(__name__)
 class BenchmarkConfig:
     manifest: Path
     output: Path | None = None
+    config_path: Path | None = None
+    experiment: str = "baseline"
+    optimization_stage: int = 0
     backend: str = "torch-cpu"
+    device: str = "cpu"
+    precision: str = "fp32"
+    model_name: str = "ssdlite320_mobilenet_v3_large"
+    weights_id: str = "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
     deadline_ms: float = 100.0
     warmup: int = 20
     runs: int = 5
     confidence_threshold: float = 0.5
+    iou_threshold: float = 0.5
     cpu_threads: int = 1
     seed: int = 0
     slow_region: NormalizedRegion = field(
@@ -54,8 +61,20 @@ class BenchmarkConfig:
     )
 
     def __post_init__(self) -> None:
+        if not self.experiment.strip():
+            raise ValueError("experiment must be a nonempty string")
+        if self.optimization_stage != 0:
+            raise ValueError("Phase 1.5 supports optimization_stage 0 only")
         if self.backend != "torch-cpu":
             raise ValueError(f"unsupported backend: {self.backend}; available: torch-cpu")
+        if self.device != "cpu":
+            raise ValueError("Phase 1.5 baseline device must be cpu")
+        if self.precision != "fp32":
+            raise ValueError("Phase 1.5 baseline precision must be fp32")
+        if self.model_name != "ssdlite320_mobilenet_v3_large":
+            raise ValueError("Phase 1.5 supports the frozen SSDLite model only")
+        if self.weights_id != "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1":
+            raise ValueError("Phase 1.5 supports the frozen official COCO weights only")
         if self.deadline_ms <= 0:
             raise ValueError("deadline_ms must be positive")
         if self.warmup < 0:
@@ -66,6 +85,8 @@ class BenchmarkConfig:
             raise ValueError("cpu_threads must be at least 1")
         if not 0.0 <= self.confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
+        if not 0.0 <= self.iou_threshold <= 1.0:
+            raise ValueError("iou_threshold must be between 0 and 1")
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,75 +157,6 @@ def _is_hazard_frame(
     return transition_active
 
 
-def _derived_events(annotations: ClipAnnotations) -> tuple[HazardEvent, ...]:
-    if annotations.events:
-        return annotations.events
-    grouped: dict[str, list[FrameAnnotation]] = {}
-    for frame in annotations.frames:
-        if frame.event_id:
-            grouped.setdefault(frame.event_id, []).append(frame)
-    events: list[HazardEvent] = []
-    for event_id, frames in grouped.items():
-        frame_indices = [item.frame_index for item in frames if item.frame_index is not None]
-        timestamps = [item.timestamp_ms for item in frames if item.timestamp_ms is not None]
-        expected = next(
-            (item.expected_action for item in frames if item.expected_action is not None),
-            None,
-        )
-        events.append(
-            HazardEvent(
-                id=event_id,
-                start_frame=min(frame_indices) if frame_indices else None,
-                end_frame=max(frame_indices) if frame_indices else None,
-                start_timestamp_ms=min(timestamps) if timestamps else None,
-                end_timestamp_ms=max(timestamps) if timestamps else None,
-                expected_action=expected or Action.STOP,
-            )
-        )
-    if events:
-        return tuple(events)
-
-    ordered_frames = sorted(
-        annotations.frames,
-        key=lambda item: (
-            item.frame_index if item.frame_index is not None else float("inf"),
-            item.timestamp_ms if item.timestamp_ms is not None else float("inf"),
-        ),
-    )
-    open_frame: FrameAnnotation | None = None
-    transition_number = 0
-    for frame in ordered_frames:
-        if frame.hazard_start and open_frame is None:
-            open_frame = frame
-        if frame.hazard_end and open_frame is not None:
-            transition_number += 1
-            events.append(
-                HazardEvent(
-                    id=f"derived-transition-{transition_number:03d}",
-                    start_frame=open_frame.frame_index,
-                    end_frame=frame.frame_index,
-                    start_timestamp_ms=open_frame.timestamp_ms,
-                    end_timestamp_ms=frame.timestamp_ms,
-                    expected_action=open_frame.expected_action or Action.STOP,
-                )
-            )
-            open_frame = None
-    if open_frame is not None and ordered_frames:
-        last_frame = ordered_frames[-1]
-        transition_number += 1
-        events.append(
-            HazardEvent(
-                id=f"derived-transition-{transition_number:03d}",
-                start_frame=open_frame.frame_index,
-                end_frame=last_frame.frame_index,
-                start_timestamp_ms=open_frame.timestamp_ms,
-                end_timestamp_ms=last_frame.timestamp_ms,
-                expected_action=open_frame.expected_action or Action.STOP,
-            )
-        )
-    return tuple(events)
-
-
 def _intersection_over_union(
     first: tuple[float, float, float, float],
     second: tuple[float, float, float, float],
@@ -249,7 +201,7 @@ def _event_records(
                 for frame in frames
                 if frame["run_index"] == run_index and frame["clip_id"] == clip_id
             ]
-            for event in _derived_events(clip_annotation):
+            for event in derive_hazard_events(clip_annotation):
                 event_frames = [
                     frame
                     for frame in relevant_frames
@@ -310,10 +262,6 @@ def _default_output_directory(repository: Path) -> Path:
     return repository / "results" / run_id
 
 
-def _manifest_digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def run_benchmark(
     config: BenchmarkConfig,
     *,
@@ -321,16 +269,11 @@ def run_benchmark(
     repository: str | Path | None = None,
 ) -> BenchmarkResult:
     repository_path = Path(repository or Path.cwd()).resolve()
-    manifest = load_manifest(config.manifest, require_files=True)
-    annotations_by_clip = {
-        clip.id: load_annotations(clip.annotations, expected_clip_id=clip.id)
-        for clip in manifest.clips
-    }
-    telemetry_by_clip: dict[str, TelemetrySeries] = {
-        clip.id: load_telemetry(clip.telemetry)
-        for clip in manifest.clips
-        if clip.telemetry is not None
-    }
+    validation = validate_dataset_files(config.manifest)
+    manifest = validation.manifest
+    annotations_by_clip = validation.annotations
+    telemetry_by_clip: dict[str, TelemetrySeries] = validation.telemetry
+    dataset_fingerprint = compute_dataset_fingerprint(manifest)
     LOGGER.info(
         "benchmark_start",
         extra={
@@ -374,7 +317,7 @@ def run_benchmark(
                 capture = _open_video(clip.video)
                 annotations = annotations_by_clip[clip.id]
                 annotation_index = annotations.by_frame_index()
-                hazard_events = _derived_events(annotations)
+                hazard_events = derive_hazard_events(annotations)
                 telemetry = telemetry_by_clip.get(clip.id)
                 fps = float(capture.get(cv2.CAP_PROP_FPS))
                 frame_index = 0
@@ -418,7 +361,8 @@ def run_benchmark(
                         )
                         detection_matched = (
                             any(
-                                _intersection_over_union(person.bbox_xyxy, ground_truth_bbox) >= 0.5
+                                _intersection_over_union(person.bbox_xyxy, ground_truth_bbox)
+                                >= config.iou_threshold
                                 for person in people
                             )
                             if ground_truth_bbox is not None
@@ -511,10 +455,16 @@ def run_benchmark(
         deadline_ms=config.deadline_ms,
         elapsed_s=elapsed_s,
         peak_rss_bytes=peak_rss_bytes,
+        person_iou_threshold=config.iou_threshold,
     )
     summary["run"] = {
+        "experiment": config.experiment,
+        "optimization_stage": config.optimization_stage,
         "dataset_identifier": manifest.identifier,
+        "dataset_fingerprint_sha256": dataset_fingerprint["digest"],
         "backend": config.backend,
+        "device": config.device,
+        "precision": config.precision,
         "model_name": selected_detector.model_name,
         "weights_id": selected_detector.weights_id,
         "runs": config.runs,
@@ -526,8 +476,10 @@ def run_benchmark(
         **asdict(config),
         "manifest": str(config.manifest.resolve()),
         "output": str(output_directory),
-        "manifest_sha256": _manifest_digest(manifest.source_path),
+        "config_path": str(config.config_path.resolve()) if config.config_path else None,
         "dataset_identifier": manifest.identifier,
+        "dataset_fingerprint": dataset_fingerprint,
+        "dataset_fingerprint_sha256": dataset_fingerprint["digest"],
         "slow_region": asdict(config.slow_region),
         "stop_region": asdict(config.stop_region),
         "timing_clock": "time.perf_counter_ns",
@@ -540,6 +492,11 @@ def run_benchmark(
         model_name=selected_detector.model_name,
         weights_id=selected_detector.weights_id,
         cpu_threads=config.cpu_threads,
+        experiment=config.experiment,
+        optimization_stage=config.optimization_stage,
+        device=config.device,
+        precision=config.precision,
+        dataset_fingerprint_sha256=dataset_fingerprint["digest"],
     )
     EvidenceWriter(output_directory).write(
         config=serializable_config,

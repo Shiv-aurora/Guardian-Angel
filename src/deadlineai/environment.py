@@ -59,6 +59,11 @@ def collect_environment(
     model_name: str | None = None,
     weights_id: str | None = None,
     cpu_threads: int | None = None,
+    experiment: str | None = None,
+    optimization_stage: int | None = None,
+    device: str | None = None,
+    precision: str | None = None,
+    dataset_fingerprint_sha256: str | None = None,
 ) -> dict[str, Any]:
     repository_path = Path(repository or Path.cwd()).resolve()
     return {
@@ -91,9 +96,14 @@ def collect_environment(
             "deadlineai": _package_version("deadlineai"),
         },
         "benchmark_runtime": {
+            "experiment": experiment,
+            "optimization_stage": optimization_stage,
             "backend": backend,
+            "device": device,
+            "precision": precision,
             "model_name": model_name,
             "weights_id": weights_id,
             "cpu_threads": cpu_threads,
+            "dataset_fingerprint_sha256": dataset_fingerprint_sha256,
         },
     }

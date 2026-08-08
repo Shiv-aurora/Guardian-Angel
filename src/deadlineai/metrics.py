@@ -43,6 +43,7 @@ def calculate_summary(
     deadline_ms: float,
     elapsed_s: float,
     peak_rss_bytes: int | None,
+    person_iou_threshold: float = 0.5,
 ) -> dict[str, Any]:
     frames = list(frame_records)
     events = list(event_records)
@@ -159,7 +160,8 @@ def calculate_summary(
             "throughput_scope": "measured frame loop, excluding model load and warmup",
             "peak_rss_scope": "maximum sampled process RSS after measured frames",
             "person_detection_matching": (
-                "frame-level presence; when a ground-truth box exists, a detection needs IoU >= 0.5"
+                "frame-level presence; when a ground-truth box exists, a detection needs IoU >= "
+                f"{person_iou_threshold}"
             ),
             "null_metrics": (
                 "not computable because required annotations were absent or denominator was zero"
