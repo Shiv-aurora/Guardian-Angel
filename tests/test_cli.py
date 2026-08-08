@@ -1,0 +1,54 @@
+import json
+
+import pytest
+
+from deadlineai.cli import build_parser, main
+
+
+def test_missing_dataset_is_helpful_and_produces_nothing(tmp_path, capsys):
+    output = tmp_path / "results"
+    code = main(
+        [
+            "benchmark",
+            "--manifest",
+            str(tmp_path / "missing.json"),
+            "--output",
+            str(output),
+        ]
+    )
+
+    captured = capsys.readouterr()
+    assert code == 2
+    assert "does not include or generate benchmark data" in captured.err
+    assert "No benchmark results were produced" in captured.err
+    assert not output.exists()
+
+
+def test_environment_command_outputs_json(capsys):
+    assert main(["environment"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert "architecture" in report["machine"]
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["benchmark", "--deadline-ms", "0"],
+        ["benchmark", "--warmup", "-1"],
+        ["benchmark", "--runs", "0"],
+        ["benchmark", "--cpu-threads", "0"],
+        ["benchmark", "--confidence-threshold", "1.1"],
+        ["benchmark", "--backend", "unknown"],
+    ],
+)
+def test_cli_argument_validation(arguments):
+    with pytest.raises(SystemExit) as exc_info:
+        build_parser().parse_args(arguments)
+    assert exc_info.value.code == 2
+
+
+def test_help_is_available(capsys):
+    with pytest.raises(SystemExit) as exc_info:
+        build_parser().parse_args(["--help"])
+    assert exc_info.value.code == 0
+    assert "Physical AI" in capsys.readouterr().out

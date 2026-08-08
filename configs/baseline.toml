@@ -1,0 +1,19 @@
+# Phase 1 reference configuration. This is deliberately not optimized.
+[benchmark]
+backend = "torch-cpu"
+deadline_ms = 100.0
+warmup = 20
+runs = 5
+seed = 0
+cpu_threads = 1
+
+[detector]
+model = "ssdlite320_mobilenet_v3_large"
+weights = "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+confidence_threshold = 0.50
+
+[decision]
+# Normalized image coordinates: x_min, y_min, x_max, y_max.
+slow_region = [0.15, 0.20, 0.85, 1.00]
+stop_region = [0.30, 0.45, 0.70, 1.00]
+
