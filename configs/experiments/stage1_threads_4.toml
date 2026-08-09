@@ -1,0 +1,26 @@
+[experiment]
+name = "threads-4"
+optimization_stage = 1
+
+[benchmark]
+backend = "torch-cpu"
+device = "cpu"
+precision = "fp32"
+deadline_ms = 100.0
+report_deadlines_ms = [50.0, 100.0, 150.0, 200.0]
+warmup = 20
+runs = 5
+seed = 0
+cpu_threads = 4
+interop_threads = 1
+preprocess_mode = "baseline"
+
+[detector]
+model = "ssdlite320_mobilenet_v3_large"
+weights = "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+confidence_threshold = 0.50
+iou_threshold = 0.50
+
+[decision]
+warning_region = [0.15, 0.20, 0.85, 1.00]
+critical_region = [0.30, 0.45, 0.70, 1.00]
