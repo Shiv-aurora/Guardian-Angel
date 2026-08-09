@@ -187,7 +187,7 @@ def validate_dataset_files(path: str | Path) -> DatasetValidationReport:
 def audit_dataset(path: str | Path) -> dict[str, Any]:
     """Summarize supplied labels and media metadata without running inference."""
     report = validate_dataset_files(path)
-    action_counts = {"GO": 0, "SLOW": 0, "STOP": 0}
+    action_counts = {"CLEAR": 0, "WARN": 0, "BRAKE": 0}
     annotated_frames = 0
     person_present_frames = 0
     person_absent_frames = 0
@@ -226,11 +226,21 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
         else:
             telemetry_count = len(telemetry.samples)
             telemetry_rows += telemetry_count
-            optional_fields = sorted({key for sample in telemetry.samples for key in sample.extras})
+            field_sets = [
+                {
+                    *sample.extras,
+                    *({"distance_m"} if sample.distance_m is not None else set()),
+                    *(
+                        {"relative_speed_mps"}
+                        if sample.relative_speed_mps is not None
+                        else set()
+                    ),
+                }
+                for sample in telemetry.samples
+            ]
+            optional_fields = sorted(set().union(*field_sets))
             optional_fields_by_clip[clip.id] = optional_fields
-            if not optional_fields or any(
-                set(sample.extras) != set(optional_fields) for sample in telemetry.samples
-            ):
+            if not optional_fields or any(fields != set(optional_fields) for fields in field_sets):
                 clips_missing_optional_telemetry_fields.append(clip.id)
 
         clip_summaries.append(

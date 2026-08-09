@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from deadlineai.decision import Decision, HazardZoneDecision
+from deadlineai.decision import AEBRiskRegionDecision, Decision
 from deadlineai.detector.base import Detection, Detector
 
 
@@ -38,7 +38,7 @@ class PipelineResult:
 
 
 class PerceptionPipeline:
-    def __init__(self, detector: Detector, decision: HazardZoneDecision) -> None:
+    def __init__(self, detector: Detector, decision: AEBRiskRegionDecision) -> None:
         self.detector = detector
         self.decision = decision
 
@@ -46,7 +46,7 @@ class PerceptionPipeline:
         self,
         frame: Any,
         *,
-        robot_speed_mps: float | None = None,
+        vehicle_speed_mps: float | None = None,
     ) -> PipelineResult:
         total_start = time.perf_counter_ns()
 
@@ -65,7 +65,7 @@ class PerceptionPipeline:
             detections,
             frame_width=int(width),
             frame_height=int(height),
-            robot_speed_mps=robot_speed_mps,
+            vehicle_speed_mps=vehicle_speed_mps,
         )
         decision_end = time.perf_counter_ns()
 

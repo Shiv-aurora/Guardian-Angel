@@ -42,6 +42,17 @@ def _number(table: dict[str, Any], key: str, *, context: str) -> float:
     return float(value)
 
 
+def _number_tuple(table: dict[str, Any], key: str, *, context: str) -> tuple[float, ...]:
+    value = table.get(key)
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(isinstance(item, bool) or not isinstance(item, int | float) for item in value)
+    ):
+        raise ConfigurationError(f"{context}.{key} must contain one or more numeric values")
+    return tuple(float(item) for item in value)
+
+
 def _region(table: dict[str, Any], key: str) -> NormalizedRegion:
     value = table.get(key)
     if (
@@ -85,6 +96,9 @@ def load_benchmark_config(
         device=_string(benchmark, "device", context="benchmark"),
         precision=_string(benchmark, "precision", context="benchmark"),
         deadline_ms=_number(benchmark, "deadline_ms", context="benchmark"),
+        report_deadlines_ms=_number_tuple(
+            benchmark, "report_deadlines_ms", context="benchmark"
+        ),
         warmup=_integer(benchmark, "warmup", context="benchmark"),
         runs=_integer(benchmark, "runs", context="benchmark"),
         seed=_integer(benchmark, "seed", context="benchmark"),
@@ -93,6 +107,6 @@ def load_benchmark_config(
         weights_id=_string(detector, "weights", context="detector"),
         confidence_threshold=_number(detector, "confidence_threshold", context="detector"),
         iou_threshold=_number(detector, "iou_threshold", context="detector"),
-        slow_region=_region(decision, "slow_region"),
-        stop_region=_region(decision, "stop_region"),
+        warning_region=_region(decision, "warning_region"),
+        critical_region=_region(decision, "critical_region"),
     )

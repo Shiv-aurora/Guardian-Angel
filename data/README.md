@@ -1,104 +1,119 @@
-# DeadlineAI dataset contract
+# DeadlineAI AEB dataset contract
 
-No benchmark data is included in this repository. Do not treat test fixtures or mocked detector
-outputs as benchmark evidence.
+No benchmark data is included in this repository. Test fixtures and mocked detector outputs are
+software tests only and must never be described as benchmark evidence.
 
 ## Manifest
 
-The externally supplied working dataset will use `data/warehouse-v1/manifest.json`. The following is
-a **FORMAT EXAMPLE only**, not a real manifest or a claim that any clip exists:
+The externally supplied dataset will use `data/aeb-v1/manifest.json`. This is a format example with
+placeholders, not a manifest or a claim that any clip exists:
 
 ```json
 {
   "schema_version": 1,
-  "dataset_name": "warehouse-v1",
-  "dataset_version": "1.0.0",
+  "dataset_name": "aeb-v1",
+  "dataset_version": "<externally-supplied-version>",
   "clips": [
     {
       "id": "<clip-id>",
       "video": "clips/<video-file>",
-      "telemetry": "telemetry/<telemetry-file>",
-      "annotations": "annotations/<annotation-file>"
+      "annotations": "annotations/<annotation-file>",
+      "telemetry": "telemetry/<telemetry-file>"
     }
   ]
 }
 ```
 
-Paths are resolved relative to the manifest. Clip IDs must be unique. `telemetry` may be omitted;
-`video` and `annotations` are required.
+Paths are relative to the manifest. Clip IDs must be unique. Video and annotations are required;
+telemetry is optional.
 
-## Annotations
+## Annotation contract
 
-Annotations are JSON. Frame entries may be sparse; omitted frames are evaluated for performance but
-are excluded from quality denominators.
+Annotations are UTF-8 JSON. Frame entries may be sparse: unannotated frames remain in performance
+measurements but are excluded from quality denominators.
 
 ```json
 {
   "schema_version": 1,
-  "clip_id": "clip_001",
+  "clip_id": "<clip-id>",
   "frames": [
     {
       "frame_index": 42,
       "timestamp_ms": 1400.0,
       "person_present": true,
-      "expected_action": "STOP",
       "ground_truth_bbox_xyxy": [120.0, 80.0, 210.0, 300.0],
+      "expected_action": "BRAKE",
+      "event_id": "<hazard-event-id>",
       "hazard_start": true,
       "hazard_end": false,
-      "hazard_active": true,
-      "event_id": "event_001"
+      "hazard_active": true
     }
   ],
   "events": [
     {
-      "id": "event_001",
+      "id": "<hazard-event-id>",
       "start_frame": 42,
       "end_frame": 63,
       "start_timestamp_ms": 1400.0,
       "end_timestamp_ms": 2100.0,
-      "expected_action": "STOP"
+      "expected_action": "BRAKE"
     }
   ]
 }
 ```
 
-Each frame needs `frame_index` or `timestamp_ms`; providing both is recommended. Valid actions are
-`GO`, `SLOW`, and `STOP`. Bounding boxes use pixel-space `[x_min, y_min, x_max, y_max]` coordinates.
-Events need a stable ID and at least a start/end frame range or start/end timestamp range.
+Each frame requires `frame_index` or `timestamp_ms`; both are recommended. `person_present`, the
+pixel-space `[x_min, y_min, x_max, y_max]` pedestrian box, and expected action may be omitted when
+that ground truth is unavailable. Valid actions are only `CLEAR`, `WARN`, and `BRAKE`; legacy action
+strings are rejected.
 
-`hazard_start` and `hazard_end` mark transitions. `hazard_active` explicitly identifies frames for
-hazard-specific deadline metrics. A frame is also considered hazardous when it has an `event_id` or
-belongs to a declared event range.
+Events require a stable ID and a complete frame or timestamp range. Explicit `events` are preferred.
+When omitted, the loader can derive events from consistent frame `event_id` values or paired
+`hazard_start`/`hazard_end` transitions. `hazard_active` identifies frames for hazard-specific
+deadline metrics. A frame is also hazardous when linked to an event or inside a declared event
+range.
 
-## Telemetry
+## Simulated vehicle telemetry contract
 
-Telemetry is UTF-8 JSON Lines, ordered by timestamp. Every nonblank line is one sample:
+Telemetry is optional UTF-8 JSON Lines ordered by `timestamp`. The current shared timebase is
+milliseconds from the start of the clip, matching annotation `timestamp_ms` and decoded frame
+timestamps.
 
 ```json
-{"timestamp_ms": 1400.0, "robot_speed_mps": 0.75, "distance_m": 2.1}
+{"timestamp": 1400.0, "vehicle_speed_mps": 8.5, "distance_m": 12.0, "relative_speed_mps": -1.2}
 ```
 
-`timestamp_ms` is required and must be nonnegative. `robot_speed_mps` is required. Optional
-proximity/distance values are accepted as numeric fields in `extras`. The benchmark associates each
-video frame with the latest telemetry sample at or before the frame timestamp.
+Required fields:
 
-## Validation
+- `timestamp`: nonnegative numeric milliseconds from clip start;
+- `vehicle_speed_mps`: nonnegative simulated ego-vehicle speed.
+
+Optional fields:
+
+- `distance_m`: nonnegative simulated pedestrian distance;
+- `relative_speed_mps`: signed relative speed;
+- additional numeric fields, retained in `extras` for future controlled studies.
+
+Optional values may be absent on any sample and are never generated or repaired. The benchmark
+joins each frame to the latest telemetry sample at or before the frame timestamp. Telemetry does not
+imply radar, sensor fusion, collision physics, or production vehicle control.
+
+## Read-only dataset controls
 
 ```bash
-deadlineai dataset validate --manifest data/warehouse-v1/manifest.json
+deadlineai dataset validate --manifest data/aeb-v1/manifest.json
+deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
+deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
-`validate-dataset` remains as a compatibility alias. Validation checks referenced files, JSON
-structure, IDs, timestamps, telemetry ordering, event ordering, boxes, video metadata, and
-video-relative bounds where metadata is available. It never runs inference and never repairs source
-data. A valid dataset prints `VALID`; invalid input returns a non-zero exit status.
+`validate-dataset` remains a compatibility alias for structural validation. Validation checks
+referenced files, JSON structure, identifiers, timestamps, telemetry ordering, event ranges,
+bounding boxes, video metadata, and video-relative bounds. It never runs inference or modifies
+inputs.
 
-Audit and fingerprint commands are also read-only:
+Audit reports media and label coverage. Fingerprinting hashes the manifest and every referenced
+video, annotation, and telemetry file. The canonical digest is recorded in benchmark evidence.
 
-```bash
-deadlineai dataset audit --manifest data/warehouse-v1/manifest.json --json
-deadlineai dataset fingerprint --manifest data/warehouse-v1/manifest.json --json
-```
-
-Validation cannot establish that labels are scientifically correct. Dataset provenance, labeling
-methodology, licensing, and redistribution rights must be documented and reviewed separately.
+Validation cannot establish scientific label correctness. Dataset provenance, labeling methods,
+licenses, consent/privacy requirements, and redistribution rights require separate review before any
+real data is added.

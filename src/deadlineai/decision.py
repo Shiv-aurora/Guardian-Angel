@@ -1,4 +1,4 @@
-"""Deterministic hazard-region decision logic."""
+"""Deterministic AEB pedestrian risk-region decision logic."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ PERSON_CLASS_ID = 1
 
 
 class Action(StrEnum):
-    GO = "GO"
-    SLOW = "SLOW"
-    STOP = "STOP"
+    CLEAR = "CLEAR"
+    WARN = "WARN"
+    BRAKE = "BRAKE"
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,19 +38,19 @@ class NormalizedRegion:
 @dataclass(frozen=True, slots=True)
 class DecisionConfig:
     confidence_threshold: float = 0.5
-    slow_region: NormalizedRegion = NormalizedRegion(0.15, 0.20, 0.85, 1.00)
-    stop_region: NormalizedRegion = NormalizedRegion(0.30, 0.45, 0.70, 1.00)
+    warning_region: NormalizedRegion = NormalizedRegion(0.15, 0.20, 0.85, 1.00)
+    critical_region: NormalizedRegion = NormalizedRegion(0.30, 0.45, 0.70, 1.00)
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
         if not (
-            self.slow_region.x_min <= self.stop_region.x_min
-            and self.slow_region.y_min <= self.stop_region.y_min
-            and self.slow_region.x_max >= self.stop_region.x_max
-            and self.slow_region.y_max >= self.stop_region.y_max
+            self.warning_region.x_min <= self.critical_region.x_min
+            and self.warning_region.y_min <= self.critical_region.y_min
+            and self.warning_region.x_max >= self.critical_region.x_max
+            and self.warning_region.y_max >= self.critical_region.y_max
         ):
-            raise ValueError("stop_region must be contained within slow_region")
+            raise ValueError("critical_region must be contained within warning_region")
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,8 +60,8 @@ class Decision:
     centroid_normalized: tuple[float, float] | None
 
 
-class HazardZoneDecision:
-    """Select the most conservative action triggered by a person centroid."""
+class AEBRiskRegionDecision:
+    """Select the most conservative AEB action triggered by a person centroid."""
 
     def __init__(self, config: DecisionConfig | None = None) -> None:
         self.config = config or DecisionConfig()
@@ -72,18 +72,18 @@ class HazardZoneDecision:
         *,
         frame_width: int,
         frame_height: int,
-        robot_speed_mps: float | None = None,
+        vehicle_speed_mps: float | None = None,
     ) -> Decision:
         if frame_width <= 0 or frame_height <= 0:
             raise ValueError("frame dimensions must be positive")
         # Accepted for forward-compatible, speed-aware policies. Phase 1 intentionally keeps zone
         # behavior independent of speed so the reference decision logic remains easy to audit.
-        _ = robot_speed_mps
+        _ = vehicle_speed_mps
 
-        best_action = Action.GO
+        best_action = Action.CLEAR
         best_detection: Detection | None = None
         best_centroid: tuple[float, float] | None = None
-        severity = {Action.GO: 0, Action.SLOW: 1, Action.STOP: 2}
+        severity = {Action.CLEAR: 0, Action.WARN: 1, Action.BRAKE: 2}
 
         for detection in detections:
             if (
@@ -96,12 +96,12 @@ class HazardZoneDecision:
                 ((x_min + x_max) / 2.0) / frame_width,
                 ((y_min + y_max) / 2.0) / frame_height,
             )
-            if self.config.stop_region.contains(*centroid):
-                action = Action.STOP
-            elif self.config.slow_region.contains(*centroid):
-                action = Action.SLOW
+            if self.config.critical_region.contains(*centroid):
+                action = Action.BRAKE
+            elif self.config.warning_region.contains(*centroid):
+                action = Action.WARN
             else:
-                action = Action.GO
+                action = Action.CLEAR
 
             if severity[action] > severity[best_action]:
                 best_action = action

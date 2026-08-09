@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "deadlineai"
 version = "0.1.0"
-description = "Reproducible deadline benchmark for Physical AI perception on Arm CPUs"
+description = "Arm deadline benchmark for a simulated AEB pedestrian perception pipeline"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { file = "LICENSE" }
@@ -52,4 +52,3 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
-

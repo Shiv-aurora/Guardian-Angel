@@ -44,13 +44,20 @@ def calculate_summary(
     elapsed_s: float,
     peak_rss_bytes: int | None,
     person_iou_threshold: float = 0.5,
+    report_deadlines_ms: Sequence[float] = (50.0, 100.0, 150.0, 200.0),
 ) -> dict[str, Any]:
+    if deadline_ms <= 0 or any(
+        isinstance(value, bool) or float(value) <= 0 for value in report_deadlines_ms
+    ):
+        raise ValueError("deadline thresholds must be positive")
     frames = list(frame_records)
     events = list(event_records)
     evaluated = len(frames)
     violations = sum(bool(frame["deadline_violated"]) for frame in frames)
     hazard_frames = [frame for frame in frames if frame.get("hazard_frame") is True]
     hazard_violations = sum(bool(frame["deadline_violated"]) for frame in hazard_frames)
+    brake_frames = [frame for frame in frames if frame.get("expected_action") == "BRAKE"]
+    brake_violations = sum(bool(frame["deadline_violated"]) for frame in brake_frames)
 
     detection_frames = [frame for frame in frames if frame.get("person_present") is not None]
     true_positive = sum(
@@ -69,16 +76,38 @@ def calculate_summary(
 
     decision_frames = [frame for frame in frames if frame.get("expected_action") is not None]
     decision_correct = sum(frame["action"] == frame["expected_action"] for frame in decision_frames)
-    false_stops = sum(
-        frame["action"] == "STOP" and frame["expected_action"] != "STOP"
+    false_brakes = sum(
+        frame["action"] == "BRAKE" and frame["expected_action"] != "BRAKE"
         for frame in decision_frames
     )
-    expected_stops = sum(frame["expected_action"] == "STOP" for frame in decision_frames)
-    missed_stops = sum(
-        frame["expected_action"] == "STOP" and frame["action"] != "STOP"
+    expected_brakes = sum(frame["expected_action"] == "BRAKE" for frame in decision_frames)
+    missed_brakes = sum(
+        frame["expected_action"] == "BRAKE" and frame["action"] != "BRAKE"
         for frame in decision_frames
     )
-    non_stop_frames = len(decision_frames) - expected_stops
+    non_brake_frames = len(decision_frames) - expected_brakes
+    configured_thresholds = sorted({float(deadline_ms), *map(float, report_deadlines_ms)})
+    deadline_thresholds = []
+    for threshold_ms in configured_thresholds:
+        threshold_ns = threshold_ms * 1_000_000.0
+        threshold_violations = sum(frame["total_ns"] > threshold_ns for frame in frames)
+        threshold_hazard_violations = sum(
+            frame["total_ns"] > threshold_ns for frame in hazard_frames
+        )
+        threshold_brake_violations = sum(
+            frame["total_ns"] > threshold_ns for frame in brake_frames
+        )
+        deadline_thresholds.append(
+            {
+                "deadline_ms": threshold_ms,
+                "violations": threshold_violations,
+                "violation_percentage": (
+                    100.0 * threshold_violations / evaluated if evaluated else None
+                ),
+                "hazard_frame_violations": threshold_hazard_violations,
+                "brake_frame_violations": threshold_brake_violations,
+            }
+        )
 
     detected_events = sum(bool(event["detected"]) for event in events)
     detected_event_delays_frames = [
@@ -112,6 +141,10 @@ def calculate_summary(
             "hazard_frames": len(hazard_frames),
             "hazard_frame_violations": hazard_violations,
             "hazard_frame_violation_rate": _rate(hazard_violations, len(hazard_frames)),
+            "brake_frames": len(brake_frames),
+            "brake_frame_violations": brake_violations,
+            "brake_frame_violation_rate": _rate(brake_violations, len(brake_frames)),
+            "thresholds": deadline_thresholds,
         },
         "quality": {
             "person_detection": {
@@ -126,10 +159,10 @@ def calculate_summary(
                 "evaluated_frames": len(decision_frames),
                 "correct": decision_correct,
                 "accuracy": _rate(decision_correct, len(decision_frames)),
-                "false_stop_count": false_stops,
-                "false_stop_rate": _rate(false_stops, non_stop_frames),
-                "missed_stop_count": missed_stops,
-                "missed_stop_rate": _rate(missed_stops, expected_stops),
+                "false_brake_count": false_brakes,
+                "false_brake_rate": _rate(false_brakes, non_brake_frames),
+                "missed_brake_count": missed_brakes,
+                "missed_brake_rate": _rate(missed_brakes, expected_brakes),
             },
             "hazard_events": {
                 "evaluated_events": len(events),

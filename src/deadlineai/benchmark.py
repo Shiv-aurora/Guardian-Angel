@@ -22,7 +22,7 @@ from deadlineai.dataset import (
     derive_hazard_events,
 )
 from deadlineai.dataset_tools import compute_dataset_fingerprint, validate_dataset_files
-from deadlineai.decision import DecisionConfig, HazardZoneDecision, NormalizedRegion
+from deadlineai.decision import AEBRiskRegionDecision, DecisionConfig, NormalizedRegion
 from deadlineai.detector.base import Detector
 from deadlineai.detector.torch_ssdlite import COCO_PERSON_CLASS_ID, TorchSSDLiteDetector
 from deadlineai.environment import collect_environment
@@ -47,16 +47,17 @@ class BenchmarkConfig:
     model_name: str = "ssdlite320_mobilenet_v3_large"
     weights_id: str = "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
     deadline_ms: float = 100.0
+    report_deadlines_ms: tuple[float, ...] = (50.0, 100.0, 150.0, 200.0)
     warmup: int = 20
     runs: int = 5
     confidence_threshold: float = 0.5
     iou_threshold: float = 0.5
     cpu_threads: int = 1
     seed: int = 0
-    slow_region: NormalizedRegion = field(
+    warning_region: NormalizedRegion = field(
         default_factory=lambda: NormalizedRegion(0.15, 0.20, 0.85, 1.00)
     )
-    stop_region: NormalizedRegion = field(
+    critical_region: NormalizedRegion = field(
         default_factory=lambda: NormalizedRegion(0.30, 0.45, 0.70, 1.00)
     )
 
@@ -77,6 +78,10 @@ class BenchmarkConfig:
             raise ValueError("Phase 1.5 supports the frozen official COCO weights only")
         if self.deadline_ms <= 0:
             raise ValueError("deadline_ms must be positive")
+        if not self.report_deadlines_ms or any(
+            isinstance(value, bool) or value <= 0 for value in self.report_deadlines_ms
+        ):
+            raise ValueError("report_deadlines_ms must contain positive thresholds")
         if self.warmup < 0:
             raise ValueError("warmup must be nonnegative")
         if self.runs < 1:
@@ -297,11 +302,11 @@ def run_benchmark(
         torch.manual_seed(config.seed)
     selected_detector = detector or _detector_for(config)
     try:
-        decision = HazardZoneDecision(
+        decision = AEBRiskRegionDecision(
             DecisionConfig(
                 confidence_threshold=config.confidence_threshold,
-                slow_region=config.slow_region,
-                stop_region=config.stop_region,
+                warning_region=config.warning_region,
+                critical_region=config.critical_region,
             )
         )
         pipeline = PerceptionPipeline(selected_detector, decision)
@@ -343,8 +348,8 @@ def run_benchmark(
                         )
                         result = pipeline.process_frame(
                             frame,
-                            robot_speed_mps=(
-                                telemetry_sample.robot_speed_mps if telemetry_sample else None
+                            vehicle_speed_mps=(
+                                telemetry_sample.vehicle_speed_mps if telemetry_sample else None
                             ),
                         )
                         rss_bytes = process.memory_info().rss
@@ -384,8 +389,18 @@ def run_benchmark(
                                 "deadline_ms": config.deadline_ms,
                                 "deadline_violated": deadline_violated,
                                 "rss_bytes": rss_bytes,
-                                "robot_speed_mps": (
-                                    telemetry_sample.robot_speed_mps
+                                "vehicle_speed_mps": (
+                                    telemetry_sample.vehicle_speed_mps
+                                    if telemetry_sample is not None
+                                    else None
+                                ),
+                                "distance_m": (
+                                    telemetry_sample.distance_m
+                                    if telemetry_sample is not None
+                                    else None
+                                ),
+                                "relative_speed_mps": (
+                                    telemetry_sample.relative_speed_mps
                                     if telemetry_sample is not None
                                     else None
                                 ),
@@ -456,6 +471,7 @@ def run_benchmark(
         elapsed_s=elapsed_s,
         peak_rss_bytes=peak_rss_bytes,
         person_iou_threshold=config.iou_threshold,
+        report_deadlines_ms=config.report_deadlines_ms,
     )
     summary["run"] = {
         "experiment": config.experiment,
@@ -480,8 +496,8 @@ def run_benchmark(
         "dataset_identifier": manifest.identifier,
         "dataset_fingerprint": dataset_fingerprint,
         "dataset_fingerprint_sha256": dataset_fingerprint["digest"],
-        "slow_region": asdict(config.slow_region),
-        "stop_region": asdict(config.stop_region),
+        "warning_region": asdict(config.warning_region),
+        "critical_region": asdict(config.critical_region),
         "timing_clock": "time.perf_counter_ns",
         "model_initialization_timed": False,
         "warmup_timed": False,

@@ -53,3 +53,9 @@ def test_help_is_available(capsys):
         build_parser().parse_args(["--help"])
     assert exc_info.value.code == 0
     assert "Physical AI" in capsys.readouterr().out
+
+
+def test_aeb_manifest_is_the_default():
+    args = build_parser().parse_args(["benchmark"])
+
+    assert args.manifest.as_posix() == "data/aeb-v1/manifest.json"

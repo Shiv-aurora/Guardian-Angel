@@ -58,7 +58,10 @@ def _region(values: Sequence[float]) -> NormalizedRegion:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="deadlineai",
-        description="Benchmark deadline-sensitive Physical AI perception pipelines on Arm CPUs.",
+        description=(
+            "Benchmark a simulated Physical AI AEB pedestrian perception-and-decision pipeline "
+            "on Arm CPUs."
+        ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -70,8 +73,8 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument(
         "--manifest",
         type=Path,
-        default=Path("data/warehouse-v1/manifest.json"),
-        help="dataset manifest (default: data/warehouse-v1/manifest.json)",
+        default=Path("data/aeb-v1/manifest.json"),
+        help="dataset manifest (default: data/aeb-v1/manifest.json)",
     )
     benchmark.add_argument("--config", type=Path, help="strict benchmark TOML configuration")
     benchmark.add_argument(
@@ -81,6 +84,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="inference backend; Phase 1 provides an explicit CPU backend only",
     )
     benchmark.add_argument("--deadline-ms", type=_positive_float)
+    benchmark.add_argument(
+        "--report-deadlines-ms",
+        nargs="+",
+        type=_positive_float,
+        help="additional latency budgets reported alongside the primary deadline",
+    )
     benchmark.add_argument("--warmup", type=_nonnegative_int)
     benchmark.add_argument("--runs", type=_positive_int)
     benchmark.add_argument("--cpu-threads", type=_positive_int)
@@ -88,14 +97,14 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--iou-threshold", type=_probability)
     benchmark.add_argument("--seed", type=int)
     benchmark.add_argument(
-        "--slow-region",
+        "--warning-region",
         nargs=4,
         type=float,
         metavar=("X_MIN", "Y_MIN", "X_MAX", "Y_MAX"),
         default=None,
     )
     benchmark.add_argument(
-        "--stop-region",
+        "--critical-region",
         nargs=4,
         type=float,
         metavar=("X_MIN", "Y_MIN", "X_MAX", "Y_MAX"),
@@ -152,6 +161,7 @@ def _benchmark_config(args: argparse.Namespace) -> BenchmarkConfig:
     for argument_name, field_name in (
         ("backend", "backend"),
         ("deadline_ms", "deadline_ms"),
+        ("report_deadlines_ms", "report_deadlines_ms"),
         ("warmup", "warmup"),
         ("runs", "runs"),
         ("cpu_threads", "cpu_threads"),
@@ -162,10 +172,12 @@ def _benchmark_config(args: argparse.Namespace) -> BenchmarkConfig:
         value = getattr(args, argument_name)
         if value is not None:
             overrides[field_name] = value
-    if args.slow_region is not None:
-        overrides["slow_region"] = _region(args.slow_region)
-    if args.stop_region is not None:
-        overrides["stop_region"] = _region(args.stop_region)
+    if args.warning_region is not None:
+        overrides["warning_region"] = _region(args.warning_region)
+    if args.critical_region is not None:
+        overrides["critical_region"] = _region(args.critical_region)
+    if "report_deadlines_ms" in overrides:
+        overrides["report_deadlines_ms"] = tuple(overrides["report_deadlines_ms"])
     return replace(config, **overrides)
 
 

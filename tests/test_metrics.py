@@ -10,7 +10,7 @@ def frame(
     hazard=False,
     present=None,
     detected=False,
-    action="GO",
+    action="CLEAR",
     expected=None,
 ):
     return {
@@ -49,18 +49,18 @@ def test_percentile_rejects_invalid_value():
 
 def test_deadline_and_quality_calculations():
     frames = [
-        frame(present=True, detected=True, action="STOP", expected="STOP", hazard=True),
+        frame(present=True, detected=True, action="BRAKE", expected="BRAKE", hazard=True),
         frame(
             total_ns=120_000_000,
             violated=True,
             present=True,
             detected=False,
-            action="GO",
-            expected="STOP",
+            action="CLEAR",
+            expected="BRAKE",
             hazard=True,
         ),
-        frame(present=False, detected=True, action="STOP", expected="GO", hazard=False),
-        frame(present=False, detected=False, action="GO", expected="GO", hazard=False),
+        frame(present=False, detected=True, action="BRAKE", expected="CLEAR", hazard=False),
+        frame(present=False, detected=False, action="CLEAR", expected="CLEAR", hazard=False),
     ]
     events = [
         {"detected": True, "detection_delay_frames": 2, "detection_delay_ms": 66.6},
@@ -73,13 +73,22 @@ def test_deadline_and_quality_calculations():
     assert summary["deadline"]["violations"] == 1
     assert summary["deadline"]["violation_percentage"] == 25.0
     assert summary["deadline"]["hazard_frame_violations"] == 1
+    assert summary["deadline"]["brake_frame_violations"] == 1
     assert summary["quality"]["person_detection"]["precision"] == 0.5
     assert summary["quality"]["person_detection"]["recall"] == 0.5
     assert summary["quality"]["decisions"]["accuracy"] == 0.5
-    assert summary["quality"]["decisions"]["false_stop_count"] == 1
-    assert summary["quality"]["decisions"]["missed_stop_count"] == 1
+    assert summary["quality"]["decisions"]["false_brake_count"] == 1
+    assert summary["quality"]["decisions"]["false_brake_rate"] == 0.5
+    assert summary["quality"]["decisions"]["missed_brake_count"] == 1
+    assert summary["quality"]["decisions"]["missed_brake_rate"] == 0.5
     assert summary["quality"]["hazard_events"]["recall"] == 0.5
     assert summary["performance"]["throughput_fps"] == 2.0
+    thresholds = {item["deadline_ms"]: item for item in summary["deadline"]["thresholds"]}
+    assert set(thresholds) == {50.0, 100.0, 150.0, 200.0}
+    assert thresholds[50.0]["violations"] == 1
+    assert thresholds[100.0]["violation_percentage"] == 25.0
+    assert thresholds[100.0]["hazard_frame_violations"] == 1
+    assert thresholds[100.0]["brake_frame_violations"] == 1
 
 
 def test_missing_quality_annotations_produce_null_rates():
@@ -88,3 +97,15 @@ def test_missing_quality_annotations_produce_null_rates():
     assert summary["quality"]["person_detection"]["precision"] is None
     assert summary["quality"]["decisions"]["accuracy"] is None
     assert summary["quality"]["hazard_events"]["recall"] is None
+
+
+def test_deadline_thresholds_must_be_positive():
+    with pytest.raises(ValueError, match="thresholds must be positive"):
+        calculate_summary(
+            [frame()],
+            [],
+            deadline_ms=100,
+            report_deadlines_ms=(0,),
+            elapsed_s=1.0,
+            peak_rss_bytes=None,
+        )

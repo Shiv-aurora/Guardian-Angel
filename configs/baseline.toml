@@ -8,6 +8,7 @@ backend = "torch-cpu"
 device = "cpu"
 precision = "fp32"
 deadline_ms = 100.0
+report_deadlines_ms = [50.0, 100.0, 150.0, 200.0]
 warmup = 20
 runs = 5
 seed = 0
@@ -22,5 +23,5 @@ iou_threshold = 0.50
 
 [decision]
 # Normalized image coordinates: x_min, y_min, x_max, y_max.
-slow_region = [0.15, 0.20, 0.85, 1.00]
-stop_region = [0.30, 0.45, 0.70, 1.00]
+warning_region = [0.15, 0.20, 0.85, 1.00]
+critical_region = [0.30, 0.45, 0.70, 1.00]

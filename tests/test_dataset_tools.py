@@ -28,20 +28,20 @@ def write_mock_dataset(tmp_path):
                         "frame_index": 0,
                         "timestamp_ms": 0,
                         "person_present": False,
-                        "expected_action": "GO",
+                        "expected_action": "CLEAR",
                     },
                     {
                         "frame_index": 1,
                         "timestamp_ms": 100,
                         "person_present": True,
-                        "expected_action": "SLOW",
+                        "expected_action": "WARN",
                         "ground_truth_bbox_xyxy": [10, 10, 20, 30],
                     },
                     {
                         "frame_index": 2,
                         "timestamp_ms": 200,
                         "person_present": True,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                         "ground_truth_bbox_xyxy": [20, 20, 40, 60],
                         "event_id": "event-1",
                     },
@@ -53,7 +53,7 @@ def write_mock_dataset(tmp_path):
                         "end_frame": 2,
                         "start_timestamp_ms": 200,
                         "end_timestamp_ms": 200,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                     }
                 ],
             }
@@ -62,9 +62,9 @@ def write_mock_dataset(tmp_path):
     )
     telemetry = tmp_path / "telemetry.jsonl"
     telemetry.write_text(
-        '{"timestamp_ms":0,"robot_speed_mps":0.5,"distance_m":3.0}\n'
-        '{"timestamp_ms":100,"robot_speed_mps":0.5,"distance_m":2.0}\n'
-        '{"timestamp_ms":200,"robot_speed_mps":0.0,"distance_m":1.0}\n',
+        '{"timestamp":0,"vehicle_speed_mps":0.5,"distance_m":3.0}\n'
+        '{"timestamp":100,"vehicle_speed_mps":0.5,"distance_m":2.0}\n'
+        '{"timestamp":200,"vehicle_speed_mps":0.0,"distance_m":1.0}\n',
         encoding="utf-8",
     )
     manifest = tmp_path / "manifest.json"
@@ -72,7 +72,7 @@ def write_mock_dataset(tmp_path):
         json.dumps(
             {
                 "schema_version": 1,
-                "dataset_name": "mock-unit-test-only",
+                "dataset_name": "aeb-v1",
                 "dataset_version": "1",
                 "clips": [
                     {
@@ -118,10 +118,10 @@ def test_dataset_validation_cli_invalid_path(tmp_path, capsys):
 def test_dataset_validation_rejects_malformed_annotation(tmp_path, mock_video_metadata):
     manifest, _, annotations, _ = write_mock_dataset(tmp_path)
     data = json.loads(annotations.read_text())
-    data["frames"][0]["expected_action"] = "BRAKE"
+    data["frames"][0]["expected_action"] = "STOP"
     annotations.write_text(json.dumps(data), encoding="utf-8")
 
-    with pytest.raises(DatasetError, match="GO, SLOW, or STOP"):
+    with pytest.raises(DatasetError, match="CLEAR, WARN, or BRAKE"):
         validate_dataset_files(manifest)
 
 
@@ -158,7 +158,8 @@ def test_dataset_validation_rejects_invalid_hazard_event(tmp_path, mock_video_me
 def test_dataset_validation_rejects_invalid_telemetry_order(tmp_path, mock_video_metadata):
     manifest, _, _, telemetry = write_mock_dataset(tmp_path)
     telemetry.write_text(
-        '{"timestamp_ms":100,"robot_speed_mps":0.5}\n{"timestamp_ms":50,"robot_speed_mps":0.5}\n',
+        '{"timestamp":100,"vehicle_speed_mps":0.5}\n'
+        '{"timestamp":50,"vehicle_speed_mps":0.5}\n',
         encoding="utf-8",
     )
 
@@ -211,7 +212,7 @@ def test_dataset_audit_counts_composition(tmp_path, mock_video_metadata):
     assert audit["annotated_frame_count"] == 3
     assert audit["person_present_frames"] == 2
     assert audit["person_absent_frames"] == 1
-    assert audit["expected_action_counts"] == {"GO": 1, "SLOW": 1, "STOP": 1}
+    assert audit["expected_action_counts"] == {"CLEAR": 1, "WARN": 1, "BRAKE": 1}
     assert audit["hazard_event_count"] == 1
     assert audit["telemetry_row_count"] == 3
     assert audit["clips_missing_optional_bounding_boxes"] == []
@@ -223,7 +224,7 @@ def test_dataset_audit_cli_json(tmp_path, mock_video_metadata, capsys):
 
     assert main(["dataset", "audit", "--manifest", str(manifest), "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["dataset_identifier"] == "mock-unit-test-only@1"
+    assert payload["dataset_identifier"] == "aeb-v1@1"
 
 
 def test_dataset_fingerprint_is_deterministic(tmp_path):

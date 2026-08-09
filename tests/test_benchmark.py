@@ -70,7 +70,7 @@ def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
                         "frame_index": 0,
                         "timestamp_ms": 0,
                         "person_present": True,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                         "hazard_active": True,
                         "event_id": "event-1",
                     },
@@ -78,7 +78,7 @@ def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
                         "frame_index": 1,
                         "timestamp_ms": 100,
                         "person_present": True,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                         "hazard_active": True,
                         "event_id": "event-1",
                     },
@@ -161,7 +161,7 @@ def test_hazard_events_can_be_derived_from_transitions():
         schema_version=1,
         clip_id="clip-1",
         frames=(
-            FrameAnnotation(2, 200.0, expected_action=Action.STOP, hazard_start=True),
+            FrameAnnotation(2, 200.0, expected_action=Action.BRAKE, hazard_start=True),
             FrameAnnotation(4, 400.0, hazard_end=True),
         ),
         events=(),
@@ -172,4 +172,4 @@ def test_hazard_events_can_be_derived_from_transitions():
     assert len(events) == 1
     assert events[0].start_frame == 2
     assert events[0].end_frame == 4
-    assert events[0].expected_action is Action.STOP
+    assert events[0].expected_action is Action.BRAKE

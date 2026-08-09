@@ -57,7 +57,7 @@ class HazardEvent:
     end_frame: int | None
     start_timestamp_ms: float | None
     end_timestamp_ms: float | None
-    expected_action: Action = Action.STOP
+    expected_action: Action = Action.BRAKE
 
     def contains(self, frame_index: int, timestamp_ms: float) -> bool:
         by_frame = (
@@ -134,7 +134,7 @@ def _parse_action(value: Any, *, context: str) -> Action | None:
     try:
         return Action(value)
     except (TypeError, ValueError) as exc:
-        raise DatasetError(f"{context} must be GO, SLOW, or STOP") from exc
+        raise DatasetError(f"{context} must be CLEAR, WARN, or BRAKE") from exc
 
 
 def _parse_bbox(value: Any, *, context: str) -> tuple[float, float, float, float] | None:
@@ -295,10 +295,10 @@ def load_annotations(path: str | Path, *, expected_clip_id: str | None = None) -
                 start_timestamp_ms=start_time,
                 end_timestamp_ms=end_time,
                 expected_action=_parse_action(
-                    raw_event.get("expected_action", "STOP"),
+                    raw_event.get("expected_action", "BRAKE"),
                     context=f"{context}.expected_action",
                 )
-                or Action.STOP,
+                or Action.BRAKE,
             )
         )
 
@@ -335,7 +335,7 @@ def derive_hazard_events(annotations: ClipAnnotations) -> tuple[HazardEvent, ...
                 end_frame=max(frame_indices) if frame_indices else None,
                 start_timestamp_ms=min(timestamps) if timestamps else None,
                 end_timestamp_ms=max(timestamps) if timestamps else None,
-                expected_action=expected or Action.STOP,
+                expected_action=expected or Action.BRAKE,
             )
         )
     if events:
@@ -362,7 +362,7 @@ def derive_hazard_events(annotations: ClipAnnotations) -> tuple[HazardEvent, ...
                     end_frame=frame.frame_index,
                     start_timestamp_ms=open_frame.timestamp_ms,
                     end_timestamp_ms=frame.timestamp_ms,
-                    expected_action=open_frame.expected_action or Action.STOP,
+                    expected_action=open_frame.expected_action or Action.BRAKE,
                 )
             )
             open_frame = None
@@ -376,7 +376,7 @@ def derive_hazard_events(annotations: ClipAnnotations) -> tuple[HazardEvent, ...
                 end_frame=last_frame.frame_index,
                 start_timestamp_ms=open_frame.timestamp_ms,
                 end_timestamp_ms=last_frame.timestamp_ms,
-                expected_action=open_frame.expected_action or Action.STOP,
+                expected_action=open_frame.expected_action or Action.BRAKE,
             )
         )
     return tuple(events)

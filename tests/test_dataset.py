@@ -14,7 +14,7 @@ def test_load_manifest_resolves_paths(tmp_path):
         json.dumps(
             {
                 "schema_version": 1,
-                "dataset_name": "warehouse",
+                "dataset_name": "aeb-v1",
                 "dataset_version": "1.0",
                 "clips": [
                     {
@@ -30,7 +30,7 @@ def test_load_manifest_resolves_paths(tmp_path):
 
     manifest = load_manifest(manifest_path)
 
-    assert manifest.identifier == "warehouse@1.0"
+    assert manifest.identifier == "aeb-v1@1.0"
     assert manifest.clips[0].video == (tmp_path / "clip.mp4").resolve()
     assert manifest.clips[0].telemetry is None
 
@@ -41,7 +41,7 @@ def test_manifest_rejects_duplicate_clip_ids(tmp_path):
         json.dumps(
             {
                 "schema_version": 1,
-                "dataset_name": "warehouse",
+                "dataset_name": "aeb-v1",
                 "clips": [
                     {"id": "same", "video": "a.mp4", "annotations": "a.json"},
                     {"id": "same", "video": "b.mp4", "annotations": "b.json"},
@@ -67,7 +67,7 @@ def test_load_annotations_supports_frame_and_event_fields(tmp_path):
                         "frame_index": 7,
                         "timestamp_ms": 233.3,
                         "person_present": True,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                         "ground_truth_bbox_xyxy": [1, 2, 10, 20],
                         "hazard_start": True,
                         "hazard_active": True,
@@ -81,7 +81,7 @@ def test_load_annotations_supports_frame_and_event_fields(tmp_path):
                         "end_frame": 12,
                         "start_timestamp_ms": 233.3,
                         "end_timestamp_ms": 400,
-                        "expected_action": "STOP",
+                        "expected_action": "BRAKE",
                     }
                 ],
             }
@@ -92,7 +92,7 @@ def test_load_annotations_supports_frame_and_event_fields(tmp_path):
     annotations = load_annotations(path, expected_clip_id="clip-1")
 
     frame = annotations.frames[0]
-    assert frame.expected_action is Action.STOP
+    assert frame.expected_action is Action.BRAKE
     assert frame.ground_truth_bbox_xyxy == (1.0, 2.0, 10.0, 20.0)
     assert frame.hazard_start is True
     assert annotations.events[0].contains(9, 300.0)
@@ -112,4 +112,22 @@ def test_annotation_requires_frame_index_or_timestamp(tmp_path):
     )
 
     with pytest.raises(DatasetError, match="needs frame_index or timestamp_ms"):
+        load_annotations(path)
+
+
+@pytest.mark.parametrize("legacy_action", ["GO", "SLOW", "STOP"])
+def test_annotations_reject_legacy_actions(tmp_path, legacy_action):
+    path = tmp_path / "annotations.json"
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "clip_id": "clip-1",
+                "frames": [{"frame_index": 0, "expected_action": legacy_action}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(DatasetError, match="CLEAR, WARN, or BRAKE"):
         load_annotations(path)

@@ -1,4 +1,4 @@
-"""Timestamped robot telemetry parsing and lookup."""
+"""Timestamped simulated vehicle telemetry parsing and lookup."""
 
 from __future__ import annotations
 
@@ -14,8 +14,10 @@ from deadlineai.dataset import DatasetError
 
 @dataclass(frozen=True, slots=True)
 class TelemetrySample:
-    timestamp_ms: float
-    robot_speed_mps: float
+    timestamp: float
+    vehicle_speed_mps: float
+    distance_m: float | None
+    relative_speed_mps: float | None
     extras: dict[str, float]
 
 
@@ -23,11 +25,11 @@ class TelemetrySample:
 class TelemetrySeries:
     samples: tuple[TelemetrySample, ...]
 
-    def at_or_before(self, timestamp_ms: float) -> TelemetrySample | None:
+    def at_or_before(self, timestamp: float) -> TelemetrySample | None:
         if not self.samples:
             return None
         index = (
-            bisect.bisect_right(self.samples, timestamp_ms, key=lambda sample: sample.timestamp_ms)
+            bisect.bisect_right(self.samples, timestamp, key=lambda sample: sample.timestamp)
             - 1
         )
         return self.samples[index] if index >= 0 else None
@@ -37,8 +39,8 @@ def _number(value: Any, *, field: str, line_number: int) -> float:
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise DatasetError(f"telemetry line {line_number}: {field} must be numeric")
     result = float(value)
-    if field == "timestamp_ms" and result < 0:
-        raise DatasetError(f"telemetry line {line_number}: timestamp_ms must be nonnegative")
+    if field in {"timestamp", "vehicle_speed_mps", "distance_m"} and result < 0:
+        raise DatasetError(f"telemetry line {line_number}: {field} must be nonnegative")
     return result
 
 
@@ -59,17 +61,38 @@ def load_telemetry(path: str | Path) -> TelemetrySeries:
             raise DatasetError(f"invalid telemetry JSON at line {line_number}: {exc}") from exc
         if not isinstance(raw, dict):
             raise DatasetError(f"telemetry line {line_number}: expected an object")
-        timestamp = _number(raw.get("timestamp_ms"), field="timestamp_ms", line_number=line_number)
+        timestamp = _number(raw.get("timestamp"), field="timestamp", line_number=line_number)
         speed = _number(
-            raw.get("robot_speed_mps"), field="robot_speed_mps", line_number=line_number
+            raw.get("vehicle_speed_mps"),
+            field="vehicle_speed_mps",
+            line_number=line_number,
+        )
+        distance = (
+            _number(raw["distance_m"], field="distance_m", line_number=line_number)
+            if raw.get("distance_m") is not None
+            else None
+        )
+        relative_speed = (
+            _number(
+                raw["relative_speed_mps"],
+                field="relative_speed_mps",
+                line_number=line_number,
+            )
+            if raw.get("relative_speed_mps") is not None
+            else None
         )
         extras: dict[str, float] = {}
         for key, value in raw.items():
-            if key in {"timestamp_ms", "robot_speed_mps"}:
+            if key in {
+                "timestamp",
+                "vehicle_speed_mps",
+                "distance_m",
+                "relative_speed_mps",
+            }:
                 continue
             extras[key] = _number(value, field=key, line_number=line_number)
-        samples.append(TelemetrySample(timestamp, speed, extras))
+        samples.append(TelemetrySample(timestamp, speed, distance, relative_speed, extras))
 
-    if any(current.timestamp_ms < previous.timestamp_ms for previous, current in pairwise(samples)):
-        raise DatasetError("telemetry samples must be ordered by timestamp_ms")
+    if any(current.timestamp < previous.timestamp for previous, current in pairwise(samples)):
+        raise DatasetError("telemetry samples must be ordered by timestamp")
     return TelemetrySeries(tuple(samples))
