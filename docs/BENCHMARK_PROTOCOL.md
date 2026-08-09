@@ -1,16 +1,16 @@
 # DeadlineAI AEB frozen benchmark protocol
 
-Status: **Phase 1.5 — Stage 0 baseline protocol**
+Status: **`aeb-v1@1.0.0` FROZEN — Stage 0 measurement protocol**
 
-This protocol freezes the measurement methodology before an externally supplied benchmark dataset
-exists. No value in this document is a benchmark result, and no optimization has started.
+This protocol freezes the dataset and measurement methodology before the first real Stage-0 run.
+Dataset counts below are structural facts, not model-performance results.
 
 ## Workload, input, and output
 
 **Workload:** one simulated Automatic Emergency Braking pedestrian perception-and-decision path.
 
-**Input:** prerecorded or simulated forward-facing camera video plus optional simulated vehicle
-telemetry.
+**Input:** decoded RGB frames from ordered simulated forward-camera JPEG sequences. Vehicle
+telemetry is absent because DVS-PedX does not supply it.
 
 **Output:** `CLEAR`, `WARN`, or `BRAKE` from a deterministic normalized risk-region policy.
 
@@ -32,8 +32,8 @@ hardware without materially reducing pedestrian detection or braking-decision qu
 future optimization comparison must preserve quality metrics alongside latency and deadline
 compliance.
 
-AWS, second-platform validation, cloud infrastructure, cross-platform comparisons, data acquisition,
-and optimization stages are outside Phase 1.5.
+AWS, second-platform validation, cloud infrastructure, and cross-platform comparisons remain out of
+scope for the M1 Max milestone.
 
 ## Frozen Stage 0 hardware
 
@@ -76,29 +76,49 @@ The critical region must be contained by the warning region and takes precedence
 people qualify, the most conservative action wins. Optional vehicle speed is accepted by the policy
 interface for future controlled studies but intentionally does not change Stage 0 behavior.
 
-## Dataset contract and target coverage
+## Frozen dataset
 
-The working dataset identifier is `aeb-v1`. It will be supplied externally; this repository must not
-create, download, scrape, infer, or repair its source videos, labels, telemetry, or manifest.
+The benchmark identifier is `aeb-v1@1.0.0`. It uses all six synthetic RGB sequences in the official
+DVS-PedX CARLA sample: 4,083 400×150 JPEGs, 617 upstream crossing frames, 3,466 non-crossing frames,
+and three contiguous crossing events. Source JPEGs remain unmodified and outside Git under CC BY
+4.0. No JAAD or DVS/event-camera data is used.
 
-The documentation target is approximately 5,000–10,000 evaluated frames, 30–50 hazard events, and
-multiple positive and negative clips. These are future coverage goals, not claims about existing
-data.
+The fixed expected-action derivation is independent of model predictions:
 
-Expected scenario coverage includes:
+- `BRAKE`: every frame with upstream filename label `1`;
+- `WARN`: up to 30 immediately preceding label-`0` frames for each contiguous label-`1` segment;
+- `CLEAR`: every remaining frame; and
+- `BRAKE` wins any overlap.
 
-- no pedestrian present;
-- a single pedestrian;
-- multiple pedestrians;
-- partial occlusion;
-- slow and fast pedestrian crossings;
-- a pedestrian near a risk-region boundary;
-- entry into the critical BRAKE region;
-- entry into the WARN region without entering BRAKE; and
-- backgrounds that challenge false-positive behavior.
+The result is 3,386 `CLEAR`, 80 `WARN`, and 617 `BRAKE` frames. Thirty frames is a benchmark-defined
+pre-hazard window, not a real automotive safety standard. Original crossing labels and source
+filenames remain in every frame annotation. The three all-negative sequences remain entirely
+`CLEAR`.
 
-Dataset provenance, labeling, licensing, and redistribution rights require separate review. The
-machine-readable contracts are in `data/README.md` and `data/aeb-v1/README.md`.
+The canonical dataset SHA-256 is:
+
+```text
+fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344
+```
+
+The generator verifies the official archive digest, extracts only CARLA RGB paths when needed,
+parses source filenames, and emits deterministic annotations and a manifest. It never runs the
+detector, creates bounding boxes or telemetry, or modifies source frames.
+
+### Source-time rule
+
+DVS-PedX does not provide authoritative FPS, timestamps, or temporal spacing for these sequences.
+No source timestamps are synthesized. Event detection delay in frames is valid; event delay in
+source milliseconds is `null`. Real compute latency remains measured in milliseconds using
+`time.perf_counter_ns()`.
+
+### Image decode boundary
+
+JPEG disk I/O, decode, and conversion into a decoded RGB array occur before canonical pipeline
+timing. Canonical end-to-end latency begins with the decoded RGB array, includes model preprocessing,
+inference/backend postprocessing, and deterministic AEB decision, and ends after the action is
+selected. JPEG decode latency and observed wall throughput are retained as separately labeled
+informational values. Canonical throughput is derived from canonical pipeline timings.
 
 ## Frozen metrics
 
@@ -127,15 +147,16 @@ canonical primary-budget override; `--report-deadlines-ms` changes the additiona
 
 ### Quality
 
-- pedestrian precision and recall;
+- pedestrian precision and recall when bounding-box/presence ground truth exists;
 - action/decision accuracy over `CLEAR / WARN / BRAKE`;
 - false BRAKE count and rate;
 - missed BRAKE count and rate;
 - hazard-event recall;
 - event detection delay in frames; and
-- event detection delay in milliseconds.
+- event detection delay in source milliseconds when authoritative timing exists.
 
-Pedestrian metrics use frame-level presence. When a ground-truth pedestrian box exists, a detection
+`aeb-v1` has no ground-truth boxes or authoritative person-presence labels, so pedestrian
+precision/recall are `null`, not inferred from crossing intent. When a future ground-truth box exists, a detection
 must meet the IoU threshold in `configs/baseline.toml`. Missing annotations produce `null` metrics,
 not fabricated values. Quality degradation may never be hidden by a latency improvement.
 
@@ -170,8 +191,6 @@ annotation, and telemetry file using SHA-256. Malformed data is rejected rather 
 
 ## Canonical Stage 0 command
 
-After real data independently passes the gate:
-
 ```bash
 deadlineai benchmark \
   --manifest data/aeb-v1/manifest.json \
@@ -183,7 +202,7 @@ The output directory must be new or empty. Evidence must preserve configuration,
 identity, canonical dataset fingerprint, per-frame measurements, per-event records, and aggregate
 JSON/CSV summaries.
 
-## Experiment identity and future stages
+## Controlled optimization stages
 
 Stage 0 evidence identifies itself as:
 
@@ -196,6 +215,16 @@ Stage 0 evidence identifies itself as:
 }
 ```
 
-Stage 1 quantization, Stage 2 runtime changes, Stage 3 preprocessing/threading, and Stage 4
-scheduling/pipelining are roadmap labels only. They must not begin until trustworthy real Stage 0
-measurements exist.
+Stage 0 is the frozen PyTorch FP32 CPU reference with one intra-op and one inter-op thread and the
+baseline preprocessing path. After Stage 0 evidence is preserved, each optimization is measured as
+an ablation using identical dataset bytes, annotations, model weights, thresholds, regions, warmup,
+runs, and deadlines. Failed experiments remain documented.
+
+A candidate is ineligible for the recommended configuration if BRAKE-event recall drops by more
+than one percentage point, missed-BRAKE rate rises by more than one point, false-BRAKE rate rises by
+more than two points, or action agreement with Stage 0 falls below 98%. Because only three distinct
+events exist, reports must show raw event counts alongside percentages and discuss this limitation.
+
+The primary ranking objective is minimum p95 canonical end-to-end latency subject to those quality
+guardrails. Secondary objectives are p99, deadline violations, throughput, sampled peak RSS,
+artifact size, generic Linux arm64 portability, and implementation complexity.

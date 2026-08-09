@@ -26,7 +26,7 @@ class Detector(ABC):
 
     @abstractmethod
     def preprocess(self, frame: Any) -> Any:
-        """Convert a decoded BGR frame into backend input."""
+        """Convert a decoded RGB frame into backend input."""
 
     @abstractmethod
     def infer(self, model_input: Any) -> list[Detection]:

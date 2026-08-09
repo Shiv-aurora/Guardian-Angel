@@ -1,0 +1,62 @@
+{
+  "benchmark_definition": {
+    "brake": "upstream crossing label 1",
+    "clear": "remaining frames",
+    "source_timestamps_available": false,
+    "warn_preceding_label_0_frames": 30
+  },
+  "clips": [
+    {
+      "annotations": "annotations/001c316f-316f-4166-9b33-fccc1ad22209-0.json",
+      "frame_glob": "*.jpg",
+      "id": "001c316f-316f-4166-9b33-fccc1ad22209-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_rgb/001c316f-316f-4166-9b33-fccc1ad22209-0",
+      "source_component": "frames_dataset_rgb"
+    },
+    {
+      "annotations": "annotations/00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0.json",
+      "frame_glob": "*.jpg",
+      "id": "00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_rgb/00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0",
+      "source_component": "frames_dataset_rgb"
+    },
+    {
+      "annotations": "annotations/06680cc2-c1d8-4932-bbce-1188f6126e0c-0.json",
+      "frame_glob": "*.jpg",
+      "id": "06680cc2-c1d8-4932-bbce-1188f6126e0c-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_rgb/06680cc2-c1d8-4932-bbce-1188f6126e0c-0",
+      "source_component": "frames_dataset_rgb"
+    },
+    {
+      "annotations": "annotations/00f30804-1a8f-4733-aab8-d59d584352e9-0.json",
+      "frame_glob": "*.jpg",
+      "id": "00f30804-1a8f-4733-aab8-d59d584352e9-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_weather_rgb/00f30804-1a8f-4733-aab8-d59d584352e9-0",
+      "source_component": "frames_dataset_weather_rgb"
+    },
+    {
+      "annotations": "annotations/01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0.json",
+      "frame_glob": "*.jpg",
+      "id": "01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_weather_rgb/01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0",
+      "source_component": "frames_dataset_weather_rgb"
+    },
+    {
+      "annotations": "annotations/0c1730a2-91c7-4131-b5c4-41e19471561d-0.json",
+      "frame_glob": "*.jpg",
+      "id": "0c1730a2-91c7-4131-b5c4-41e19471561d-0",
+      "image_sequence": "../source/dvs-pedx/extracted/Sample_Carla_simulator/frames_dataset_weather_rgb/0c1730a2-91c7-4131-b5c4-41e19471561d-0",
+      "source_component": "frames_dataset_weather_rgb"
+    }
+  ],
+  "dataset_name": "aeb-v1",
+  "dataset_version": "1.0.0",
+  "schema_version": 1,
+  "source": {
+    "archive": "DVS_PedX_CARLA_SAMPLE.tar.xz",
+    "archive_sha256": "73cfaf568b960f08936a925e86251e61072269cba39c347972a4e108b807be12",
+    "dataset": "DVS-PedX",
+    "doi": "10.5281/zenodo.18226882",
+    "license": "CC BY 4.0"
+  }
+}

@@ -1,0 +1,2888 @@
+{
+  "annotation_definition": {
+    "brake": "upstream crossing label 1",
+    "clear": "all remaining frames",
+    "source_time_available": false,
+    "warn": "up to 30 immediately preceding label-0 frames per crossing segment"
+  },
+  "clip_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0",
+  "events": [
+    {
+      "end_frame": 260,
+      "expected_action": "BRAKE",
+      "id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "source_crossing_label": 1,
+      "start_frame": 20,
+      "warning_end_frame": 19,
+      "warning_start_frame": 0
+    }
+  ],
+  "frames": [
+    {
+      "expected_action": "WARN",
+      "frame_index": 0,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "0-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 1,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "1-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 2,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "2-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 3,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "3-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 4,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "4-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 5,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "5-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 6,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "6-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 7,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "7-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 8,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "8-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 9,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "9-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 10,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "10-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 11,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "11-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 12,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "12-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 13,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "13-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 14,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "14-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 15,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "15-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 16,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "16-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 17,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "17-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 18,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "18-0.jpg"
+    },
+    {
+      "expected_action": "WARN",
+      "frame_index": 19,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "19-0.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 20,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": true,
+      "source_crossing_label": 1,
+      "source_frame_filename": "20-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 21,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "21-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 22,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "22-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 23,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "23-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 24,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "24-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 25,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "25-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 26,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "26-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 27,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "27-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 28,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "28-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 29,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "29-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 30,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "30-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 31,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "31-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 32,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "32-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 33,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "33-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 34,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "34-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 35,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "35-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 36,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "36-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 37,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "37-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 38,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "38-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 39,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "39-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 40,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "40-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 41,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "41-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 42,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "42-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 43,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "43-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 44,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "44-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 45,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "45-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 46,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "46-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 47,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "47-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 48,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "48-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 49,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "49-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 50,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "50-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 51,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "51-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 52,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "52-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 53,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "53-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 54,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "54-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 55,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "55-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 56,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "56-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 57,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "57-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 58,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "58-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 59,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "59-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 60,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "60-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 61,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "61-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 62,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "62-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 63,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "63-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 64,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "64-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 65,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "65-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 66,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "66-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 67,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "67-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 68,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "68-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 69,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "69-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 70,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "70-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 71,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "71-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 72,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "72-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 73,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "73-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 74,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "74-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 75,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "75-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 76,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "76-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 77,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "77-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 78,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "78-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 79,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "79-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 80,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "80-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 81,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "81-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 82,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "82-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 83,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "83-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 84,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "84-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 85,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "85-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 86,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "86-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 87,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "87-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 88,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "88-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 89,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "89-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 90,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "90-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 91,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "91-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 92,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "92-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 93,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "93-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 94,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "94-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 95,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "95-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 96,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "96-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 97,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "97-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 98,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "98-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 99,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "99-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 100,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "100-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 101,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "101-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 102,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "102-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 103,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "103-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 104,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "104-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 105,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "105-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 106,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "106-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 107,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "107-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 108,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "108-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 109,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "109-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 110,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "110-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 111,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "111-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 112,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "112-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 113,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "113-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 114,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "114-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 115,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "115-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 116,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "116-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 117,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "117-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 118,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "118-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 119,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "119-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 120,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "120-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 121,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "121-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 122,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "122-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 123,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "123-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 124,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "124-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 125,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "125-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 126,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "126-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 127,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "127-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 128,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "128-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 129,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "129-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 130,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "130-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 131,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "131-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 132,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "132-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 133,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "133-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 134,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "134-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 135,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "135-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 136,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "136-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 137,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "137-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 138,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "138-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 139,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "139-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 140,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "140-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 141,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "141-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 142,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "142-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 143,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "143-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 144,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "144-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 145,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "145-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 146,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "146-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 147,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "147-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 148,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "148-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 149,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "149-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 150,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "150-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 151,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "151-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 152,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "152-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 153,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "153-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 154,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "154-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 155,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "155-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 156,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "156-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 157,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "157-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 158,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "158-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 159,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "159-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 160,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "160-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 161,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "161-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 162,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "162-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 163,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "163-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 164,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "164-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 165,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "165-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 166,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "166-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 167,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "167-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 168,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "168-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 169,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "169-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 170,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "170-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 171,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "171-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 172,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "172-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 173,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "173-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 174,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "174-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 175,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "175-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 176,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "176-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 177,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "177-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 178,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "178-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 179,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "179-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 180,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "180-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 181,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "181-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 182,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "182-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 183,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "183-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 184,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "184-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 185,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "185-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 186,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "186-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 187,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "187-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 188,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "188-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 189,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "189-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 190,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "190-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 191,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "191-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 192,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "192-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 193,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "193-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 194,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "194-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 195,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "195-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 196,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "196-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 197,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "197-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 198,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "198-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 199,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "199-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 200,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "200-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 201,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "201-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 202,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "202-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 203,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "203-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 204,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "204-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 205,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "205-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 206,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "206-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 207,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "207-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 208,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "208-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 209,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "209-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 210,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "210-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 211,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "211-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 212,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "212-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 213,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "213-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 214,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "214-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 215,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "215-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 216,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "216-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 217,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "217-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 218,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "218-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 219,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "219-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 220,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "220-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 221,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "221-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 222,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "222-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 223,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "223-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 224,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "224-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 225,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "225-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 226,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "226-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 227,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "227-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 228,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "228-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 229,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "229-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 230,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "230-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 231,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "231-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 232,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "232-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 233,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "233-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 234,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "234-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 235,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "235-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 236,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "236-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 237,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "237-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 238,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "238-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 239,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "239-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 240,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "240-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 241,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "241-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 242,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "242-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 243,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "243-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 244,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "244-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 245,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "245-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 246,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "246-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 247,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "247-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 248,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "248-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 249,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "249-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 250,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "250-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 251,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "251-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 252,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "252-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 253,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "253-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 254,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "254-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 255,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "255-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 256,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "256-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 257,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "257-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 258,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "258-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 259,
+      "hazard_active": true,
+      "hazard_end": false,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "259-1.jpg"
+    },
+    {
+      "event_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0-crossing-001",
+      "expected_action": "BRAKE",
+      "frame_index": 260,
+      "hazard_active": true,
+      "hazard_end": true,
+      "hazard_start": false,
+      "source_crossing_label": 1,
+      "source_frame_filename": "260-1.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 261,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "261-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 262,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "262-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 263,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "263-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 264,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "264-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 265,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "265-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 266,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "266-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 267,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "267-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 268,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "268-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 269,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "269-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 270,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "270-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 271,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "271-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 272,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "272-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 273,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "273-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 274,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "274-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 275,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "275-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 276,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "276-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 277,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "277-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 278,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "278-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 279,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "279-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 280,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "280-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 281,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "281-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 282,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "282-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 283,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "283-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 284,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "284-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 285,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "285-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 286,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "286-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 287,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "287-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 288,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "288-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 289,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "289-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 290,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "290-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 291,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "291-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 292,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "292-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 293,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "293-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 294,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "294-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 295,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "295-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 296,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "296-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 297,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "297-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 298,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "298-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 299,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "299-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 300,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "300-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 301,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "301-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 302,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "302-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 303,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "303-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 304,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "304-0.jpg"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "dataset": "DVS-PedX",
+    "label_semantics": {
+      "0": "non-crossing",
+      "1": "crossing"
+    }
+  }
+}

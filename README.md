@@ -4,9 +4,9 @@ DeadlineAI is a reproducible Physical AI benchmark for measuring and optimizing 
 latency-critical pedestrian perception path of a simulated Automatic Emergency Braking system on
 Arm hardware.
 
-> **Current status: PHASE 1.5 — FROZEN STAGE 0 BASELINE PROTOCOL.** Optimization has not started.
-> This repository contains no benchmark dataset and makes no performance, production-safety, or
-> automotive-certification claims. The governing methodology is
+> **Current status: `aeb-v1` FROZEN; M1 MAX STAGE-0 MEASUREMENT PENDING.** The repository contains
+> a deterministic benchmark definition over externally staged DVS-PedX CARLA RGB frames, but no
+> performance claim is made until preserved evidence is produced. The governing methodology is
 > [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
 
 DeadlineAI AEB is one narrow, controlled ADAS perception benchmark. It is not a full autonomous
@@ -26,7 +26,7 @@ the expected braking action.
 ## Stage 0 pipeline
 
 ```text
-forward-facing camera video
+decoded forward-camera RGB frame
       ↓
 torchvision SSDLite320 MobileNetV3 pedestrian detector
       ↓
@@ -82,13 +82,21 @@ deadlineai environment          # verify machine.architecture; do not assume Arm
 Official weights are downloaded by torchvision only on the first real model run. Normal tests mock
 detector outputs and never download or execute the model.
 
-## Dataset
+## Frozen dataset
 
-No videos, annotations, telemetry, manifests, or fabricated benchmark values are included. The
-external `aeb-v1` contract is documented in [`data/README.md`](data/README.md) and the empty
-placement directory is [`data/aeb-v1/`](data/aeb-v1/README.md).
+`aeb-v1@1.0.0` uses all six RGB image sequences in the official DVS-PedX CARLA sample: 4,083
+400×150 JPEG frames and three upstream crossing events. Source imagery remains outside Git under
+CC BY 4.0; the repository versions only provenance, deterministic annotations, and the manifest.
+No bounding boxes, timestamps, FPS, or vehicle telemetry are invented.
 
-When reviewed data is supplied later, run the read-only gates before inference:
+Reconstruct the metadata from the verified local archive, then run the read-only gates:
+
+```bash
+deadlineai dataset prepare-aeb-v1 \
+  --archive data/source/dvs-pedx/downloads/DVS_PedX_CARLA_SAMPLE.tar.xz \
+  --extraction-root data/source/dvs-pedx/extracted \
+  --output data/aeb-v1
+```
 
 ```bash
 deadlineai dataset validate --manifest data/aeb-v1/manifest.json
@@ -96,14 +104,14 @@ deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
 deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
-Fingerprinting covers the manifest and every referenced video, annotation, and telemetry byte.
+The frozen fingerprint is
+`fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344`.
+Fingerprinting covers the manifest, annotations, and every referenced source-frame byte.
 Sparse frame labels are permitted: performance is measured on every decoded frame, while quality
 denominators include only frames or events with the required ground truth. Missing denominators are
 serialized as `null`, never invented.
 
-## Run the benchmark later
-
-Only after a real dataset passes the gates:
+## Run the Stage-0 baseline
 
 ```bash
 deadlineai benchmark \
@@ -128,11 +136,11 @@ results/<run-id>/
 └── summary.csv
 ```
 
-Raw evidence retains preprocessing, inference, deterministic decision, and end-to-end nanosecond
-timings; person detections; joined annotations and vehicle telemetry; actions; deadline status; and
-sampled RSS. Aggregates include p50/p95/p99 latency, throughput, sampled peak RSS, pedestrian
-precision/recall, action accuracy, false/missed BRAKE rates, hazard-event recall, and event-detection
-delay in frames and milliseconds.
+Raw evidence retains informational JPEG decode time plus canonical preprocessing, inference,
+deterministic decision, and decoded-RGB-to-decision nanosecond timings. Decode is outside canonical
+pipeline latency. Because DVS-PedX provides neither bounding boxes nor authoritative source time,
+pedestrian precision/recall and event delay in source milliseconds are `null`; frame-based event
+delay remains valid.
 
 The canonical `--deadline-ms` remains the primary experimental latency budget. It defaults to
 100 ms, which is a benchmark control—not a universal automotive safety standard. The baseline also
@@ -150,8 +158,8 @@ hazard-frame, and expected-BRAKE-frame violation counts.
   dependency versions, backend, model, weights, and thread count.
 - Configuration records dataset identity and canonical fingerprint, seed, thresholds, regions,
   primary and reported deadlines, warmup, repetitions, and timing scope.
-- Throughput covers decode/orchestration and the measured frame loop; per-frame end-to-end timing
-  begins with preprocessing and ends after the deterministic policy.
+- Canonical throughput is derived from decoded-RGB-to-decision timings. Observed wall throughput and
+  JPEG decode latency are separately labeled informational measurements.
 - RSS is labeled as sampled process RSS rather than a precise allocator measurement.
 
 ## Licensing
@@ -160,13 +168,13 @@ DeadlineAI source is MIT licensed. This does not relicense PyTorch, torchvision,
 psutil, their dependencies, COCO, model weights, or any future external dataset. Review each
 component's terms, dataset provenance, labeling method, and redistribution rights separately.
 
-## Planned later phases—not implemented
+## Optimization milestone boundaries
 
-- quantization and alternate Arm-friendly runtimes;
-- thread tuning, memory reuse, or preprocessing changes;
+- controlled CPU-thread and preprocessing/data-flow ablations after Stage 0 is frozen;
+- quantization and alternate Arm-friendly runtimes only when technically valid;
 - asynchronous/pipelined execution or adaptive scheduling;
 - Arm performance profiling;
 - future radar or sensor-fusion research;
 - validation on a second Arm64 platform.
 
-No Phase 2 optimization or benchmark claim should be inferred from this repository.
+MPS, the Apple Neural Engine, CUDA, remote inference, and AWS remain outside the local CPU milestone.

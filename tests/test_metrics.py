@@ -15,6 +15,7 @@ def frame(
 ):
     return {
         "preprocessing_ns": 1_000_000,
+        "decode_ns": 500_000,
         "inference_ns": total_ns - 2_000_000,
         "decision_ns": 1_000_000,
         "total_ns": total_ns,
@@ -82,7 +83,8 @@ def test_deadline_and_quality_calculations():
     assert summary["quality"]["decisions"]["missed_brake_count"] == 1
     assert summary["quality"]["decisions"]["missed_brake_rate"] == 0.5
     assert summary["quality"]["hazard_events"]["recall"] == 0.5
-    assert summary["performance"]["throughput_fps"] == 2.0
+    assert summary["performance"]["throughput_fps"] == pytest.approx(4 / 0.27)
+    assert summary["performance"]["observed_wall_throughput_fps"] == 2.0
     thresholds = {item["deadline_ms"]: item for item in summary["deadline"]["thresholds"]}
     assert set(thresholds) == {50.0, 100.0, 150.0, 200.0}
     assert thresholds[50.0]["violations"] == 1

@@ -101,6 +101,8 @@ def load_benchmark_config(
         runs=_integer(benchmark, "runs", context="benchmark"),
         seed=_integer(benchmark, "seed", context="benchmark"),
         cpu_threads=_integer(benchmark, "cpu_threads", context="benchmark"),
+        interop_threads=_integer(benchmark, "interop_threads", context="benchmark"),
+        preprocess_mode=_string(benchmark, "preprocess_mode", context="benchmark"),
         model_name=_string(detector, "model", context="detector"),
         weights_id=_string(detector, "weights", context="detector"),
         confidence_threshold=_number(detector, "confidence_threshold", context="detector"),

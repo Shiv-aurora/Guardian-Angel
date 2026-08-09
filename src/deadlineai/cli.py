@@ -21,6 +21,7 @@ from deadlineai.dataset_tools import (
 from deadlineai.decision import NormalizedRegion
 from deadlineai.environment import collect_environment
 from deadlineai.logging_utils import configure_logging
+from deadlineai.prepare import prepare_aeb_v1
 
 
 def _positive_float(value: str) -> float:
@@ -93,6 +94,8 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--warmup", type=_nonnegative_int)
     benchmark.add_argument("--runs", type=_positive_int)
     benchmark.add_argument("--cpu-threads", type=_positive_int)
+    benchmark.add_argument("--interop-threads", type=_positive_int)
+    benchmark.add_argument("--preprocess-mode", choices=["baseline", "direct-tensor"])
     benchmark.add_argument("--confidence-threshold", type=_probability)
     benchmark.add_argument("--iou-threshold", type=_probability)
     benchmark.add_argument("--seed", type=int)
@@ -134,6 +137,24 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--manifest", type=Path, required=True)
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
 
+    prepare = dataset_subparsers.add_parser(
+        "prepare-aeb-v1",
+        help="reconstruct aeb-v1 metadata from the verified official DVS-PedX CARLA sample",
+    )
+    prepare.add_argument(
+        "--archive",
+        type=Path,
+        default=Path("data/source/dvs-pedx/downloads/DVS_PedX_CARLA_SAMPLE.tar.xz"),
+    )
+    prepare.add_argument(
+        "--extraction-root",
+        type=Path,
+        default=Path("data/source/dvs-pedx/extracted"),
+    )
+    prepare.add_argument("--output", type=Path, default=Path("data/aeb-v1"))
+    prepare.add_argument("--force", action="store_true")
+    prepare.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+
     subparsers.add_parser("environment", help="print machine-readable environment metadata")
     return parser
 
@@ -165,6 +186,8 @@ def _benchmark_config(args: argparse.Namespace) -> BenchmarkConfig:
         ("warmup", "warmup"),
         ("runs", "runs"),
         ("cpu_threads", "cpu_threads"),
+        ("interop_threads", "interop_threads"),
+        ("preprocess_mode", "preprocess_mode"),
         ("confidence_threshold", "confidence_threshold"),
         ("iou_threshold", "iou_threshold"),
         ("seed", "seed"),
@@ -185,6 +208,23 @@ def _run_dataset_command(args: argparse.Namespace) -> int:
     command = "validate" if args.command == "validate-dataset" else args.dataset_command
     json_output = bool(getattr(args, "json", False))
     try:
+        if command == "prepare-aeb-v1":
+            prepared = prepare_aeb_v1(
+                archive=args.archive,
+                extraction_root=args.extraction_root,
+                output_directory=args.output,
+                force=args.force,
+            )
+            payload = {
+                "status": "PREPARED",
+                "manifest": str(prepared.manifest),
+                "sequences": prepared.sequence_count,
+                "frames": prepared.frame_count,
+                "events": prepared.event_count,
+                "action_counts": prepared.action_counts,
+            }
+            print(json.dumps(payload, indent=2 if json_output else None, sort_keys=True))
+            return 0
         if command == "validate":
             report = validate_dataset_files(args.manifest)
             payload = {

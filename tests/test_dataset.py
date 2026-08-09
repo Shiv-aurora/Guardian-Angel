@@ -35,6 +35,34 @@ def test_load_manifest_resolves_paths(tmp_path):
     assert manifest.clips[0].telemetry is None
 
 
+def test_load_manifest_supports_image_sequences(tmp_path):
+    (tmp_path / "frames").mkdir()
+    (tmp_path / "annotations.json").write_text("{}", encoding="utf-8")
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "dataset_name": "aeb-v1",
+                "clips": [
+                    {
+                        "id": "sequence-1",
+                        "image_sequence": "frames",
+                        "frame_glob": "*.jpg",
+                        "annotations": "annotations.json",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    manifest = load_manifest(manifest_path)
+
+    assert manifest.clips[0].media_type == "image_sequence"
+    assert manifest.clips[0].image_sequence == (tmp_path / "frames").resolve()
+
+
 def test_manifest_rejects_duplicate_clip_ids(tmp_path):
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(

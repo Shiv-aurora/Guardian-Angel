@@ -59,12 +59,12 @@ downloaded or extracted.
 
 ### Scope and limitations
 
-The sample supplies six RGB sequences and 4,083 frames. It is too small by
-itself for the planned 10–20-sequence DeadlineAI benchmark, and only three
-sequences contain positive crossing labels. The sample also has no sidecar
+The sample supplies six RGB sequences and 4,083 frames; only three sequences contain positive
+crossing labels. The project subsequently froze all six as `aeb-v1@1.0.0`, explicitly accepting a
+smaller benchmark than the earlier 10–20-sequence target. The sample has no sidecar
 metadata establishing frame rate, temporal spacing, or named weather and
 lighting parameters. The full CARLA archive was therefore not downloaded; a
-separate selection decision is required first.
+full-archive acquisition decision remains separate from this milestone.
 
 See [`source_inventory.json`](source_inventory.json) for the machine-readable
 per-sequence inventory. No final `aeb-v1` manifest, DeadlineAI action labels,

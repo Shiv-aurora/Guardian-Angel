@@ -17,9 +17,22 @@ class DatasetError(ValueError):
 @dataclass(frozen=True, slots=True)
 class ClipSpec:
     id: str
-    video: Path
     annotations: Path
+    video: Path | None = None
+    image_sequence: Path | None = None
+    frame_glob: str = "*.jpg"
     telemetry: Path | None = None
+
+    @property
+    def media_type(self) -> str:
+        return "image_sequence" if self.image_sequence is not None else "video"
+
+    @property
+    def media_path(self) -> Path:
+        path = self.image_sequence if self.image_sequence is not None else self.video
+        if path is None:  # Defensive: the manifest parser enforces exactly one media source.
+            raise DatasetError(f"clip {self.id!r} has no media source")
+        return path
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +61,8 @@ class FrameAnnotation:
     hazard_end: bool = False
     hazard_active: bool | None = None
     event_id: str | None = None
+    source_crossing_label: int | None = None
+    source_frame_filename: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,14 +74,15 @@ class HazardEvent:
     end_timestamp_ms: float | None
     expected_action: Action = Action.BRAKE
 
-    def contains(self, frame_index: int, timestamp_ms: float) -> bool:
+    def contains(self, frame_index: int, timestamp_ms: float | None) -> bool:
         by_frame = (
             self.start_frame is not None
             and self.end_frame is not None
             and self.start_frame <= frame_index <= self.end_frame
         )
         by_time = (
-            self.start_timestamp_ms is not None
+            timestamp_ms is not None
+            and self.start_timestamp_ms is not None
             and self.end_timestamp_ms is not None
             and self.start_timestamp_ms <= timestamp_ms <= self.end_timestamp_ms
         )
@@ -174,24 +190,47 @@ def load_manifest(path: str | Path, *, require_files: bool = True) -> DatasetMan
         if clip_id in seen_ids:
             raise DatasetError(f"duplicate clip id: {clip_id}")
         seen_ids.add(clip_id)
-        video = source_path.parent / _required_string(raw_clip, "video", context=context)
         annotations = source_path.parent / _required_string(
             raw_clip, "annotations", context=context
+        )
+        raw_video = raw_clip.get("video")
+        raw_image_sequence = raw_clip.get("image_sequence")
+        if (raw_video is None) == (raw_image_sequence is None):
+            raise DatasetError(f"{context} needs exactly one of video or image_sequence")
+        if raw_video is not None and (not isinstance(raw_video, str) or not raw_video.strip()):
+            raise DatasetError(f"{context}.video must be a nonempty path string")
+        if raw_image_sequence is not None and (
+            not isinstance(raw_image_sequence, str) or not raw_image_sequence.strip()
+        ):
+            raise DatasetError(f"{context}.image_sequence must be a nonempty path string")
+        raw_frame_glob = raw_clip.get("frame_glob", "*.jpg")
+        if not isinstance(raw_frame_glob, str) or not raw_frame_glob.strip():
+            raise DatasetError(f"{context}.frame_glob must be a nonempty string")
+        video = source_path.parent / raw_video if raw_video is not None else None
+        image_sequence = (
+            source_path.parent / raw_image_sequence if raw_image_sequence is not None else None
         )
         raw_telemetry = raw_clip.get("telemetry")
         if raw_telemetry is not None and not isinstance(raw_telemetry, str):
             raise DatasetError(f"{context}.telemetry must be a path string when provided")
         telemetry = source_path.parent / raw_telemetry if raw_telemetry else None
         clip = ClipSpec(
-            clip_id,
-            video.resolve(),
-            annotations.resolve(),
-            telemetry.resolve() if telemetry else None,
+            id=clip_id,
+            annotations=annotations.resolve(),
+            video=video.resolve() if video else None,
+            image_sequence=image_sequence.resolve() if image_sequence else None,
+            frame_glob=raw_frame_glob,
+            telemetry=telemetry.resolve() if telemetry else None,
         )
         if require_files:
-            for required_path in (clip.video, clip.annotations):
-                if not required_path.is_file():
-                    raise DatasetError(f"required file does not exist: {required_path}")
+            if not clip.annotations.is_file():
+                raise DatasetError(f"required file does not exist: {clip.annotations}")
+            if clip.video is not None and not clip.video.is_file():
+                raise DatasetError(f"required file does not exist: {clip.video}")
+            if clip.image_sequence is not None and not clip.image_sequence.is_dir():
+                raise DatasetError(
+                    f"required image-sequence directory does not exist: {clip.image_sequence}"
+                )
             if clip.telemetry is not None and not clip.telemetry.is_file():
                 raise DatasetError(f"required file does not exist: {clip.telemetry}")
         clips.append(clip)
@@ -243,6 +282,18 @@ def load_annotations(path: str | Path, *, expected_clip_id: str | None = None) -
         event_id = raw_frame.get("event_id")
         if event_id is not None and (not isinstance(event_id, str) or not event_id.strip()):
             raise DatasetError(f"{context}.event_id must be a nonempty string when provided")
+        source_crossing_label = raw_frame.get("source_crossing_label")
+        if source_crossing_label is not None and (
+            isinstance(source_crossing_label, bool) or source_crossing_label not in (0, 1)
+        ):
+            raise DatasetError(f"{context}.source_crossing_label must be 0 or 1 when provided")
+        source_frame_filename = raw_frame.get("source_frame_filename")
+        if source_frame_filename is not None and (
+            not isinstance(source_frame_filename, str) or not source_frame_filename.strip()
+        ):
+            raise DatasetError(
+                f"{context}.source_frame_filename must be a nonempty string when provided"
+            )
         frames.append(
             FrameAnnotation(
                 frame_index=frame_index,
@@ -259,6 +310,8 @@ def load_annotations(path: str | Path, *, expected_clip_id: str | None = None) -
                 hazard_end=bool(raw_frame.get("hazard_end", False)),
                 hazard_active=raw_frame.get("hazard_active"),
                 event_id=event_id,
+                source_crossing_label=source_crossing_label,
+                source_frame_filename=source_frame_filename,
             )
         )
 

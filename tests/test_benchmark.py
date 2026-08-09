@@ -13,6 +13,7 @@ from deadlineai.dataset import ClipAnnotations, FrameAnnotation, derive_hazard_e
 from deadlineai.dataset_tools import VideoMetadata
 from deadlineai.decision import Action
 from deadlineai.detector.base import Detection, Detector
+from deadlineai.media import DecodedFrame
 
 
 class MockDetector(Detector):
@@ -27,33 +28,19 @@ class MockDetector(Detector):
         return [Detection((40, 60, 60, 90), 0.9, 1, "person")]
 
 
-class MockCapture:
-    def __init__(self):
-        self.frames = [
-            np.zeros((100, 100, 3), dtype=np.uint8),
-            np.zeros((100, 100, 3), dtype=np.uint8),
-        ]
-        self.position = 0
+class MockFrameSource:
+    def __init__(self, _clip):
+        pass
 
-    def isOpened(self):
-        return True
-
-    def read(self):
-        if self.position == len(self.frames):
-            return False, None
-        frame = self.frames[self.position]
-        self.position += 1
-        return True, frame
-
-    def get(self, property_id):
-        if property_id == benchmark_module.cv2.CAP_PROP_FPS:
-            return 10.0
-        if property_id == benchmark_module.cv2.CAP_PROP_POS_MSEC:
-            return max(0, self.position - 1) * 100.0
-        return 0.0
-
-    def release(self):
-        return None
+    def __iter__(self):
+        for frame_index in range(2):
+            yield DecodedFrame(
+                frame_index=frame_index,
+                rgb=np.zeros((100, 100, 3), dtype=np.uint8),
+                source_name=f"{frame_index}.jpg",
+                timestamp_ms=frame_index * 100.0,
+                decode_ns=1_000,
+            )
 
 
 def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
@@ -113,7 +100,7 @@ def test_benchmark_harness_writes_raw_mock_evidence(tmp_path, monkeypatch):
         ),
         encoding="utf-8",
     )
-    monkeypatch.setattr(benchmark_module, "_open_video", lambda _path: MockCapture())
+    monkeypatch.setattr(benchmark_module, "FrameSource", MockFrameSource)
     monkeypatch.setattr(
         dataset_tools,
         "inspect_video",

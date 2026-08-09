@@ -52,6 +52,14 @@ def _cpu_description() -> str | None:
     return platform.processor() or None
 
 
+def _integer_command(command: list[str]) -> int | None:
+    value = _command_output(command)
+    try:
+        return int(value) if value is not None else None
+    except ValueError:
+        return None
+
+
 def collect_environment(
     *,
     repository: str | Path | None = None,
@@ -59,6 +67,8 @@ def collect_environment(
     model_name: str | None = None,
     weights_id: str | None = None,
     cpu_threads: int | None = None,
+    interop_threads: int | None = None,
+    preprocess_mode: str | None = None,
     experiment: str | None = None,
     optimization_stage: int | None = None,
     device: str | None = None,
@@ -86,6 +96,21 @@ def collect_environment(
             "processor": platform.processor() or None,
             "cpu_description": _cpu_description(),
             "logical_cpu_count": os.cpu_count(),
+            "physical_cpu_count": (
+                _integer_command(["sysctl", "-n", "hw.physicalcpu"])
+                if sys.platform == "darwin"
+                else None
+            ),
+            "performance_core_count": (
+                _integer_command(["sysctl", "-n", "hw.perflevel0.physicalcpu"])
+                if sys.platform == "darwin"
+                else None
+            ),
+            "efficiency_core_count": (
+                _integer_command(["sysctl", "-n", "hw.perflevel1.physicalcpu"])
+                if sys.platform == "darwin"
+                else None
+            ),
         },
         "dependencies": {
             "torch": _package_version("torch"),
@@ -104,6 +129,17 @@ def collect_environment(
             "model_name": model_name,
             "weights_id": weights_id,
             "cpu_threads": cpu_threads,
+            "interop_threads": interop_threads,
+            "preprocess_mode": preprocess_mode,
             "dataset_fingerprint_sha256": dataset_fingerprint_sha256,
+        },
+        "power_and_thermal": {
+            "power_source": (
+                _command_output(["pmset", "-g", "batt"]) if sys.platform == "darwin" else None
+            ),
+            "thermal_state": (
+                _command_output(["pmset", "-g", "therm"]) if sys.platform == "darwin" else None
+            ),
+            "settings_modified": False,
         },
     }

@@ -18,12 +18,14 @@ data/aeb-v1/*
 !data/aeb-v1/README.md
 !data/aeb-v1/SOURCES.md
 !data/aeb-v1/source_inventory.json
+!data/aeb-v1/manifest.json
 !data/aeb-v1/clips/
 data/aeb-v1/clips/*
 !data/aeb-v1/clips/.gitkeep
 !data/aeb-v1/annotations/
 data/aeb-v1/annotations/*
 !data/aeb-v1/annotations/.gitkeep
+!data/aeb-v1/annotations/*.json
 !data/aeb-v1/telemetry/
 data/aeb-v1/telemetry/*
 !data/aeb-v1/telemetry/.gitkeep

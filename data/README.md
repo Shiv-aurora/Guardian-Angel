@@ -1,12 +1,13 @@
 # DeadlineAI AEB dataset contract
 
-No benchmark data is included in this repository. Test fixtures and mocked detector outputs are
-software tests only and must never be described as benchmark evidence.
+Bulk benchmark imagery is not committed. The frozen `aeb-v1` manifest and derived annotations are
+versioned because they can be deterministically reconstructed from the verified upstream archive.
+Test fixtures and mocked detector outputs remain software tests only.
 
 ## Manifest
 
-The externally supplied dataset will use `data/aeb-v1/manifest.json`. This is a format example with
-placeholders, not a manifest or a claim that any clip exists:
+Each clip supplies exactly one of `video` or `image_sequence`. The frozen dataset uses ordered JPEG
+image sequences:
 
 ```json
 {
@@ -16,16 +17,17 @@ placeholders, not a manifest or a claim that any clip exists:
   "clips": [
     {
       "id": "<clip-id>",
-      "video": "clips/<video-file>",
+      "image_sequence": "<path-to-source-sequence>",
+      "frame_glob": "*.jpg",
       "annotations": "annotations/<annotation-file>",
-      "telemetry": "telemetry/<telemetry-file>"
+      "telemetry": "<optional-telemetry-file>"
     }
   ]
 }
 ```
 
-Paths are relative to the manifest. Clip IDs must be unique. Video and annotations are required;
-telemetry is optional.
+Paths are relative to the manifest. Clip IDs must be unique. Media and annotations are required;
+telemetry is optional. Image filenames need unique, contiguous numeric prefixes beginning at zero.
 
 ## Annotation contract
 
@@ -39,9 +41,8 @@ measurements but are excluded from quality denominators.
   "frames": [
     {
       "frame_index": 42,
-      "timestamp_ms": 1400.0,
-      "person_present": true,
-      "ground_truth_bbox_xyxy": [120.0, 80.0, 210.0, 300.0],
+      "source_crossing_label": 1,
+      "source_frame_filename": "42-1.jpg",
       "expected_action": "BRAKE",
       "event_id": "<hazard-event-id>",
       "hazard_start": true,
@@ -54,15 +55,14 @@ measurements but are excluded from quality denominators.
       "id": "<hazard-event-id>",
       "start_frame": 42,
       "end_frame": 63,
-      "start_timestamp_ms": 1400.0,
-      "end_timestamp_ms": 2100.0,
       "expected_action": "BRAKE"
     }
   ]
 }
 ```
 
-Each frame requires `frame_index` or `timestamp_ms`; both are recommended. `person_present`, the
+Each frame requires `frame_index` or `timestamp_ms`. `source_crossing_label` preserves the upstream
+DVS-PedX label and must be 0 or 1 when present. `person_present`, the
 pixel-space `[x_min, y_min, x_max, y_max]` pedestrian box, and expected action may be omitted when
 that ground truth is unavailable. Valid actions are only `CLEAR`, `WARN`, and `BRAKE`; legacy action
 strings are rejected.
@@ -73,9 +73,14 @@ When omitted, the loader can derive events from consistent frame `event_id` valu
 deadline metrics. A frame is also hazardous when linked to an event or inside a declared event
 range.
 
+The frozen action mapping is: every upstream label-1 frame is `BRAKE`; up to 30 immediately
+preceding label-0 frames per contiguous crossing segment are `WARN`; every remaining frame is
+`CLEAR`. `BRAKE` wins overlaps. The 30-frame window is a benchmark definition, not an automotive
+safety standard.
+
 ## Simulated vehicle telemetry contract
 
-Telemetry is optional UTF-8 JSON Lines ordered by `timestamp`. The current shared timebase is
+Telemetry is optional UTF-8 JSON Lines ordered by `timestamp`. When a shared timebase exists it is
 milliseconds from the start of the clip, matching annotation `timestamp_ms` and decoded frame
 timestamps.
 
@@ -94,7 +99,8 @@ Optional fields:
 - `relative_speed_mps`: signed relative speed;
 - additional numeric fields, retained in `extras` for future controlled studies.
 
-Optional values may be absent on any sample and are never generated or repaired. The benchmark
+The frozen DVS-PedX benchmark has no telemetry because none is supplied upstream. Optional values
+may be absent and are never generated or repaired. The benchmark
 joins each frame to the latest telemetry sample at or before the frame timestamp. Telemetry does not
 imply radar, sensor fusion, collision physics, or production vehicle control.
 
@@ -106,10 +112,9 @@ deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
 deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
-`validate-dataset` remains a compatibility alias for structural validation. Validation checks
-referenced files, JSON structure, identifiers, timestamps, telemetry ordering, event ranges,
-bounding boxes, video metadata, and video-relative bounds. It never runs inference or modifies
-inputs.
+`validate-dataset` remains a compatibility alias. Validation checks referenced files, every image
+decode, frame ordering, JSON structure, identifiers, timestamps when available, telemetry ordering,
+event ranges, bounding boxes, and media-relative bounds. It never runs inference or modifies inputs.
 
 Audit reports media and label coverage. Fingerprinting hashes the manifest and every referenced
 video, annotation, and telemetry file. The canonical digest is recorded in benchmark evidence.

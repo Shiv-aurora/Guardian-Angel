@@ -13,12 +13,14 @@ import cv2
 
 from deadlineai.dataset import (
     ClipAnnotations,
+    ClipSpec,
     DatasetError,
     DatasetManifest,
     derive_hazard_events,
     load_annotations,
     load_manifest,
 )
+from deadlineai.media import inspect_rgb_image, ordered_image_paths
 from deadlineai.telemetry import TelemetrySeries, load_telemetry
 
 
@@ -29,6 +31,7 @@ class VideoMetadata:
     duration_ms: float | None
     width: int | None
     height: int | None
+    media_type: str = "video"
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +62,23 @@ def inspect_video(path: str | Path) -> VideoMetadata:
     height = round(raw_height) if raw_height > 0 else None
     duration_ms = frame_count * 1000.0 / fps if frame_count is not None and fps else None
     return VideoMetadata(frame_count, fps, duration_ms, width, height)
+
+
+def inspect_image_sequence(directory: Path, frame_glob: str) -> VideoMetadata:
+    """Validate every source image without assigning an invented timebase."""
+    paths = ordered_image_paths(directory, frame_glob)
+    dimensions = {inspect_rgb_image(path) for path in paths}
+    if len(dimensions) != 1:
+        raise DatasetError(f"image sequence has inconsistent frame dimensions: {directory}")
+    width, height = next(iter(dimensions))
+    return VideoMetadata(len(paths), None, None, width, height, "image_sequence")
+
+
+def inspect_clip_media(clip: ClipSpec) -> VideoMetadata:
+    if clip.image_sequence is not None:
+        return inspect_image_sequence(clip.image_sequence, clip.frame_glob)
+    assert clip.video is not None
+    return inspect_video(clip.video)
 
 
 def _validate_annotation_bounds(
@@ -164,7 +184,7 @@ def validate_dataset_files(path: str | Path) -> DatasetValidationReport:
     telemetry_by_clip: dict[str, TelemetrySeries] = {}
 
     for clip in manifest.clips:
-        video = inspect_video(clip.video)
+        video = inspect_clip_media(clip)
         annotations = load_annotations(clip.annotations, expected_clip_id=clip.id)
         _validate_annotation_bounds(clip.id, annotations, video)
         _validate_hazard_transitions(clip.id, annotations)
@@ -194,6 +214,8 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
     hazard_events = 0
     telemetry_rows = 0
     clips_missing_bboxes: list[str] = []
+    clips_without_bboxes: list[str] = []
+    ground_truth_bbox_frames = 0
     clips_without_telemetry: list[str] = []
     clips_missing_optional_telemetry_fields: list[str] = []
     optional_fields_by_clip: dict[str, list[str]] = {}
@@ -217,6 +239,12 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
             for frame in annotations.frames
         ):
             clips_missing_bboxes.append(clip.id)
+        clip_bbox_count = sum(
+            frame.ground_truth_bbox_xyxy is not None for frame in annotations.frames
+        )
+        ground_truth_bbox_frames += clip_bbox_count
+        if clip_bbox_count == 0:
+            clips_without_bboxes.append(clip.id)
 
         telemetry = report.telemetry.get(clip.id)
         if telemetry is None:
@@ -242,6 +270,7 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
         clip_summaries.append(
             {
                 "clip_id": clip.id,
+                "media_type": clip.media_type,
                 "reported_frame_count": video.reported_frame_count,
                 "duration_ms": video.duration_ms,
                 "annotated_frames": len(annotations.frames),
@@ -261,6 +290,7 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
             if all(value is not None for value in durations)
             else None
         ),
+        "source_time_available": all(value is not None for value in durations),
         "reported_total_frame_count": (
             sum(value for value in frame_counts if value is not None)
             if all(value is not None for value in frame_counts)
@@ -273,6 +303,8 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
         "hazard_event_count": hazard_events,
         "telemetry_row_count": telemetry_rows,
         "clips_missing_optional_bounding_boxes": sorted(clips_missing_bboxes),
+        "clips_without_ground_truth_bounding_boxes": sorted(clips_without_bboxes),
+        "ground_truth_bounding_box_frame_count": ground_truth_bbox_frames,
         "clips_without_telemetry": sorted(clips_without_telemetry),
         "clips_missing_optional_telemetry_fields": sorted(clips_missing_optional_telemetry_fields),
         "optional_telemetry_fields_by_clip": optional_fields_by_clip,
@@ -300,12 +332,15 @@ def compute_dataset_fingerprint(
     root = manifest.source_path.parent
     source_entries: list[tuple[str | None, str, Path]] = [(None, "manifest", manifest.source_path)]
     for clip in manifest.clips:
-        source_entries.extend(
-            [
-                (clip.id, "annotations", clip.annotations),
-                (clip.id, "video", clip.video),
-            ]
-        )
+        source_entries.append((clip.id, "annotations", clip.annotations))
+        if clip.video is not None:
+            source_entries.append((clip.id, "video", clip.video))
+        else:
+            assert clip.image_sequence is not None
+            source_entries.extend(
+                (clip.id, "image_frame", path)
+                for path in ordered_image_paths(clip.image_sequence, clip.frame_glob)
+            )
         if clip.telemetry is not None:
             source_entries.append((clip.id, "telemetry", clip.telemetry))
 

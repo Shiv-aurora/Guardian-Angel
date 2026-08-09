@@ -14,6 +14,8 @@ runs = 5
 seed = 0
 # Fixed reference setting, not the result of performance tuning.
 cpu_threads = 1
+interop_threads = 1
+preprocess_mode = "baseline"
 
 [detector]
 model = "ssdlite320_mobilenet_v3_large"

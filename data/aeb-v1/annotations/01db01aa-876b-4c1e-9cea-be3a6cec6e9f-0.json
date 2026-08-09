@@ -1,0 +1,6320 @@
+{
+  "annotation_definition": {
+    "brake": "upstream crossing label 1",
+    "clear": "all remaining frames",
+    "source_time_available": false,
+    "warn": "up to 30 immediately preceding label-0 frames per crossing segment"
+  },
+  "clip_id": "01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0",
+  "events": [],
+  "frames": [
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 0,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "0-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 1,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "1-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 2,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "2-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 3,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "3-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 4,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "4-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 5,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "5-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 6,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "6-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 7,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "7-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 8,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "8-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 9,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "9-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 10,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "10-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 11,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "11-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 12,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "12-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 13,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "13-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 14,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "14-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 15,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "15-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 16,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "16-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 17,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "17-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 18,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "18-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 19,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "19-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 20,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "20-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 21,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "21-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 22,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "22-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 23,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "23-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 24,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "24-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 25,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "25-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 26,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "26-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 27,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "27-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 28,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "28-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 29,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "29-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 30,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "30-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 31,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "31-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 32,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "32-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 33,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "33-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 34,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "34-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 35,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "35-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 36,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "36-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 37,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "37-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 38,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "38-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 39,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "39-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 40,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "40-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 41,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "41-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 42,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "42-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 43,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "43-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 44,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "44-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 45,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "45-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 46,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "46-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 47,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "47-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 48,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "48-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 49,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "49-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 50,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "50-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 51,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "51-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 52,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "52-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 53,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "53-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 54,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "54-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 55,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "55-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 56,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "56-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 57,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "57-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 58,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "58-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 59,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "59-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 60,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "60-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 61,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "61-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 62,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "62-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 63,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "63-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 64,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "64-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 65,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "65-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 66,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "66-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 67,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "67-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 68,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "68-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 69,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "69-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 70,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "70-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 71,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "71-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 72,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "72-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 73,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "73-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 74,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "74-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 75,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "75-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 76,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "76-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 77,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "77-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 78,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "78-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 79,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "79-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 80,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "80-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 81,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "81-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 82,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "82-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 83,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "83-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 84,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "84-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 85,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "85-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 86,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "86-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 87,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "87-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 88,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "88-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 89,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "89-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 90,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "90-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 91,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "91-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 92,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "92-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 93,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "93-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 94,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "94-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 95,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "95-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 96,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "96-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 97,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "97-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 98,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "98-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 99,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "99-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 100,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "100-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 101,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "101-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 102,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "102-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 103,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "103-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 104,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "104-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 105,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "105-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 106,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "106-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 107,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "107-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 108,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "108-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 109,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "109-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 110,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "110-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 111,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "111-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 112,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "112-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 113,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "113-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 114,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "114-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 115,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "115-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 116,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "116-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 117,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "117-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 118,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "118-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 119,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "119-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 120,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "120-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 121,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "121-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 122,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "122-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 123,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "123-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 124,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "124-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 125,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "125-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 126,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "126-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 127,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "127-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 128,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "128-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 129,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "129-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 130,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "130-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 131,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "131-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 132,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "132-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 133,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "133-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 134,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "134-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 135,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "135-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 136,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "136-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 137,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "137-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 138,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "138-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 139,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "139-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 140,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "140-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 141,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "141-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 142,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "142-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 143,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "143-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 144,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "144-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 145,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "145-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 146,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "146-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 147,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "147-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 148,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "148-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 149,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "149-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 150,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "150-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 151,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "151-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 152,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "152-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 153,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "153-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 154,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "154-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 155,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "155-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 156,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "156-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 157,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "157-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 158,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "158-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 159,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "159-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 160,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "160-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 161,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "161-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 162,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "162-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 163,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "163-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 164,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "164-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 165,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "165-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 166,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "166-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 167,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "167-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 168,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "168-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 169,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "169-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 170,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "170-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 171,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "171-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 172,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "172-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 173,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "173-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 174,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "174-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 175,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "175-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 176,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "176-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 177,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "177-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 178,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "178-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 179,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "179-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 180,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "180-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 181,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "181-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 182,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "182-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 183,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "183-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 184,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "184-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 185,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "185-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 186,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "186-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 187,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "187-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 188,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "188-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 189,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "189-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 190,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "190-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 191,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "191-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 192,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "192-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 193,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "193-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 194,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "194-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 195,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "195-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 196,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "196-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 197,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "197-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 198,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "198-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 199,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "199-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 200,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "200-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 201,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "201-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 202,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "202-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 203,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "203-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 204,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "204-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 205,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "205-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 206,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "206-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 207,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "207-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 208,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "208-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 209,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "209-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 210,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "210-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 211,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "211-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 212,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "212-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 213,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "213-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 214,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "214-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 215,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "215-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 216,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "216-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 217,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "217-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 218,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "218-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 219,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "219-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 220,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "220-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 221,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "221-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 222,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "222-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 223,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "223-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 224,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "224-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 225,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "225-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 226,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "226-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 227,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "227-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 228,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "228-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 229,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "229-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 230,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "230-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 231,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "231-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 232,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "232-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 233,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "233-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 234,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "234-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 235,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "235-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 236,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "236-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 237,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "237-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 238,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "238-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 239,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "239-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 240,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "240-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 241,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "241-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 242,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "242-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 243,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "243-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 244,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "244-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 245,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "245-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 246,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "246-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 247,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "247-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 248,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "248-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 249,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "249-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 250,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "250-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 251,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "251-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 252,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "252-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 253,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "253-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 254,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "254-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 255,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "255-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 256,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "256-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 257,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "257-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 258,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "258-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 259,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "259-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 260,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "260-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 261,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "261-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 262,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "262-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 263,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "263-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 264,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "264-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 265,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "265-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 266,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "266-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 267,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "267-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 268,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "268-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 269,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "269-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 270,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "270-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 271,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "271-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 272,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "272-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 273,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "273-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 274,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "274-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 275,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "275-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 276,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "276-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 277,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "277-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 278,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "278-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 279,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "279-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 280,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "280-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 281,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "281-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 282,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "282-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 283,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "283-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 284,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "284-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 285,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "285-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 286,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "286-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 287,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "287-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 288,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "288-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 289,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "289-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 290,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "290-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 291,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "291-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 292,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "292-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 293,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "293-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 294,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "294-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 295,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "295-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 296,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "296-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 297,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "297-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 298,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "298-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 299,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "299-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 300,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "300-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 301,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "301-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 302,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "302-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 303,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "303-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 304,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "304-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 305,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "305-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 306,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "306-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 307,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "307-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 308,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "308-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 309,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "309-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 310,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "310-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 311,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "311-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 312,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "312-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 313,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "313-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 314,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "314-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 315,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "315-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 316,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "316-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 317,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "317-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 318,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "318-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 319,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "319-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 320,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "320-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 321,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "321-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 322,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "322-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 323,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "323-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 324,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "324-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 325,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "325-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 326,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "326-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 327,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "327-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 328,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "328-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 329,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "329-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 330,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "330-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 331,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "331-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 332,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "332-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 333,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "333-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 334,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "334-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 335,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "335-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 336,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "336-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 337,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "337-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 338,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "338-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 339,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "339-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 340,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "340-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 341,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "341-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 342,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "342-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 343,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "343-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 344,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "344-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 345,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "345-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 346,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "346-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 347,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "347-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 348,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "348-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 349,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "349-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 350,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "350-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 351,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "351-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 352,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "352-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 353,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "353-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 354,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "354-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 355,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "355-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 356,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "356-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 357,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "357-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 358,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "358-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 359,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "359-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 360,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "360-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 361,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "361-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 362,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "362-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 363,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "363-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 364,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "364-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 365,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "365-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 366,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "366-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 367,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "367-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 368,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "368-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 369,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "369-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 370,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "370-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 371,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "371-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 372,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "372-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 373,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "373-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 374,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "374-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 375,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "375-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 376,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "376-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 377,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "377-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 378,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "378-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 379,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "379-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 380,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "380-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 381,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "381-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 382,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "382-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 383,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "383-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 384,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "384-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 385,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "385-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 386,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "386-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 387,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "387-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 388,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "388-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 389,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "389-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 390,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "390-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 391,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "391-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 392,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "392-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 393,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "393-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 394,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "394-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 395,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "395-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 396,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "396-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 397,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "397-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 398,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "398-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 399,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "399-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 400,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "400-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 401,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "401-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 402,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "402-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 403,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "403-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 404,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "404-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 405,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "405-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 406,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "406-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 407,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "407-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 408,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "408-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 409,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "409-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 410,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "410-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 411,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "411-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 412,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "412-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 413,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "413-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 414,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "414-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 415,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "415-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 416,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "416-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 417,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "417-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 418,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "418-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 419,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "419-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 420,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "420-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 421,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "421-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 422,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "422-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 423,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "423-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 424,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "424-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 425,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "425-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 426,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "426-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 427,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "427-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 428,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "428-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 429,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "429-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 430,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "430-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 431,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "431-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 432,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "432-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 433,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "433-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 434,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "434-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 435,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "435-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 436,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "436-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 437,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "437-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 438,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "438-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 439,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "439-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 440,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "440-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 441,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "441-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 442,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "442-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 443,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "443-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 444,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "444-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 445,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "445-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 446,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "446-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 447,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "447-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 448,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "448-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 449,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "449-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 450,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "450-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 451,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "451-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 452,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "452-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 453,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "453-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 454,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "454-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 455,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "455-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 456,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "456-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 457,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "457-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 458,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "458-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 459,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "459-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 460,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "460-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 461,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "461-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 462,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "462-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 463,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "463-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 464,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "464-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 465,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "465-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 466,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "466-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 467,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "467-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 468,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "468-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 469,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "469-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 470,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "470-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 471,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "471-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 472,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "472-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 473,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "473-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 474,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "474-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 475,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "475-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 476,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "476-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 477,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "477-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 478,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "478-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 479,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "479-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 480,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "480-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 481,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "481-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 482,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "482-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 483,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "483-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 484,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "484-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 485,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "485-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 486,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "486-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 487,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "487-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 488,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "488-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 489,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "489-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 490,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "490-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 491,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "491-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 492,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "492-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 493,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "493-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 494,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "494-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 495,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "495-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 496,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "496-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 497,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "497-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 498,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "498-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 499,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "499-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 500,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "500-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 501,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "501-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 502,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "502-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 503,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "503-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 504,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "504-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 505,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "505-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 506,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "506-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 507,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "507-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 508,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "508-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 509,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "509-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 510,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "510-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 511,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "511-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 512,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "512-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 513,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "513-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 514,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "514-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 515,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "515-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 516,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "516-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 517,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "517-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 518,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "518-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 519,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "519-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 520,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "520-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 521,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "521-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 522,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "522-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 523,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "523-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 524,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "524-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 525,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "525-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 526,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "526-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 527,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "527-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 528,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "528-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 529,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "529-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 530,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "530-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 531,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "531-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 532,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "532-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 533,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "533-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 534,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "534-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 535,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "535-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 536,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "536-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 537,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "537-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 538,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "538-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 539,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "539-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 540,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "540-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 541,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "541-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 542,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "542-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 543,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "543-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 544,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "544-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 545,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "545-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 546,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "546-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 547,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "547-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 548,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "548-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 549,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "549-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 550,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "550-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 551,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "551-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 552,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "552-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 553,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "553-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 554,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "554-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 555,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "555-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 556,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "556-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 557,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "557-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 558,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "558-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 559,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "559-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 560,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "560-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 561,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "561-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 562,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "562-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 563,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "563-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 564,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "564-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 565,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "565-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 566,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "566-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 567,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "567-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 568,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "568-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 569,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "569-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 570,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "570-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 571,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "571-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 572,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "572-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 573,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "573-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 574,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "574-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 575,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "575-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 576,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "576-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 577,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "577-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 578,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "578-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 579,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "579-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 580,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "580-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 581,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "581-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 582,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "582-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 583,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "583-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 584,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "584-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 585,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "585-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 586,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "586-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 587,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "587-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 588,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "588-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 589,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "589-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 590,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "590-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 591,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "591-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 592,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "592-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 593,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "593-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 594,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "594-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 595,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "595-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 596,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "596-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 597,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "597-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 598,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "598-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 599,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "599-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 600,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "600-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 601,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "601-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 602,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "602-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 603,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "603-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 604,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "604-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 605,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "605-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 606,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "606-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 607,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "607-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 608,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "608-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 609,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "609-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 610,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "610-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 611,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "611-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 612,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "612-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 613,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "613-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 614,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "614-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 615,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "615-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 616,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "616-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 617,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "617-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 618,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "618-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 619,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "619-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 620,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "620-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 621,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "621-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 622,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "622-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 623,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "623-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 624,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "624-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 625,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "625-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 626,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "626-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 627,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "627-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 628,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "628-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 629,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "629-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 630,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "630-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 631,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "631-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 632,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "632-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 633,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "633-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 634,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "634-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 635,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "635-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 636,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "636-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 637,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "637-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 638,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "638-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 639,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "639-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 640,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "640-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 641,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "641-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 642,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "642-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 643,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "643-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 644,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "644-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 645,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "645-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 646,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "646-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 647,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "647-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 648,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "648-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 649,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "649-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 650,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "650-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 651,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "651-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 652,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "652-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 653,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "653-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 654,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "654-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 655,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "655-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 656,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "656-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 657,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "657-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 658,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "658-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 659,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "659-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 660,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "660-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 661,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "661-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 662,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "662-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 663,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "663-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 664,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "664-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 665,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "665-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 666,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "666-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 667,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "667-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 668,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "668-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 669,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "669-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 670,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "670-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 671,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "671-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 672,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "672-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 673,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "673-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 674,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "674-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 675,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "675-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 676,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "676-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 677,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "677-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 678,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "678-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 679,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "679-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 680,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "680-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 681,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "681-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 682,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "682-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 683,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "683-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 684,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "684-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 685,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "685-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 686,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "686-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 687,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "687-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 688,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "688-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 689,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "689-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 690,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "690-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 691,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "691-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 692,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "692-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 693,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "693-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 694,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "694-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 695,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "695-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 696,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "696-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 697,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "697-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 698,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "698-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 699,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "699-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 700,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "700-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 701,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "701-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 702,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "702-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 703,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "703-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 704,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "704-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 705,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "705-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 706,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "706-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 707,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "707-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 708,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "708-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 709,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "709-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 710,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "710-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 711,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "711-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 712,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "712-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 713,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "713-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 714,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "714-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 715,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "715-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 716,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "716-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 717,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "717-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 718,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "718-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 719,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "719-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 720,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "720-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 721,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "721-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 722,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "722-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 723,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "723-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 724,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "724-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 725,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "725-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 726,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "726-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 727,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "727-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 728,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "728-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 729,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "729-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 730,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "730-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 731,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "731-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 732,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "732-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 733,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "733-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 734,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "734-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 735,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "735-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 736,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "736-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 737,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "737-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 738,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "738-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 739,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "739-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 740,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "740-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 741,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "741-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 742,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "742-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 743,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "743-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 744,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "744-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 745,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "745-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 746,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "746-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 747,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "747-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 748,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "748-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 749,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "749-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 750,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "750-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 751,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "751-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 752,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "752-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 753,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "753-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 754,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "754-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 755,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "755-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 756,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "756-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 757,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "757-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 758,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "758-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 759,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "759-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 760,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "760-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 761,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "761-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 762,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "762-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 763,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "763-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 764,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "764-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 765,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "765-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 766,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "766-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 767,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "767-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 768,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "768-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 769,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "769-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 770,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "770-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 771,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "771-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 772,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "772-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 773,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "773-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 774,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "774-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 775,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "775-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 776,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "776-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 777,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "777-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 778,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "778-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 779,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "779-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 780,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "780-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 781,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "781-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 782,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "782-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 783,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "783-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 784,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "784-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 785,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "785-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 786,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "786-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 787,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "787-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 788,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "788-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 789,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "789-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 790,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "790-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 791,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "791-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 792,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "792-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 793,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "793-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 794,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "794-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 795,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "795-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 796,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "796-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 797,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "797-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 798,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "798-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 799,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "799-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 800,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "800-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 801,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "801-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 802,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "802-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 803,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "803-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 804,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "804-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 805,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "805-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 806,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "806-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 807,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "807-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 808,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "808-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 809,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "809-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 810,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "810-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 811,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "811-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 812,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "812-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 813,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "813-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 814,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "814-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 815,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "815-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 816,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "816-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 817,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "817-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 818,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "818-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 819,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "819-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 820,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "820-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 821,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "821-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 822,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "822-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 823,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "823-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 824,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "824-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 825,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "825-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 826,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "826-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 827,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "827-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 828,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "828-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 829,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "829-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 830,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "830-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 831,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "831-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 832,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "832-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 833,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "833-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 834,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "834-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 835,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "835-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 836,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "836-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 837,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "837-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 838,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "838-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 839,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "839-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 840,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "840-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 841,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "841-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 842,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "842-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 843,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "843-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 844,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "844-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 845,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "845-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 846,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "846-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 847,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "847-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 848,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "848-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 849,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "849-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 850,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "850-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 851,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "851-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 852,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "852-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 853,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "853-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 854,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "854-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 855,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "855-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 856,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "856-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 857,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "857-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 858,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "858-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 859,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "859-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 860,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "860-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 861,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "861-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 862,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "862-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 863,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "863-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 864,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "864-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 865,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "865-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 866,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "866-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 867,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "867-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 868,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "868-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 869,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "869-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 870,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "870-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 871,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "871-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 872,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "872-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 873,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "873-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 874,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "874-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 875,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "875-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 876,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "876-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 877,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "877-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 878,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "878-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 879,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "879-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 880,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "880-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 881,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "881-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 882,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "882-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 883,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "883-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 884,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "884-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 885,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "885-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 886,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "886-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 887,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "887-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 888,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "888-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 889,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "889-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 890,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "890-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 891,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "891-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 892,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "892-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 893,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "893-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 894,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "894-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 895,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "895-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 896,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "896-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 897,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "897-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 898,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "898-0.jpg"
+    },
+    {
+      "expected_action": "CLEAR",
+      "frame_index": 899,
+      "hazard_active": false,
+      "source_crossing_label": 0,
+      "source_frame_filename": "899-0.jpg"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "dataset": "DVS-PedX",
+    "label_semantics": {
+      "0": "non-crossing",
+      "1": "crossing"
+    }
+  }
+}

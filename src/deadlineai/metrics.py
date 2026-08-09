@@ -36,6 +36,12 @@ def _latency_summary(records: Sequence[dict[str, Any]], field: str) -> dict[str,
     }
 
 
+def _optional_latency_summary(
+    records: Sequence[dict[str, Any]], field: str
+) -> dict[str, float | None]:
+    return _latency_summary([record for record in records if record.get(field) is not None], field)
+
+
 def calculate_summary(
     frame_records: Iterable[dict[str, Any]],
     event_records: Iterable[dict[str, Any]],
@@ -118,6 +124,11 @@ def calculate_summary(
         for event in events
         if event.get("detection_delay_ms") is not None
     ]
+    total_pipeline_ns = sum(int(frame["total_ns"]) for frame in frames)
+    action_distribution = {
+        action: sum(frame.get("action") == action for frame in frames)
+        for action in ("CLEAR", "WARN", "BRAKE")
+    }
 
     return {
         "schema_version": 1,
@@ -126,8 +137,13 @@ def calculate_summary(
             "inference_latency": _latency_summary(frames, "inference_ns"),
             "decision_latency": _latency_summary(frames, "decision_ns"),
             "end_to_end_latency": _latency_summary(frames, "total_ns"),
-            "elapsed_s": elapsed_s,
-            "throughput_fps": evaluated / elapsed_s if elapsed_s > 0 else None,
+            "decode_latency_informational": _optional_latency_summary(frames, "decode_ns"),
+            "pipeline_elapsed_s": total_pipeline_ns / 1_000_000_000.0,
+            "throughput_fps": (
+                evaluated * 1_000_000_000.0 / total_pipeline_ns if total_pipeline_ns > 0 else None
+            ),
+            "observed_wall_elapsed_s": elapsed_s,
+            "observed_wall_throughput_fps": evaluated / elapsed_s if elapsed_s > 0 else None,
             "peak_process_rss_bytes": peak_rss_bytes,
         },
         "deadline": {
@@ -161,6 +177,7 @@ def calculate_summary(
                 "false_brake_rate": _rate(false_brakes, non_brake_frames),
                 "missed_brake_count": missed_brakes,
                 "missed_brake_rate": _rate(missed_brakes, expected_brakes),
+                "prediction_distribution": action_distribution,
             },
             "hazard_events": {
                 "evaluated_events": len(events),
@@ -188,7 +205,14 @@ def calculate_summary(
         },
         "measurement_notes": {
             "percentile_method": "linear interpolation between adjacent ordered observations",
-            "throughput_scope": "measured frame loop, excluding model load and warmup",
+            "throughput_scope": (
+                "sum of canonical decoded-RGB-to-decision pipeline timings; media decode excluded"
+            ),
+            "observed_wall_throughput_scope": (
+                "measured media loop including decode and orchestration; model load and warmup "
+                "excluded"
+            ),
+            "decode_latency_scope": "informational JPEG/video load and RGB decode outside pipeline",
             "peak_rss_scope": "maximum sampled process RSS after measured frames",
             "person_detection_matching": (
                 "frame-level presence; when a ground-truth box exists, a detection needs IoU >= "

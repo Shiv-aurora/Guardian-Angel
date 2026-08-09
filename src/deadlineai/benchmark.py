@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import random
 import time
@@ -10,7 +12,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import cv2
 import numpy as np
 import psutil
 
@@ -27,6 +28,7 @@ from deadlineai.detector.base import Detector
 from deadlineai.detector.torch_ssdlite import COCO_PERSON_CLASS_ID, TorchSSDLiteDetector
 from deadlineai.environment import collect_environment
 from deadlineai.evidence import EvidenceWriter
+from deadlineai.media import FrameSource
 from deadlineai.metrics import calculate_summary
 from deadlineai.pipeline import PerceptionPipeline
 from deadlineai.telemetry import TelemetrySeries
@@ -53,6 +55,8 @@ class BenchmarkConfig:
     confidence_threshold: float = 0.5
     iou_threshold: float = 0.5
     cpu_threads: int = 1
+    interop_threads: int = 1
+    preprocess_mode: str = "baseline"
     seed: int = 0
     warning_region: NormalizedRegion = field(
         default_factory=lambda: NormalizedRegion(0.15, 0.20, 0.85, 1.00)
@@ -64,14 +68,14 @@ class BenchmarkConfig:
     def __post_init__(self) -> None:
         if not self.experiment.strip():
             raise ValueError("experiment must be a nonempty string")
-        if self.optimization_stage != 0:
-            raise ValueError("Phase 1.5 supports optimization_stage 0 only")
+        if self.optimization_stage < 0:
+            raise ValueError("optimization_stage must be nonnegative")
         if self.backend != "torch-cpu":
             raise ValueError(f"unsupported backend: {self.backend}; available: torch-cpu")
         if self.device != "cpu":
-            raise ValueError("Phase 1.5 baseline device must be cpu")
+            raise ValueError("DeadlineAI Arm CPU experiments require device=cpu")
         if self.precision != "fp32":
-            raise ValueError("Phase 1.5 baseline precision must be fp32")
+            raise ValueError("the current PyTorch runtime path requires precision=fp32")
         if self.model_name != "ssdlite320_mobilenet_v3_large":
             raise ValueError("Phase 1.5 supports the frozen SSDLite model only")
         if self.weights_id != "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1":
@@ -88,6 +92,10 @@ class BenchmarkConfig:
             raise ValueError("runs must be at least 1")
         if self.cpu_threads < 1:
             raise ValueError("cpu_threads must be at least 1")
+        if self.interop_threads < 1:
+            raise ValueError("interop_threads must be at least 1")
+        if self.preprocess_mode not in {"baseline", "direct-tensor"}:
+            raise ValueError(f"unsupported preprocessing mode: {self.preprocess_mode}")
         if not 0.0 <= self.confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
         if not 0.0 <= self.iou_threshold <= 1.0:
@@ -105,23 +113,10 @@ def _detector_for(config: BenchmarkConfig) -> Detector:
         return TorchSSDLiteDetector(
             confidence_threshold=config.confidence_threshold,
             cpu_threads=config.cpu_threads,
+            interop_threads=config.interop_threads,
+            preprocess_mode=config.preprocess_mode,
         )
     raise ValueError(f"unsupported backend: {config.backend}")
-
-
-def _open_video(path: Path) -> cv2.VideoCapture:
-    capture = cv2.VideoCapture(str(path))
-    if not capture.isOpened():
-        capture.release()
-        raise RuntimeError(f"could not open video: {path}")
-    return capture
-
-
-def _frame_timestamp_ms(capture: cv2.VideoCapture, frame_index: int, fps: float) -> float:
-    reported = float(capture.get(cv2.CAP_PROP_POS_MSEC))
-    if reported > 0 or frame_index == 0:
-        return reported
-    return frame_index * 1000.0 / fps if fps > 0 else float(frame_index)
 
 
 def _annotation_for_frame(
@@ -129,17 +124,17 @@ def _annotation_for_frame(
     by_index: dict[int, FrameAnnotation],
     *,
     frame_index: int,
-    timestamp_ms: float,
-    fps: float,
+    timestamp_ms: float | None,
+    fps: float | None,
 ) -> FrameAnnotation | None:
     direct = by_index.get(frame_index)
     if direct is not None:
         return direct
     timestamped = [item for item in annotations.frames if item.timestamp_ms is not None]
-    if not timestamped:
+    if timestamp_ms is None or not timestamped:
         return None
     closest = min(timestamped, key=lambda item: abs(float(item.timestamp_ms) - timestamp_ms))
-    tolerance_ms = 500.0 / fps if fps > 0 else 0.5
+    tolerance_ms = 500.0 / fps if fps is not None and fps > 0 else 0.5
     if abs(float(closest.timestamp_ms) - timestamp_ms) <= tolerance_ms:
         return closest
     return None
@@ -150,7 +145,7 @@ def _is_hazard_frame(
     events: tuple[HazardEvent, ...],
     *,
     frame_index: int,
-    timestamp_ms: float,
+    timestamp_ms: float | None,
     transition_active: bool | None = None,
 ) -> bool | None:
     if annotation is not None and annotation.hazard_active is not None:
@@ -181,15 +176,14 @@ def _warmup(pipeline: PerceptionPipeline, manifest: DatasetManifest, count: int)
     if count == 0:
         return
     first_clip = manifest.clips[0]
-    capture = _open_video(first_clip.video)
     try:
-        success, frame = capture.read()
-        if not success:
-            raise RuntimeError(f"video contains no decodable frames: {first_clip.video}")
-        for _ in range(count):
-            pipeline.process_frame(frame)
-    finally:
-        capture.release()
+        frame = next(iter(FrameSource(first_clip))).rgb
+    except StopIteration as exc:
+        raise RuntimeError(
+            f"media source contains no decodable frames: {first_clip.media_path}"
+        ) from exc
+    for _ in range(count):
+        pipeline.process_frame(frame)
 
 
 def _event_records(
@@ -210,7 +204,7 @@ def _event_records(
                 event_frames = [
                     frame
                     for frame in relevant_frames
-                    if event.contains(frame["frame_index"], frame["timestamp_ms"])
+                    if event.contains(frame["frame_index"], frame.get("timestamp_ms"))
                 ]
                 matching = [
                     frame
@@ -224,11 +218,7 @@ def _event_records(
                     if event.start_frame is not None
                     else (first_event_frame["frame_index"] if first_event_frame else None)
                 )
-                start_ms = (
-                    event.start_timestamp_ms
-                    if event.start_timestamp_ms is not None
-                    else (first_event_frame["timestamp_ms"] if first_event_frame else None)
-                )
+                start_ms = event.start_timestamp_ms
                 records.append(
                     {
                         "run_index": run_index,
@@ -245,7 +235,7 @@ def _event_records(
                             first_match["frame_index"] if first_match is not None else None
                         ),
                         "detection_timestamp_ms": (
-                            first_match["timestamp_ms"] if first_match is not None else None
+                            first_match.get("timestamp_ms") if first_match is not None else None
                         ),
                         "detection_delay_frames": (
                             first_match["frame_index"] - start_frame
@@ -254,7 +244,9 @@ def _event_records(
                         ),
                         "detection_delay_ms": (
                             first_match["timestamp_ms"] - start_ms
-                            if first_match is not None and start_ms is not None
+                            if first_match is not None
+                            and first_match.get("timestamp_ms") is not None
+                            and start_ms is not None
                             else None
                         ),
                     }
@@ -319,137 +311,132 @@ def run_benchmark(
         measured_start = time.perf_counter_ns()
         for run_index in range(config.runs):
             for clip in manifest.clips:
-                capture = _open_video(clip.video)
                 annotations = annotations_by_clip[clip.id]
                 annotation_index = annotations.by_frame_index()
                 hazard_events = derive_hazard_events(annotations)
                 telemetry = telemetry_by_clip.get(clip.id)
-                fps = float(capture.get(cv2.CAP_PROP_FPS))
-                frame_index = 0
+                media_metadata = validation.videos[clip.id]
+                fps = media_metadata.fps
+                decoded_count = 0
                 transition_active = False
                 has_transition_labels = any(
                     item.hazard_start or item.hazard_end for item in annotations.frames
                 )
-                try:
-                    while True:
-                        success, frame = capture.read()
-                        if not success:
-                            break
-                        timestamp_ms = _frame_timestamp_ms(capture, frame_index, fps)
-                        annotation = _annotation_for_frame(
-                            annotations,
-                            annotation_index,
-                            frame_index=frame_index,
-                            timestamp_ms=timestamp_ms,
-                            fps=fps,
+                for decoded in FrameSource(clip):
+                    frame = decoded.rgb
+                    frame_index = decoded.frame_index
+                    timestamp_ms = decoded.timestamp_ms
+                    annotation = _annotation_for_frame(
+                        annotations,
+                        annotation_index,
+                        frame_index=frame_index,
+                        timestamp_ms=timestamp_ms,
+                        fps=fps,
+                    )
+                    telemetry_sample = (
+                        telemetry.at_or_before(timestamp_ms)
+                        if telemetry is not None and timestamp_ms is not None
+                        else None
+                    )
+                    result = pipeline.process_frame(
+                        frame,
+                        vehicle_speed_mps=(
+                            telemetry_sample.vehicle_speed_mps if telemetry_sample else None
+                        ),
+                    )
+                    rss_bytes = process.memory_info().rss
+                    peak_rss_bytes = max(peak_rss_bytes or 0, rss_bytes)
+                    people = [
+                        detection
+                        for detection in result.detections
+                        if detection.class_id == COCO_PERSON_CLASS_ID
+                    ]
+                    if annotation is not None and annotation.hazard_start:
+                        transition_active = True
+                    ground_truth_bbox = (
+                        annotation.ground_truth_bbox_xyxy if annotation is not None else None
+                    )
+                    detection_matched = (
+                        any(
+                            _intersection_over_union(person.bbox_xyxy, ground_truth_bbox)
+                            >= config.iou_threshold
+                            for person in people
                         )
-                        telemetry_sample = (
-                            telemetry.at_or_before(timestamp_ms) if telemetry is not None else None
-                        )
-                        result = pipeline.process_frame(
-                            frame,
-                            vehicle_speed_mps=(
-                                telemetry_sample.vehicle_speed_mps if telemetry_sample else None
+                        if ground_truth_bbox is not None
+                        else bool(people)
+                    )
+                    deadline_violated = result.timings.total_ns > config.deadline_ms * 1_000_000.0
+                    frame_records.append(
+                        {
+                            "run_index": run_index,
+                            "clip_id": clip.id,
+                            "frame_index": frame_index,
+                            "timestamp_ms": timestamp_ms,
+                            "source_frame": decoded.source_name,
+                            "decode_ns": decoded.decode_ns,
+                            "preprocessing_ns": result.timings.preprocessing_ns,
+                            "inference_ns": result.timings.inference_ns,
+                            "decision_ns": result.timings.decision_ns,
+                            "total_ns": result.timings.total_ns,
+                            "deadline_ms": config.deadline_ms,
+                            "deadline_violated": deadline_violated,
+                            "rss_bytes": rss_bytes,
+                            "vehicle_speed_mps": (
+                                telemetry_sample.vehicle_speed_mps
+                                if telemetry_sample is not None
+                                else None
                             ),
-                        )
-                        rss_bytes = process.memory_info().rss
-                        peak_rss_bytes = max(peak_rss_bytes or 0, rss_bytes)
-                        people = [
-                            detection
-                            for detection in result.detections
-                            if detection.class_id == COCO_PERSON_CLASS_ID
-                        ]
-                        if annotation is not None and annotation.hazard_start:
-                            transition_active = True
-                        ground_truth_bbox = (
-                            annotation.ground_truth_bbox_xyxy if annotation is not None else None
-                        )
-                        detection_matched = (
-                            any(
-                                _intersection_over_union(person.bbox_xyxy, ground_truth_bbox)
-                                >= config.iou_threshold
+                            "distance_m": (
+                                telemetry_sample.distance_m
+                                if telemetry_sample is not None
+                                else None
+                            ),
+                            "relative_speed_mps": (
+                                telemetry_sample.relative_speed_mps
+                                if telemetry_sample is not None
+                                else None
+                            ),
+                            "person_detection_count": len(people),
+                            "person_detected": bool(people),
+                            "person_detection_matched": detection_matched,
+                            "ground_truth_bbox_xyxy": (
+                                list(ground_truth_bbox) if ground_truth_bbox is not None else None
+                            ),
+                            "person_detections": [
+                                {
+                                    "bbox_xyxy": list(person.bbox_xyxy),
+                                    "score": person.score,
+                                }
                                 for person in people
-                            )
-                            if ground_truth_bbox is not None
-                            else bool(people)
-                        )
-                        deadline_violated = (
-                            result.timings.total_ns > config.deadline_ms * 1_000_000.0
-                        )
-                        frame_records.append(
-                            {
-                                "run_index": run_index,
-                                "clip_id": clip.id,
-                                "frame_index": frame_index,
-                                "timestamp_ms": timestamp_ms,
-                                "preprocessing_ns": result.timings.preprocessing_ns,
-                                "inference_ns": result.timings.inference_ns,
-                                "decision_ns": result.timings.decision_ns,
-                                "total_ns": result.timings.total_ns,
-                                "deadline_ms": config.deadline_ms,
-                                "deadline_violated": deadline_violated,
-                                "rss_bytes": rss_bytes,
-                                "vehicle_speed_mps": (
-                                    telemetry_sample.vehicle_speed_mps
-                                    if telemetry_sample is not None
-                                    else None
+                            ],
+                            "action": result.decision.action.value,
+                            "person_present": (
+                                annotation.person_present if annotation is not None else None
+                            ),
+                            "expected_action": (
+                                annotation.expected_action.value
+                                if annotation is not None and annotation.expected_action is not None
+                                else None
+                            ),
+                            "event_id": (annotation.event_id if annotation is not None else None),
+                            "hazard_frame": _is_hazard_frame(
+                                annotation,
+                                hazard_events,
+                                frame_index=frame_index,
+                                timestamp_ms=timestamp_ms,
+                                transition_active=(
+                                    transition_active if has_transition_labels else None
                                 ),
-                                "distance_m": (
-                                    telemetry_sample.distance_m
-                                    if telemetry_sample is not None
-                                    else None
-                                ),
-                                "relative_speed_mps": (
-                                    telemetry_sample.relative_speed_mps
-                                    if telemetry_sample is not None
-                                    else None
-                                ),
-                                "person_detection_count": len(people),
-                                "person_detected": bool(people),
-                                "person_detection_matched": detection_matched,
-                                "ground_truth_bbox_xyxy": (
-                                    list(ground_truth_bbox)
-                                    if ground_truth_bbox is not None
-                                    else None
-                                ),
-                                "person_detections": [
-                                    {
-                                        "bbox_xyxy": list(person.bbox_xyxy),
-                                        "score": person.score,
-                                    }
-                                    for person in people
-                                ],
-                                "action": result.decision.action.value,
-                                "person_present": (
-                                    annotation.person_present if annotation is not None else None
-                                ),
-                                "expected_action": (
-                                    annotation.expected_action.value
-                                    if annotation is not None
-                                    and annotation.expected_action is not None
-                                    else None
-                                ),
-                                "event_id": (
-                                    annotation.event_id if annotation is not None else None
-                                ),
-                                "hazard_frame": _is_hazard_frame(
-                                    annotation,
-                                    hazard_events,
-                                    frame_index=frame_index,
-                                    timestamp_ms=timestamp_ms,
-                                    transition_active=(
-                                        transition_active if has_transition_labels else None
-                                    ),
-                                ),
-                            }
-                        )
-                        if annotation is not None and annotation.hazard_end:
-                            transition_active = False
-                        frame_index += 1
-                finally:
-                    capture.release()
-                if frame_index == 0:
-                    raise RuntimeError(f"video contains no decodable frames: {clip.video}")
+                            ),
+                        }
+                    )
+                    if annotation is not None and annotation.hazard_end:
+                        transition_active = False
+                    decoded_count += 1
+                if decoded_count == 0:
+                    raise RuntimeError(
+                        f"media source contains no decodable frames: {clip.media_path}"
+                    )
         measured_end = time.perf_counter_ns()
     finally:
         selected_detector.close()
@@ -485,6 +472,9 @@ def run_benchmark(
         "weights_id": selected_detector.weights_id,
         "runs": config.runs,
         "warmup": config.warmup,
+        "cpu_threads": config.cpu_threads,
+        "interop_threads": config.interop_threads,
+        "preprocess_mode": config.preprocess_mode,
     }
 
     output_directory = (config.output or _default_output_directory(repository_path)).resolve()
@@ -501,13 +491,32 @@ def run_benchmark(
         "timing_clock": "time.perf_counter_ns",
         "model_initialization_timed": False,
         "warmup_timed": False,
+        "media_decode_timed_in_pipeline": False,
+        "inference_timing_scope": "torchvision model forward plus backend postprocessing",
     }
+    config_hash_payload = {
+        key: value
+        for key, value in serializable_config.items()
+        if key not in {"output", "config_path", "dataset_fingerprint"}
+    }
+    serializable_config["effective_config_sha256"] = hashlib.sha256(
+        json.dumps(config_hash_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    serializable_config["config_file_sha256"] = (
+        hashlib.sha256(config.config_path.read_bytes()).hexdigest()
+        if config.config_path is not None
+        else None
+    )
+    summary["run"]["effective_config_sha256"] = serializable_config["effective_config_sha256"]
+    summary["run"]["config_file_sha256"] = serializable_config["config_file_sha256"]
     environment = collect_environment(
         repository=repository_path,
         backend=config.backend,
         model_name=selected_detector.model_name,
         weights_id=selected_detector.weights_id,
         cpu_threads=config.cpu_threads,
+        interop_threads=config.interop_threads,
+        preprocess_mode=config.preprocess_mode,
         experiment=config.experiment,
         optimization_stage=config.optimization_stage,
         device=config.device,
