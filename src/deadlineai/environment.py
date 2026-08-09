@@ -119,6 +119,8 @@ def collect_environment(
             "numpy": _package_version("numpy"),
             "opencv_python_headless": _package_version("opencv-python-headless"),
             "psutil": _package_version("psutil"),
+            "onnx": _package_version("onnx"),
+            "onnxruntime": _package_version("onnxruntime"),
             "deadlineai": _package_version("deadlineai"),
         },
         "benchmark_runtime": {

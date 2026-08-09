@@ -25,6 +25,7 @@ from deadlineai.dataset import (
 from deadlineai.dataset_tools import compute_dataset_fingerprint, validate_dataset_files
 from deadlineai.decision import AEBRiskRegionDecision, DecisionConfig, NormalizedRegion
 from deadlineai.detector.base import Detector
+from deadlineai.detector.onnx_ssdlite import ONNXRuntimeSSDLiteDetector
 from deadlineai.detector.torch_ssdlite import COCO_PERSON_CLASS_ID, TorchSSDLiteDetector
 from deadlineai.environment import collect_environment
 from deadlineai.evidence import EvidenceWriter
@@ -58,6 +59,7 @@ class BenchmarkConfig:
     interop_threads: int = 1
     preprocess_mode: str = "baseline"
     execution_mode: str = "eager"
+    model_artifact: Path | None = None
     seed: int = 0
     warning_region: NormalizedRegion = field(
         default_factory=lambda: NormalizedRegion(0.15, 0.20, 0.85, 1.00)
@@ -71,8 +73,8 @@ class BenchmarkConfig:
             raise ValueError("experiment must be a nonempty string")
         if self.optimization_stage < 0:
             raise ValueError("optimization_stage must be nonnegative")
-        if self.backend != "torch-cpu":
-            raise ValueError(f"unsupported backend: {self.backend}; available: torch-cpu")
+        if self.backend not in {"torch-cpu", "onnxruntime-cpu"}:
+            raise ValueError(f"unsupported backend: {self.backend}")
         if self.device != "cpu":
             raise ValueError("DeadlineAI Arm CPU experiments require device=cpu")
         if self.precision != "fp32":
@@ -97,8 +99,10 @@ class BenchmarkConfig:
             raise ValueError("interop_threads must be at least 1")
         if self.preprocess_mode not in {"baseline", "direct-tensor"}:
             raise ValueError(f"unsupported preprocessing mode: {self.preprocess_mode}")
-        if self.execution_mode not in {"eager", "torchscript"}:
+        if self.execution_mode not in {"eager", "torchscript", "onnxruntime"}:
             raise ValueError(f"unsupported execution mode: {self.execution_mode}")
+        if self.backend == "onnxruntime-cpu" and self.model_artifact is None:
+            raise ValueError("onnxruntime-cpu requires model_artifact")
         if not 0.0 <= self.confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
         if not 0.0 <= self.iou_threshold <= 1.0:
@@ -119,6 +123,14 @@ def _detector_for(config: BenchmarkConfig) -> Detector:
             interop_threads=config.interop_threads,
             preprocess_mode=config.preprocess_mode,
             execution_mode=config.execution_mode,
+        )
+    if config.backend == "onnxruntime-cpu":
+        assert config.model_artifact is not None
+        return ONNXRuntimeSSDLiteDetector(
+            artifact_path=config.model_artifact,
+            confidence_threshold=config.confidence_threshold,
+            cpu_threads=config.cpu_threads,
+            interop_threads=config.interop_threads,
         )
     raise ValueError(f"unsupported backend: {config.backend}")
 
@@ -177,8 +189,6 @@ def _intersection_over_union(
 
 
 def _warmup(pipeline: PerceptionPipeline, manifest: DatasetManifest, count: int) -> None:
-    if count == 0:
-        return
     first_clip = manifest.clips[0]
     try:
         frame = next(iter(FrameSource(first_clip))).rgb
@@ -186,6 +196,7 @@ def _warmup(pipeline: PerceptionPipeline, manifest: DatasetManifest, count: int)
         raise RuntimeError(
             f"media source contains no decodable frames: {first_clip.media_path}"
         ) from exc
+    pipeline.detector.prepare(frame)
     for _ in range(count):
         pipeline.process_frame(frame)
 
@@ -292,7 +303,7 @@ def run_benchmark(
     np.random.seed(config.seed)
     # Set backend RNG state before model construction even though the pretrained baseline is in
     # evaluation mode and is not expected to sample during inference.
-    if config.backend == "torch-cpu":
+    if config.backend in {"torch-cpu", "onnxruntime-cpu"}:
         import torch
 
         torch.manual_seed(config.seed)
@@ -481,6 +492,9 @@ def run_benchmark(
         "preprocess_mode": config.preprocess_mode,
         "execution_mode": config.execution_mode,
         "runtime_conversion_s": getattr(selected_detector, "runtime_conversion_s", 0.0),
+        "runtime_initialization_s": getattr(selected_detector, "runtime_initialization_s", 0.0),
+        "model_artifact_size_bytes": getattr(selected_detector, "artifact_size_bytes", None),
+        "model_artifact_sha256": getattr(selected_detector, "artifact_sha256", None),
     }
 
     output_directory = (config.output or _default_output_directory(repository_path)).resolve()
@@ -489,6 +503,9 @@ def run_benchmark(
         "manifest": str(config.manifest.resolve()),
         "output": str(output_directory),
         "config_path": str(config.config_path.resolve()) if config.config_path else None,
+        "model_artifact": (
+            str(config.model_artifact.resolve()) if config.model_artifact is not None else None
+        ),
         "dataset_identifier": manifest.identifier,
         "dataset_fingerprint": dataset_fingerprint,
         "dataset_fingerprint_sha256": dataset_fingerprint["digest"],

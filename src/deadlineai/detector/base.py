@@ -32,6 +32,10 @@ class Detector(ABC):
     def infer(self, model_input: Any) -> list[Detection]:
         """Run one synchronous inference and return detections."""
 
+    def prepare(self, frame: Any) -> None:
+        """Perform input-shape-dependent setup outside warmup and measured timing."""
+        return None
+
     def synchronize(self) -> None:
         """Wait for queued backend work, if the backend is asynchronous."""
         return None

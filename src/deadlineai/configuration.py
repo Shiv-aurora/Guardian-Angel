@@ -28,6 +28,15 @@ def _string(table: dict[str, Any], key: str, *, context: str) -> str:
     return value
 
 
+def _optional_string(table: dict[str, Any], key: str, *, context: str) -> str | None:
+    value = table.get(key)
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ConfigurationError(f"{context}.{key} must be a nonempty string when provided")
+    return value
+
+
 def _integer(table: dict[str, Any], key: str, *, context: str) -> int:
     value = table.get(key)
     if isinstance(value, bool) or not isinstance(value, int):
@@ -86,6 +95,7 @@ def load_benchmark_config(
     benchmark = _table(data, "benchmark")
     detector = _table(data, "detector")
     decision = _table(data, "decision")
+    artifact = _optional_string(detector, "artifact", context="detector")
     return BenchmarkConfig(
         manifest=Path(manifest),
         output=Path(output) if output is not None else None,
@@ -104,6 +114,7 @@ def load_benchmark_config(
         interop_threads=_integer(benchmark, "interop_threads", context="benchmark"),
         preprocess_mode=_string(benchmark, "preprocess_mode", context="benchmark"),
         execution_mode=_string(benchmark, "execution_mode", context="benchmark"),
+        model_artifact=(source_path.parent.parent / artifact).resolve() if artifact else None,
         model_name=_string(detector, "model", context="detector"),
         weights_id=_string(detector, "weights", context="detector"),
         confidence_threshold=_number(detector, "confidence_threshold", context="detector"),

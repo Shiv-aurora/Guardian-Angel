@@ -80,7 +80,7 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--config", type=Path, help="strict benchmark TOML configuration")
     benchmark.add_argument(
         "--backend",
-        choices=["torch-cpu"],
+        choices=["torch-cpu", "onnxruntime-cpu"],
         default=None,
         help="inference backend; Phase 1 provides an explicit CPU backend only",
     )
@@ -96,7 +96,7 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--cpu-threads", type=_positive_int)
     benchmark.add_argument("--interop-threads", type=_positive_int)
     benchmark.add_argument("--preprocess-mode", choices=["baseline", "direct-tensor"])
-    benchmark.add_argument("--execution-mode", choices=["eager", "torchscript"])
+    benchmark.add_argument("--execution-mode", choices=["eager", "torchscript", "onnxruntime"])
     benchmark.add_argument("--confidence-threshold", type=_probability)
     benchmark.add_argument("--iou-threshold", type=_probability)
     benchmark.add_argument("--seed", type=int)

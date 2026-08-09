@@ -32,6 +32,10 @@ dev = [
   "pytest-cov>=5,<8",
   "ruff>=0.9,<1",
 ]
+onnx = [
+  "onnx>=1.20,<2",
+  "onnxruntime>=1.23,<2",
+]
 
 [project.scripts]
 deadlineai = "deadlineai.cli:main"
