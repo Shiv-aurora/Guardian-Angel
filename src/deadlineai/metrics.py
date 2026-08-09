@@ -94,9 +94,7 @@ def calculate_summary(
         threshold_hazard_violations = sum(
             frame["total_ns"] > threshold_ns for frame in hazard_frames
         )
-        threshold_brake_violations = sum(
-            frame["total_ns"] > threshold_ns for frame in brake_frames
-        )
+        threshold_brake_violations = sum(frame["total_ns"] > threshold_ns for frame in brake_frames)
         deadline_thresholds.append(
             {
                 "deadline_ms": threshold_ms,

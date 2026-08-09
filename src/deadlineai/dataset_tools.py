@@ -230,11 +230,7 @@ def audit_dataset(path: str | Path) -> dict[str, Any]:
                 {
                     *sample.extras,
                     *({"distance_m"} if sample.distance_m is not None else set()),
-                    *(
-                        {"relative_speed_mps"}
-                        if sample.relative_speed_mps is not None
-                        else set()
-                    ),
+                    *({"relative_speed_mps"} if sample.relative_speed_mps is not None else set()),
                 }
                 for sample in telemetry.samples
             ]

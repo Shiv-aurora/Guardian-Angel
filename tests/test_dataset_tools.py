@@ -158,8 +158,7 @@ def test_dataset_validation_rejects_invalid_hazard_event(tmp_path, mock_video_me
 def test_dataset_validation_rejects_invalid_telemetry_order(tmp_path, mock_video_metadata):
     manifest, _, _, telemetry = write_mock_dataset(tmp_path)
     telemetry.write_text(
-        '{"timestamp":100,"vehicle_speed_mps":0.5}\n'
-        '{"timestamp":50,"vehicle_speed_mps":0.5}\n',
+        '{"timestamp":100,"vehicle_speed_mps":0.5}\n{"timestamp":50,"vehicle_speed_mps":0.5}\n',
         encoding="utf-8",
     )
 

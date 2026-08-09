@@ -28,8 +28,7 @@ def test_load_and_lookup_telemetry(tmp_path):
 def test_telemetry_must_be_ordered(tmp_path):
     path = tmp_path / "telemetry.jsonl"
     path.write_text(
-        '{"timestamp": 10, "vehicle_speed_mps": 1}\n'
-        '{"timestamp": 5, "vehicle_speed_mps": 1}\n',
+        '{"timestamp": 10, "vehicle_speed_mps": 1}\n{"timestamp": 5, "vehicle_speed_mps": 1}\n',
         encoding="utf-8",
     )
 

@@ -96,9 +96,7 @@ def load_benchmark_config(
         device=_string(benchmark, "device", context="benchmark"),
         precision=_string(benchmark, "precision", context="benchmark"),
         deadline_ms=_number(benchmark, "deadline_ms", context="benchmark"),
-        report_deadlines_ms=_number_tuple(
-            benchmark, "report_deadlines_ms", context="benchmark"
-        ),
+        report_deadlines_ms=_number_tuple(benchmark, "report_deadlines_ms", context="benchmark"),
         warmup=_integer(benchmark, "warmup", context="benchmark"),
         runs=_integer(benchmark, "runs", context="benchmark"),
         seed=_integer(benchmark, "seed", context="benchmark"),

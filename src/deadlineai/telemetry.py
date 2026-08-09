@@ -29,8 +29,7 @@ class TelemetrySeries:
         if not self.samples:
             return None
         index = (
-            bisect.bisect_right(self.samples, timestamp, key=lambda sample: sample.timestamp)
-            - 1
+            bisect.bisect_right(self.samples, timestamp, key=lambda sample: sample.timestamp) - 1
         )
         return self.samples[index] if index >= 0 else None
 
