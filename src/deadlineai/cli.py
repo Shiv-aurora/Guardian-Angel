@@ -96,6 +96,7 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--cpu-threads", type=_positive_int)
     benchmark.add_argument("--interop-threads", type=_positive_int)
     benchmark.add_argument("--preprocess-mode", choices=["baseline", "direct-tensor"])
+    benchmark.add_argument("--execution-mode", choices=["eager", "torchscript"])
     benchmark.add_argument("--confidence-threshold", type=_probability)
     benchmark.add_argument("--iou-threshold", type=_probability)
     benchmark.add_argument("--seed", type=int)
@@ -188,6 +189,7 @@ def _benchmark_config(args: argparse.Namespace) -> BenchmarkConfig:
         ("cpu_threads", "cpu_threads"),
         ("interop_threads", "interop_threads"),
         ("preprocess_mode", "preprocess_mode"),
+        ("execution_mode", "execution_mode"),
         ("confidence_threshold", "confidence_threshold"),
         ("iou_threshold", "iou_threshold"),
         ("seed", "seed"),

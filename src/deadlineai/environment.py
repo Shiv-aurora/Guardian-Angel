@@ -69,6 +69,7 @@ def collect_environment(
     cpu_threads: int | None = None,
     interop_threads: int | None = None,
     preprocess_mode: str | None = None,
+    execution_mode: str | None = None,
     experiment: str | None = None,
     optimization_stage: int | None = None,
     device: str | None = None,
@@ -131,6 +132,7 @@ def collect_environment(
             "cpu_threads": cpu_threads,
             "interop_threads": interop_threads,
             "preprocess_mode": preprocess_mode,
+            "execution_mode": execution_mode,
             "dataset_fingerprint_sha256": dataset_fingerprint_sha256,
         },
         "power_and_thermal": {

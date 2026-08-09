@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from deadlineai.detector.base import Detection, Detector
@@ -27,6 +28,7 @@ class TorchSSDLiteDetector(Detector):
         cpu_threads: int = 1,
         interop_threads: int = 1,
         preprocess_mode: str = "baseline",
+        execution_mode: str = "eager",
     ) -> None:
         if not 0.0 <= confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
@@ -36,6 +38,8 @@ class TorchSSDLiteDetector(Detector):
             raise ValueError("interop_threads must be at least 1")
         if preprocess_mode not in {"baseline", "direct-tensor"}:
             raise ValueError(f"unsupported preprocessing mode: {preprocess_mode}")
+        if execution_mode not in {"eager", "torchscript"}:
+            raise ValueError(f"unsupported execution mode: {execution_mode}")
 
         import torch
         from torchvision.models.detection import (
@@ -47,6 +51,7 @@ class TorchSSDLiteDetector(Detector):
         self._device = torch.device("cpu")
         self.confidence_threshold = confidence_threshold
         self.preprocess_mode = preprocess_mode
+        self.execution_mode = execution_mode
         torch.set_num_threads(cpu_threads)
         torch.set_num_interop_threads(interop_threads)
 
@@ -54,6 +59,10 @@ class TorchSSDLiteDetector(Detector):
         self._model = ssdlite320_mobilenet_v3_large(weights=weights)
         self._model.eval()
         self._model.to(self._device)
+        conversion_start = time.perf_counter()
+        if execution_mode == "torchscript":
+            self._model = torch.jit.script(self._model)
+        self.runtime_conversion_s = time.perf_counter() - conversion_start
 
     @property
     def device(self) -> str:
@@ -71,7 +80,8 @@ class TorchSSDLiteDetector(Detector):
 
     def infer(self, model_input: Any) -> list[Detection]:
         with self._torch.inference_mode():
-            output = self._model([model_input])[0]
+            raw_output = self._model([model_input])
+            output = raw_output[1][0] if self.execution_mode == "torchscript" else raw_output[0]
 
         detections: list[Detection] = []
         boxes = output["boxes"].detach().cpu().tolist()

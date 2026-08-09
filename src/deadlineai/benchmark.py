@@ -57,6 +57,7 @@ class BenchmarkConfig:
     cpu_threads: int = 1
     interop_threads: int = 1
     preprocess_mode: str = "baseline"
+    execution_mode: str = "eager"
     seed: int = 0
     warning_region: NormalizedRegion = field(
         default_factory=lambda: NormalizedRegion(0.15, 0.20, 0.85, 1.00)
@@ -96,6 +97,8 @@ class BenchmarkConfig:
             raise ValueError("interop_threads must be at least 1")
         if self.preprocess_mode not in {"baseline", "direct-tensor"}:
             raise ValueError(f"unsupported preprocessing mode: {self.preprocess_mode}")
+        if self.execution_mode not in {"eager", "torchscript"}:
+            raise ValueError(f"unsupported execution mode: {self.execution_mode}")
         if not 0.0 <= self.confidence_threshold <= 1.0:
             raise ValueError("confidence_threshold must be between 0 and 1")
         if not 0.0 <= self.iou_threshold <= 1.0:
@@ -115,6 +118,7 @@ def _detector_for(config: BenchmarkConfig) -> Detector:
             cpu_threads=config.cpu_threads,
             interop_threads=config.interop_threads,
             preprocess_mode=config.preprocess_mode,
+            execution_mode=config.execution_mode,
         )
     raise ValueError(f"unsupported backend: {config.backend}")
 
@@ -475,6 +479,8 @@ def run_benchmark(
         "cpu_threads": config.cpu_threads,
         "interop_threads": config.interop_threads,
         "preprocess_mode": config.preprocess_mode,
+        "execution_mode": config.execution_mode,
+        "runtime_conversion_s": getattr(selected_detector, "runtime_conversion_s", 0.0),
     }
 
     output_directory = (config.output or _default_output_directory(repository_path)).resolve()
@@ -517,6 +523,7 @@ def run_benchmark(
         cpu_threads=config.cpu_threads,
         interop_threads=config.interop_threads,
         preprocess_mode=config.preprocess_mode,
+        execution_mode=config.execution_mode,
         experiment=config.experiment,
         optimization_stage=config.optimization_stage,
         device=config.device,

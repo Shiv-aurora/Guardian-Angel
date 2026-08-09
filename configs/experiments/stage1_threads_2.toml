@@ -14,6 +14,7 @@ seed = 0
 cpu_threads = 2
 interop_threads = 1
 preprocess_mode = "baseline"
+execution_mode = "eager"
 
 [detector]
 model = "ssdlite320_mobilenet_v3_large"
