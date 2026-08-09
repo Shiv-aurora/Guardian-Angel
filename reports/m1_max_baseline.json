@@ -1,0 +1,82 @@
+{
+  "dataset": {
+    "action_counts": {
+      "BRAKE": 617,
+      "CLEAR": 3386,
+      "WARN": 80
+    },
+    "distinct_event_count": 3,
+    "fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+    "frame_count": 4083,
+    "identifier": "aeb-v1@1.0.0",
+    "sequence_count": 6
+  },
+  "evidence": {
+    "directory": "results/m1_max/stage0_baseline_fp32",
+    "files": {
+      "config.json": "206c80df4fe570fb1ddef9c844ec687c556ed8af8e3f153d3b1c86ea195337f3",
+      "environment.json": "92e701a88cfa8cc541c858ec757b2041815b4082b682117997fa0c7d92af2936",
+      "events.jsonl": "2c59b6bd6c94aeeb6bd7a4be1fe5f284b1866ff5f22152322957f0da3d2e9c1b",
+      "raw_frames.jsonl": "9434b66f99a919fb5e5dc595c2c6e454072893370dff52fe4c878055a9f081be",
+      "summary.csv": "bcbae9d3db9ad8c87c6795513ab57f2a6399dc7f410419f272905ae4778e82e3",
+      "summary.json": "edfa0eb50ebbe44b7063b8f06b541d552f0dc0b38d56eda4d7d78ac07382831b"
+    },
+    "raw_event_records": 15,
+    "raw_frame_records": 20415
+  },
+  "environment": {
+    "architecture": "arm64",
+    "cpu": "Apple M1 Max",
+    "macos_version": "26.5.2",
+    "python": "3.13.11",
+    "torch": "2.13.0",
+    "torchvision": "0.28.0"
+  },
+  "identity": {
+    "backend": "torch-cpu",
+    "config_file_sha256": "8d52ab003dcb7a6f4ffeebfbc73a7acfd66c9052466500d4d6e1d0b013bc90f0",
+    "cpu_threads": 1,
+    "effective_config_sha256": "64c5ffe35f2a074be42926e378da48c1150610e18f040e8500cd533e581d3254",
+    "git_commit": "55d4e07358da1040a05a91c1dadd552145a88c56",
+    "interop_threads": 1,
+    "model": "ssdlite320_mobilenet_v3_large",
+    "optimization_stage": 0,
+    "precision": "fp32",
+    "preprocess_mode": "baseline",
+    "runs": 5,
+    "warmup": 20,
+    "weights": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+  },
+  "performance": {
+    "deadline_violations": {
+      "50_ms": 18558,
+      "100_ms": 40,
+      "150_ms": 6,
+      "200_ms": 2
+    },
+    "end_to_end_p50_ms": 52.682375,
+    "end_to_end_p95_ms": 59.026612300000004,
+    "end_to_end_p99_ms": 68.66933338000001,
+    "peak_rss_bytes": 407191552,
+    "throughput_fps": 18.686234005398624
+  },
+  "quality": {
+    "action_accuracy": 0.8288023512123439,
+    "brake_event_recall": 0.0,
+    "detected_event_records": 0,
+    "evaluated_event_records": 15,
+    "false_brake_count": 0,
+    "false_brake_rate": 0.0,
+    "missed_brake_count": 3085,
+    "missed_brake_rate": 1.0,
+    "person_precision": null,
+    "person_recall": null,
+    "prediction_distribution": {
+      "BRAKE": 0,
+      "CLEAR": 20405,
+      "WARN": 10
+    },
+    "source_time_event_delay_ms": null
+  },
+  "schema_version": 1
+}
