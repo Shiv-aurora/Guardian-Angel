@@ -1,6 +1,6 @@
 # DeadlineAI AEB frozen benchmark protocol
 
-Status: **`aeb-v1@1.0.0` FROZEN — Stage 0 measurement protocol**
+Status: **`aeb-v1@1.0.0` FROZEN — Stage 0 frozen and M1 Max ablations measured**
 
 This protocol freezes the dataset and measurement methodology before the first real Stage-0 run.
 Dataset counts below are structural facts, not model-performance results.
@@ -228,3 +228,43 @@ events exist, reports must show raw event counts alongside percentages and discu
 The primary ranking objective is minimum p95 canonical end-to-end latency subject to those quality
 guardrails. Secondary objectives are p99, deadline violations, throughput, sampled peak RSS,
 artifact size, generic Linux arm64 portability, and implementation complexity.
+
+## Recorded M1 Max milestone
+
+The canonical Stage-0 evidence is preserved locally under
+`results/m1_max/stage0_baseline_fp32` and identified by tag `m1-baseline-fp32`. The lightweight
+frozen snapshot is `reports/m1_max_baseline.json`. Controlled five-run experiments changed one
+declared variable at a time; one-run screening experiments are retained but excluded from ranking.
+
+The generated comparison is `reports/M1_MAX_OPTIMIZATION.md`, with machine-readable companion
+`reports/m1_max_optimization.json`. Run `deadlineai report-m1` to recalculate it from preserved raw
+frames and summaries. The generator verifies frame identities, control equivalence, action
+agreement, detection counts, detection IoU, confidence differences, and quality guardrails before
+ranking by p95.
+
+The measured local winner is the FP32 CPU TorchScript execution mode. Its conversion occurs before
+warmup and measurement and is disclosed separately. It does not change the model, weights,
+resolution, confidence threshold, IoU threshold, risk regions, annotations, or decision policy.
+The direct-tensor preprocessing ablation is the most portable valid change because it only removes
+one redundant contiguous copy.
+
+### Arm relevance
+
+- The M1 Max thread sweep and macOS arm64 runtime measurements are Arm-relevant experimental
+  evidence. More intra-op threads regressed for this workload and environment.
+- ONNX Runtime's CPU provider executed the full exported model on macOS arm64, including NMS, but
+  its bounded screen regressed and it was not promoted to a five-run candidate.
+- TorchScript and direct-tensor preprocessing are generic software optimizations measured on Arm;
+  they are not Arm-specific kernels.
+- No winner uses NEON intrinsics, XNNPACK, QNNPACK, INT8, MPS, the Apple Neural Engine, a GPU, or a
+  custom native kernel. No such capability is claimed.
+
+### Honest quality boundary
+
+Stage 0 produced zero BRAKE detections for the three distinct source events and missed every
+expected-BRAKE frame. Every rankable optimization preserved that output exactly. The milestone is
+therefore valid as a controlled fixed-workload runtime comparison, but not as evidence of adequate
+AEB decision quality. Policy or threshold changes were prohibited after the baseline freeze.
+
+AWS, Graviton, Linux arm64 reproduction, submission visualization, and any later quality-improvement
+study remain future work and were not started in this milestone.

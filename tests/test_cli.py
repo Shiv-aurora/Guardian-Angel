@@ -59,3 +59,10 @@ def test_aeb_manifest_is_the_default():
     args = build_parser().parse_args(["benchmark"])
 
     assert args.manifest.as_posix() == "data/aeb-v1/manifest.json"
+
+
+def test_m1_report_defaults_to_preserved_local_evidence():
+    args = build_parser().parse_args(["report-m1"])
+
+    assert args.results_root.as_posix() == "results/m1_max"
+    assert args.json_output.as_posix() == "reports/m1_max_optimization.json"

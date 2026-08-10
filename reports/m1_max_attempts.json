@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "name": "four CPU threads",
+      "status": "screened-regression",
+      "evidence": "results/m1_max/screen_threads_4_runs1",
+      "detail": "One full-dataset screening run regressed substantially after the two-thread five-run experiment had already regressed."
+    },
+    {
+      "name": "eight CPU threads",
+      "status": "not-run",
+      "evidence": null,
+      "detail": "Stopped after monotonic regressions at two and four threads; avoiding an additional non-promising full measurement was a declared bounded-search decision."
+    },
+    {
+      "name": "torch.compile Inductor",
+      "status": "blocked",
+      "evidence": null,
+      "detail": "Compilation generated an arm64 shared object but failed to load it because its libc++ @rpath resolved to a missing /opt/homebrew/lib/libc++.1.dylib. No system libraries were changed."
+    },
+    {
+      "name": "ONNX Runtime CPU",
+      "status": "screened-regression",
+      "evidence": "results/m1_max/screen_onnxruntime_runs1",
+      "detail": "The exact FP32 model, including detection postprocessing, completed one full-dataset CPU screen but was clearly slower than Stage 0; a five-run confirmation was not justified."
+    },
+    {
+      "name": "static INT8 quantization",
+      "status": "not-run",
+      "evidence": null,
+      "detail": "No supported faithful full-model SSDLite static-quantization path was established. Dynamic quantization of isolated linear layers would not constitute an INT8 convolutional detector, so no misleading result was produced."
+    },
+    {
+      "name": "ExecuTorch XNNPACK",
+      "status": "blocked",
+      "evidence": null,
+      "detail": "A bounded torch.export attempt failed in torchvision batched NMS with GuardOnDataDependentSymNode. Exporting only the backbone would change the measured workload and was rejected."
+    },
+    {
+      "name": "Core ML",
+      "status": "not-run",
+      "evidence": null,
+      "detail": "Optional and Apple-specific; it was not needed after a valid CPU winner emerged and would not improve generic Linux arm64 portability."
+    }
+  ]
+}

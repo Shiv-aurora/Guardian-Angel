@@ -22,6 +22,7 @@ from deadlineai.decision import NormalizedRegion
 from deadlineai.environment import collect_environment
 from deadlineai.logging_utils import configure_logging
 from deadlineai.prepare import prepare_aeb_v1
+from deadlineai.report import generate_m1_report
 
 
 def _positive_float(value: str) -> float:
@@ -157,6 +158,17 @@ def build_parser() -> argparse.ArgumentParser:
     prepare.add_argument("--json", action="store_true", help="emit machine-readable JSON")
 
     subparsers.add_parser("environment", help="print machine-readable environment metadata")
+    report = subparsers.add_parser(
+        "report-m1", help="regenerate the M1 Max optimization report from preserved evidence"
+    )
+    report.add_argument("--results-root", type=Path, default=Path("results/m1_max"))
+    report.add_argument("--attempts", type=Path, default=Path("reports/m1_max_attempts.json"))
+    report.add_argument(
+        "--json-output", type=Path, default=Path("reports/m1_max_optimization.json")
+    )
+    report.add_argument(
+        "--markdown-output", type=Path, default=Path("reports/M1_MAX_OPTIMIZATION.md")
+    )
     return parser
 
 
@@ -269,6 +281,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "environment":
             print(json.dumps(collect_environment(), indent=2, sort_keys=True))
+            return 0
+        if args.command == "report-m1":
+            report = generate_m1_report(
+                results_root=args.results_root,
+                attempts_path=args.attempts,
+                json_output=args.json_output,
+                markdown_output=args.markdown_output,
+            )
+            print(
+                json.dumps(
+                    {
+                        "status": "complete",
+                        "recommendation": report["recommendation"]["key"],
+                        "json_output": str(args.json_output),
+                        "markdown_output": str(args.markdown_output),
+                    },
+                    sort_keys=True,
+                )
+            )
             return 0
         if args.command in {"validate-dataset", "dataset"}:
             return _run_dataset_command(args)

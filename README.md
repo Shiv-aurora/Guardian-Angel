@@ -4,10 +4,10 @@ DeadlineAI is a reproducible Physical AI benchmark for measuring and optimizing 
 latency-critical pedestrian perception path of a simulated Automatic Emergency Braking system on
 Arm hardware.
 
-> **Current status: `aeb-v1` FROZEN; M1 MAX STAGE-0 MEASUREMENT PENDING.** The repository contains
-> a deterministic benchmark definition over externally staged DVS-PedX CARLA RGB frames, but no
-> performance claim is made until preserved evidence is produced. The governing methodology is
-> [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
+> **Current status: `aeb-v1` FROZEN; M1 MAX CPU MILESTONE MEASURED.** Stage 0 and controlled FP32
+> runtime ablations have preserved local evidence. TorchScript is the current local winner under
+> the frozen quality guardrails; see [`reports/M1_MAX_OPTIMIZATION.md`](reports/M1_MAX_OPTIMIZATION.md).
+> The governing methodology remains [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
 
 DeadlineAI AEB is one narrow, controlled ADAS perception benchmark. It is not a full autonomous
 driving stack, does not control a real vehicle, and is not a production or certified automotive
@@ -142,6 +142,32 @@ pipeline latency. Because DVS-PedX provides neither bounding boxes nor authorita
 pedestrian precision/recall and event delay in source milliseconds are `null`; frame-based event
 delay remains valid.
 
+## Measured M1 Max result
+
+The frozen five-run Stage-0 result measured 52.682 ms p50, 59.027 ms p95, 68.669 ms p99, and
+18.686 canonical FPS. The strongest valid local candidate uses TorchScript with the same CPU,
+FP32 model, weights, inputs, thresholds, and actions: 50.069 ms p50, 53.610 ms p95, 59.150 ms p99,
+and 19.827 FPS. This is a 9.177% p95 reduction and 6.105% throughput increase, accompanied by a
+12.952% increase in sampled peak RSS. These are measurements on this Apple M1 Max, not universal
+performance claims.
+
+All candidates retained 100% action and detection-count agreement with Stage 0. That is behavioral
+consistency, not ground-truth detection accuracy. The fixed baseline detected zero of three distinct
+BRAKE events and missed every expected-BRAKE frame, so its absolute AEB behavior is not adequate;
+runtime optimization does not repair that limitation.
+
+Regenerate the lightweight reports from ignored local evidence:
+
+```bash
+deadlineai report-m1
+```
+
+Thread tuning was measured on the M1 Max and is Arm-relevant evidence, but two and four threads
+regressed. Direct-tensor preprocessing and TorchScript are generic software optimizations measured
+on arm64; neither is claimed as Arm-specific kernel work. ONNX Runtime arm64 CPU worked faithfully
+but its one-run screen regressed. Quantization and ExecuTorch were not presented as results because
+a faithful full-detector path was not established. AWS and Graviton validation have not started.
+
 The canonical `--deadline-ms` remains the primary experimental latency budget. It defaults to
 100 ms, which is a benchmark control—not a universal automotive safety standard. The baseline also
 reports compliance at configurable 50, 100, 150, and 200 ms thresholds, including overall,
@@ -170,8 +196,8 @@ component's terms, dataset provenance, labeling method, and redistribution right
 
 ## Optimization milestone boundaries
 
-- controlled CPU-thread and preprocessing/data-flow ablations after Stage 0 is frozen;
-- quantization and alternate Arm-friendly runtimes only when technically valid;
+- reproduce the strongest portable candidate on Linux arm64 / AWS Graviton;
+- revisit quantization and alternate Arm-friendly runtimes only when technically valid;
 - asynchronous/pipelined execution or adaptive scheduling;
 - Arm performance profiling;
 - future radar or sensor-fusion research;

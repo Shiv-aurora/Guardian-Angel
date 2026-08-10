@@ -1,0 +1,1691 @@
+{
+  "attempts": [
+    {
+      "detail": "One full-dataset screening run regressed substantially after the two-thread five-run experiment had already regressed.",
+      "evidence": "results/m1_max/screen_threads_4_runs1",
+      "name": "four CPU threads",
+      "status": "screened-regression"
+    },
+    {
+      "detail": "Stopped after monotonic regressions at two and four threads; avoiding an additional non-promising full measurement was a declared bounded-search decision.",
+      "evidence": null,
+      "name": "eight CPU threads",
+      "status": "not-run"
+    },
+    {
+      "detail": "Compilation generated an arm64 shared object but failed to load it because its libc++ @rpath resolved to a missing /opt/homebrew/lib/libc++.1.dylib. No system libraries were changed.",
+      "evidence": null,
+      "name": "torch.compile Inductor",
+      "status": "blocked"
+    },
+    {
+      "detail": "The exact FP32 model, including detection postprocessing, completed one full-dataset CPU screen but was clearly slower than Stage 0; a five-run confirmation was not justified.",
+      "evidence": "results/m1_max/screen_onnxruntime_runs1",
+      "name": "ONNX Runtime CPU",
+      "status": "screened-regression"
+    },
+    {
+      "detail": "No supported faithful full-model SSDLite static-quantization path was established. Dynamic quantization of isolated linear layers would not constitute an INT8 convolutional detector, so no misleading result was produced.",
+      "evidence": null,
+      "name": "static INT8 quantization",
+      "status": "not-run"
+    },
+    {
+      "detail": "A bounded torch.export attempt failed in torchvision batched NMS with GuardOnDataDependentSymNode. Exporting only the backbone would change the measured workload and was rejected.",
+      "evidence": null,
+      "name": "ExecuTorch XNNPACK",
+      "status": "blocked"
+    },
+    {
+      "detail": "Optional and Apple-specific; it was not needed after a valid CPU winner emerged and would not improve generic Linux arm64 portability.",
+      "evidence": null,
+      "name": "Core ML",
+      "status": "not-run"
+    }
+  ],
+  "baseline_environment": {
+    "benchmark_runtime": {
+      "backend": "torch-cpu",
+      "cpu_threads": 1,
+      "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+      "device": "cpu",
+      "experiment": "baseline",
+      "interop_threads": 1,
+      "model_name": "ssdlite320_mobilenet_v3_large",
+      "optimization_stage": 0,
+      "precision": "fp32",
+      "preprocess_mode": "baseline",
+      "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+    },
+    "collected_at_utc": "2026-08-09T22:03:23.801578+00:00",
+    "dependencies": {
+      "deadlineai": "0.1.0",
+      "numpy": "2.5.1",
+      "opencv_python_headless": "4.14.0.94",
+      "psutil": "7.2.2",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0"
+    },
+    "git": {
+      "commit": "55d4e07358da1040a05a91c1dadd552145a88c56",
+      "dirty": false
+    },
+    "machine": {
+      "architecture": "arm64",
+      "cpu_description": "Apple M1 Max",
+      "efficiency_core_count": 2,
+      "logical_cpu_count": 10,
+      "performance_core_count": 8,
+      "physical_cpu_count": 10,
+      "processor": "arm"
+    },
+    "operating_system": {
+      "macos_version": "26.5.2",
+      "release": "25.5.0",
+      "system": "Darwin",
+      "version": "Darwin Kernel Version 25.5.0: Tue Jun  9 22:18:58 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T6000"
+    },
+    "power_and_thermal": {
+      "power_source": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23527523)\t100%; charged; 0:00 remaining present: true",
+      "settings_modified": false,
+      "thermal_state": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+    },
+    "python": {
+      "executable": "/Users/shivamarora/Documents/Code/arm-hackathon/.venv/bin/python",
+      "implementation": "CPython",
+      "version": "3.13.11"
+    },
+    "schema_version": 1
+  },
+  "baseline_git_commit": "55d4e07358da1040a05a91c1dadd552145a88c56",
+  "dataset": {
+    "event_count": 3,
+    "expected_action_distribution": {
+      "BRAKE": 617,
+      "CLEAR": 3386,
+      "WARN": 80
+    },
+    "frame_count": 4083,
+    "sequence_count": 6
+  },
+  "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+  "dataset_identifier": "aeb-v1@1.0.0",
+  "experiments": [
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 20415,
+        "matched_detection_pairs": 80,
+        "maximum_box_coordinate_absolute_difference": 0.0,
+        "maximum_score_absolute_difference": 0.0,
+        "minimum_matched_iou": 1.0
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": true,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.0012965964343598054,
+        "brake_frame_violations": 4,
+        "brake_frames": 3085,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 20415,
+        "hazard_frame_violation_rate": 0.0012965964343598054,
+        "hazard_frame_violations": 4,
+        "hazard_frames": 3085,
+        "thresholds": [
+          {
+            "brake_frame_violations": 3032,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 3032,
+            "violation_percentage": 90.90374724467303,
+            "violations": 18558
+          },
+          {
+            "brake_frame_violations": 4,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 4,
+            "violation_percentage": 0.19593436198873376,
+            "violations": 40
+          },
+          {
+            "brake_frame_violations": 1,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 1,
+            "violation_percentage": 0.029390154298310066,
+            "violations": 6
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.00979671809943669,
+            "violations": 2
+          }
+        ],
+        "violation_percentage": 0.19593436198873376,
+        "violation_rate": 0.0019593436198873378,
+        "violations": 40
+      },
+      "evidence_directory": "stage0_baseline_fp32",
+      "key": "baseline",
+      "label": "Stage 0 \u2014 eager FP32 baseline",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.432625,
+          "mean_ms": 0.011050759539554249,
+          "min_ms": 0.006125,
+          "p50_ms": 0.010583,
+          "p95_ms": 0.0135,
+          "p99_ms": 0.023078120000000025
+        },
+        "decode_latency_informational": {
+          "max_ms": 42.145,
+          "mean_ms": 0.7906568964486896,
+          "min_ms": 0.369417,
+          "p50_ms": 0.780792,
+          "p95_ms": 1.0206205,
+          "p99_ms": 1.6353577600000184
+        },
+        "end_to_end_latency": {
+          "max_ms": 302.279458,
+          "mean_ms": 53.515331110115106,
+          "min_ms": 47.265958,
+          "p50_ms": 52.682375,
+          "p95_ms": 59.026612300000004,
+          "p99_ms": 68.66933338000001
+        },
+        "inference_latency": {
+          "max_ms": 302.098208,
+          "mean_ms": 53.35709448949302,
+          "min_ms": 47.116459,
+          "p50_ms": 52.517292,
+          "p95_ms": 58.8674163,
+          "p99_ms": 68.46090314
+        },
+        "observed_wall_elapsed_s": 1110.062574333,
+        "observed_wall_throughput_fps": 18.390855139194926,
+        "peak_process_rss_bytes": 407191552,
+        "pipeline_elapsed_s": 1092.515484613,
+        "preprocessing_latency": {
+          "max_ms": 8.099166,
+          "mean_ms": 0.14718586108253734,
+          "min_ms": 0.105833,
+          "p50_ms": 0.137458,
+          "p95_ms": 0.1861376,
+          "p99_ms": 0.2489300000000003
+        },
+        "throughput_fps": 18.686234005398624
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 16920,
+          "evaluated_frames": 20415,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 3085,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 20405,
+            "WARN": 10
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 15,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": true,
+      "relative_to_baseline_percent": {
+        "p50_latency": 0.0,
+        "p95_latency": 0.0,
+        "p99_latency": 0.0,
+        "peak_rss": 0.0,
+        "throughput": 0.0
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "8d52ab003dcb7a6f4ffeebfbc73a7acfd66c9052466500d4d6e1d0b013bc90f0",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "64c5ffe35f2a074be42926e378da48c1150610e18f040e8500cd533e581d3254",
+        "experiment": "baseline",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 0,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 5,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "reference"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 20415,
+        "matched_detection_pairs": 80,
+        "maximum_box_coordinate_absolute_difference": 1.52587890625e-05,
+        "maximum_score_absolute_difference": 1.3709068298339844e-06,
+        "minimum_matched_iou": 0.9999988242359992
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": true,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.05478119935170178,
+        "brake_frame_violations": 169,
+        "brake_frames": 3085,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 20415,
+        "hazard_frame_violation_rate": 0.05478119935170178,
+        "hazard_frame_violations": 169,
+        "hazard_frames": 3085,
+        "thresholds": [
+          {
+            "brake_frame_violations": 3085,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 3085,
+            "violation_percentage": 100.0,
+            "violations": 20415
+          },
+          {
+            "brake_frame_violations": 169,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 169,
+            "violation_percentage": 4.771001714425667,
+            "violations": 974
+          },
+          {
+            "brake_frame_violations": 15,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 15,
+            "violation_percentage": 0.582904726916483,
+            "violations": 119
+          },
+          {
+            "brake_frame_violations": 3,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 3,
+            "violation_percentage": 0.16654420769042372,
+            "violations": 34
+          }
+        ],
+        "violation_percentage": 4.771001714425667,
+        "violation_rate": 0.047710017144256676,
+        "violations": 974
+      },
+      "evidence_directory": "stage1_threads_2",
+      "key": "threads_2",
+      "label": "Stage 1 \u2014 two CPU threads",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.207583,
+          "mean_ms": 0.0101265675238795,
+          "min_ms": 0.005125,
+          "p50_ms": 0.009541,
+          "p95_ms": 0.013166,
+          "p99_ms": 0.023327260000000023
+        },
+        "decode_latency_informational": {
+          "max_ms": 13.322541,
+          "mean_ms": 0.7638108341415626,
+          "min_ms": 0.38925,
+          "p50_ms": 0.773875,
+          "p95_ms": 1.0294748999999996,
+          "p99_ms": 1.468631380000005
+        },
+        "end_to_end_latency": {
+          "max_ms": 622.334333,
+          "mean_ms": 85.845914271614,
+          "min_ms": 64.377083,
+          "p50_ms": 83.770375,
+          "p95_ms": 99.30223359999998,
+          "p99_ms": 130.07719114
+        },
+        "inference_latency": {
+          "max_ms": 620.372667,
+          "mean_ms": 85.66000544472202,
+          "min_ms": 64.238875,
+          "p50_ms": 83.593833,
+          "p95_ms": 99.11246679999999,
+          "p99_ms": 129.82020862000002
+        },
+        "observed_wall_elapsed_s": 1769.672033042,
+        "observed_wall_throughput_fps": 11.536035841006866,
+        "peak_process_rss_bytes": 404848640,
+        "pipeline_elapsed_s": 1752.544339855,
+        "preprocessing_latency": {
+          "max_ms": 17.904375,
+          "mean_ms": 0.17578225936811168,
+          "min_ms": 0.103584,
+          "p50_ms": 0.163375,
+          "p95_ms": 0.233958,
+          "p99_ms": 0.4021427600000001
+        },
+        "throughput_fps": 11.648778028457228
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 16920,
+          "evaluated_frames": 20415,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 3085,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 20405,
+            "WARN": 10
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 15,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": true,
+      "relative_to_baseline_percent": {
+        "p50_latency": 59.010247734655096,
+        "p95_latency": 68.23298802123526,
+        "p99_latency": 89.42544617432542,
+        "peak_rss": -0.5753832535307608,
+        "throughput": -37.66117867788775
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "e233e03d9228a3aaaea1574bb7089253290b2e3f735dc69a4ee3f194c1ab8a72",
+        "cpu_threads": 2,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "f326590d1f6786edac17c6f1356f24f0aa3f94215a933a5eee45d01b52502163",
+        "experiment": "threads-2",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 1,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 5,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 20415,
+        "matched_detection_pairs": 80,
+        "maximum_box_coordinate_absolute_difference": 0.0,
+        "maximum_score_absolute_difference": 0.0,
+        "minimum_matched_iou": 1.0
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": true,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.0019448946515397082,
+        "brake_frame_violations": 6,
+        "brake_frames": 3085,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 20415,
+        "hazard_frame_violation_rate": 0.0019448946515397082,
+        "hazard_frame_violations": 6,
+        "hazard_frames": 3085,
+        "thresholds": [
+          {
+            "brake_frame_violations": 3083,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 3083,
+            "violation_percentage": 97.25691893215773,
+            "violations": 19855
+          },
+          {
+            "brake_frame_violations": 6,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 6,
+            "violation_percentage": 0.16654420769042372,
+            "violations": 34
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.06857702669605682,
+            "violations": 14
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.0440852314474651,
+            "violations": 9
+          }
+        ],
+        "violation_percentage": 0.16654420769042372,
+        "violation_rate": 0.0016654420769042372,
+        "violations": 34
+      },
+      "evidence_directory": "stage2_preprocess_direct",
+      "key": "direct_tensor",
+      "label": "Stage 2 \u2014 direct tensor preprocessing",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.654708,
+          "mean_ms": 0.009176600538819496,
+          "min_ms": 0.00425,
+          "p50_ms": 0.008833,
+          "p95_ms": 0.011667,
+          "p99_ms": 0.016286120000000025
+        },
+        "decode_latency_informational": {
+          "max_ms": 13.603333,
+          "mean_ms": 0.8200505270634337,
+          "min_ms": 0.373666,
+          "p50_ms": 0.824958,
+          "p95_ms": 1.0430669,
+          "p99_ms": 1.3537302400000009
+        },
+        "end_to_end_latency": {
+          "max_ms": 1336.507792,
+          "mean_ms": 53.446637032378156,
+          "min_ms": 48.2795,
+          "p50_ms": 52.698333,
+          "p95_ms": 57.0970045,
+          "p99_ms": 68.94047226000002
+        },
+        "inference_latency": {
+          "max_ms": 1336.088708,
+          "mean_ms": 53.35177612383052,
+          "min_ms": 48.225292,
+          "p50_ms": 52.602333,
+          "p95_ms": 57.005007899999995,
+          "p99_ms": 68.81898088000001
+        },
+        "observed_wall_elapsed_s": 1109.322682,
+        "observed_wall_throughput_fps": 18.403121410258876,
+        "peak_process_rss_bytes": 397606912,
+        "pipeline_elapsed_s": 1091.113095016,
+        "preprocessing_latency": {
+          "max_ms": 3.509334,
+          "mean_ms": 0.08568430800881705,
+          "min_ms": 0.045875,
+          "p50_ms": 0.084333,
+          "p95_ms": 0.114,
+          "p99_ms": 0.14761926000000003
+        },
+        "throughput_fps": 18.710251112604084
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 16920,
+          "evaluated_frames": 20415,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 3085,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 20405,
+            "WARN": 10
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 15,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": true,
+      "relative_to_baseline_percent": {
+        "p50_latency": 0.03029096543198308,
+        "p95_latency": -3.269047171795774,
+        "p99_latency": 0.39484711246516746,
+        "peak_rss": -2.35384058262584,
+        "throughput": 0.1285283444407289
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "066dd80ae08117508cd126f51f530eabe10d8a11dea2c22d2f305d605d33f582",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "5502da89cd7ed3be75ffb6492c309e9818159d4f38944ff0fee001f72e1eeec8",
+        "experiment": "preprocess-direct-tensor",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 2,
+        "precision": "fp32",
+        "preprocess_mode": "direct-tensor",
+        "runs": 5,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 20415,
+        "matched_detection_pairs": 80,
+        "maximum_box_coordinate_absolute_difference": 0.0,
+        "maximum_score_absolute_difference": 0.0,
+        "minimum_matched_iou": 1.0
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": true,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.0016207455429497568,
+        "brake_frame_violations": 5,
+        "brake_frames": 3085,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 20415,
+        "hazard_frame_violation_rate": 0.0016207455429497568,
+        "hazard_frame_violations": 5,
+        "hazard_frames": 3085,
+        "thresholds": [
+          {
+            "brake_frame_violations": 1892,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 1892,
+            "violation_percentage": 51.59931422973304,
+            "violations": 10534
+          },
+          {
+            "brake_frame_violations": 5,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 5,
+            "violation_percentage": 0.10286554004408523,
+            "violations": 21
+          },
+          {
+            "brake_frame_violations": 3,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 3,
+            "violation_percentage": 0.029390154298310066,
+            "violations": 6
+          },
+          {
+            "brake_frame_violations": 3,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 3,
+            "violation_percentage": 0.02449179524859172,
+            "violations": 5
+          }
+        ],
+        "violation_percentage": 0.10286554004408523,
+        "violation_rate": 0.0010286554004408524,
+        "violations": 21
+      },
+      "evidence_directory": "stage3_torchscript",
+      "key": "torchscript",
+      "label": "Stage 3 \u2014 TorchScript",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.207541,
+          "mean_ms": 0.012033271662992898,
+          "min_ms": 0.005125,
+          "p50_ms": 0.011584,
+          "p95_ms": 0.01475,
+          "p99_ms": 0.024410260000000024
+        },
+        "decode_latency_informational": {
+          "max_ms": 40.354417,
+          "mean_ms": 0.7709815542983101,
+          "min_ms": 0.348292,
+          "p50_ms": 0.76475,
+          "p95_ms": 1.0010123,
+          "p99_ms": 1.6577593600000007
+        },
+        "end_to_end_latency": {
+          "max_ms": 275.530708,
+          "mean_ms": 50.436178103012494,
+          "min_ms": 44.215625,
+          "p50_ms": 50.068959,
+          "p95_ms": 53.609812299999994,
+          "p99_ms": 59.15024824
+        },
+        "inference_latency": {
+          "max_ms": 273.083291,
+          "mean_ms": 50.281127017291205,
+          "min_ms": 44.080833,
+          "p50_ms": 49.919208,
+          "p95_ms": 53.4531044,
+          "p99_ms": 58.993239499999994
+        },
+        "observed_wall_elapsed_s": 1046.785873916,
+        "observed_wall_throughput_fps": 19.502555879578306,
+        "peak_process_rss_bytes": 459931648,
+        "pipeline_elapsed_s": 1029.654575973,
+        "preprocessing_latency": {
+          "max_ms": 2.418667,
+          "mean_ms": 0.14301781405829048,
+          "min_ms": 0.111041,
+          "p50_ms": 0.134,
+          "p95_ms": 0.177125,
+          "p99_ms": 0.23253064000000023
+        },
+        "throughput_fps": 19.827037606964737
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 16920,
+          "evaluated_frames": 20415,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 3085,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 20405,
+            "WARN": 10
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 15,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": true,
+      "relative_to_baseline_percent": {
+        "p50_latency": -4.960702701804922,
+        "p95_latency": -9.176877664043086,
+        "p99_latency": -13.862207001957657,
+        "peak_rss": 12.95215869311552,
+        "throughput": 6.105048246942236
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "3ce6e2c06fbd61cb6ef1a151070d32fbe62e69dacdfd67fb8d8181879537bc34",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "85b250211cec9f569529fbe9ae0269825db5e710db934349d5fb5e062445a2a7",
+        "execution_mode": "torchscript",
+        "experiment": "torchscript",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 3,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 5,
+        "runtime_conversion_s": 0.6640346250060247,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic PyTorch measured on Arm"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 20415,
+        "matched_detection_pairs": 80,
+        "maximum_box_coordinate_absolute_difference": 0.0,
+        "maximum_score_absolute_difference": 0.0,
+        "minimum_matched_iou": 1.0
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": true,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.0012965964343598054,
+        "brake_frame_violations": 4,
+        "brake_frames": 3085,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 20415,
+        "hazard_frame_violation_rate": 0.0012965964343598054,
+        "hazard_frame_violations": 4,
+        "hazard_frames": 3085,
+        "thresholds": [
+          {
+            "brake_frame_violations": 2601,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 2601,
+            "violation_percentage": 75.44942444281166,
+            "violations": 15403
+          },
+          {
+            "brake_frame_violations": 4,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 4,
+            "violation_percentage": 0.12245897624295861,
+            "violations": 25
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.01959343619887338,
+            "violations": 4
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.00979671809943669,
+            "violations": 2
+          }
+        ],
+        "violation_percentage": 0.12245897624295861,
+        "violation_rate": 0.0012245897624295861,
+        "violations": 25
+      },
+      "evidence_directory": "stage5_torchscript_direct",
+      "key": "torchscript_direct",
+      "label": "Stage 5 \u2014 TorchScript plus direct tensor",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.379125,
+          "mean_ms": 0.012352971834435464,
+          "min_ms": 0.005958,
+          "p50_ms": 0.01175,
+          "p95_ms": 0.01517929999999997,
+          "p99_ms": 0.028166860000000002
+        },
+        "decode_latency_informational": {
+          "max_ms": 10.732791,
+          "mean_ms": 0.777848534802841,
+          "min_ms": 0.352625,
+          "p50_ms": 0.774334,
+          "p95_ms": 1.010992,
+          "p99_ms": 1.3212081400000035
+        },
+        "end_to_end_latency": {
+          "max_ms": 578.618417,
+          "mean_ms": 52.69620885451873,
+          "min_ms": 45.577584,
+          "p50_ms": 52.40125,
+          "p95_ms": 57.5826332,
+          "p99_ms": 64.05606112
+        },
+        "inference_latency": {
+          "max_ms": 572.124666,
+          "mean_ms": 52.60442597624296,
+          "min_ms": 45.507708,
+          "p50_ms": 52.315166,
+          "p95_ms": 57.4917171,
+          "p99_ms": 63.96833362000002
+        },
+        "observed_wall_elapsed_s": 1093.100240958,
+        "observed_wall_throughput_fps": 18.676237763984172,
+        "peak_process_rss_bytes": 463667200,
+        "pipeline_elapsed_s": 1075.793103765,
+        "preprocessing_latency": {
+          "max_ms": 6.462167,
+          "mean_ms": 0.07942990644134215,
+          "min_ms": 0.052958,
+          "p50_ms": 0.071375,
+          "p95_ms": 0.10813729999999996,
+          "p99_ms": 0.15771024000000033
+        },
+        "throughput_fps": 18.97669721859411
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 16920,
+          "evaluated_frames": 20415,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 3085,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 20405,
+            "WARN": 10
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 15,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": true,
+      "relative_to_baseline_percent": {
+        "p50_latency": -0.5336224875966639,
+        "p95_latency": -2.4463187767935093,
+        "p99_latency": -6.718096758666999,
+        "peak_rss": 13.869552971472258,
+        "throughput": 1.5544235029464444
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "47ce00477573a3f96ae237d0bda86dcbaa0dfc5fce8ddcc23dee9097b4514ec9",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "3cbffe5329429d5e556271c3a192e37f0ad09bb9df4752b0a710f6ad079defdd",
+        "execution_mode": "torchscript",
+        "experiment": "torchscript-direct-tensor",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 5,
+        "precision": "fp32",
+        "preprocess_mode": "direct-tensor",
+        "runs": 5,
+        "runtime_conversion_s": 0.6797435419866815,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic PyTorch measured on Arm"
+    }
+  ],
+  "ranking_objective": "minimum p95 canonical end-to-end latency subject to quality guardrails",
+  "rankings": {
+    "best_overall": {
+      "key": "torchscript",
+      "label": "Stage 3 \u2014 TorchScript"
+    },
+    "fastest_valid": {
+      "key": "torchscript",
+      "label": "Stage 3 \u2014 TorchScript"
+    },
+    "most_portable_valid": {
+      "key": "direct_tensor",
+      "label": "Stage 2 \u2014 direct tensor preprocessing"
+    }
+  },
+  "recommendation": {
+    "baseline_100ms_violations": 40,
+    "deadline_violation_change": -19,
+    "key": "torchscript",
+    "label": "Stage 3 \u2014 TorchScript",
+    "p95_latency_improvement_percent": 9.176877664043086,
+    "peak_rss_change_percent": 12.95215869311552,
+    "quality_guardrails_pass": true,
+    "throughput_improvement_percent": 6.105048246942236,
+    "winner_100ms_violations": 21
+  },
+  "schema_version": 1,
+  "screens": [
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 4083,
+        "matched_detection_pairs": 16,
+        "maximum_box_coordinate_absolute_difference": 1.52587890625e-05,
+        "maximum_score_absolute_difference": 1.3709068298339844e-06,
+        "minimum_matched_iou": 0.9999988242359992
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": false,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.8217179902755267,
+        "brake_frame_violations": 507,
+        "brake_frames": 617,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 4083,
+        "hazard_frame_violation_rate": 0.8217179902755267,
+        "hazard_frame_violations": 507,
+        "hazard_frames": 617,
+        "thresholds": [
+          {
+            "brake_frame_violations": 617,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 617,
+            "violation_percentage": 100.0,
+            "violations": 4083
+          },
+          {
+            "brake_frame_violations": 507,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 507,
+            "violation_percentage": 87.72961058045554,
+            "violations": 3582
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.12245897624295861,
+            "violations": 5
+          },
+          {
+            "brake_frame_violations": 0,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 0,
+            "violation_percentage": 0.0,
+            "violations": 0
+          }
+        ],
+        "violation_percentage": 87.72961058045554,
+        "violation_rate": 0.8772961058045555,
+        "violations": 3582
+      },
+      "evidence_directory": "screen_threads_4_runs1",
+      "key": "threads_4_screen",
+      "label": "Four CPU threads (one-run screen)",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.288792,
+          "mean_ms": 0.009649461425422484,
+          "min_ms": 0.005708,
+          "p50_ms": 0.009125,
+          "p95_ms": 0.013120900000000003,
+          "p99_ms": 0.02060567999999998
+        },
+        "decode_latency_informational": {
+          "max_ms": 5.311292,
+          "mean_ms": 0.7986151131520941,
+          "min_ms": 0.387417,
+          "p50_ms": 0.807458,
+          "p95_ms": 1.0327792,
+          "p99_ms": 1.2946601199999976
+        },
+        "end_to_end_latency": {
+          "max_ms": 180.588834,
+          "mean_ms": 105.49640098481508,
+          "min_ms": 82.052875,
+          "p50_ms": 105.27475,
+          "p95_ms": 112.3348372,
+          "p99_ms": 131.8391349399997
+        },
+        "inference_latency": {
+          "max_ms": 180.292875,
+          "mean_ms": 105.31394809919178,
+          "min_ms": 81.888625,
+          "p50_ms": 105.098458,
+          "p95_ms": 112.1453122,
+          "p99_ms": 131.6151269399997
+        },
+        "observed_wall_elapsed_s": 434.341060292,
+        "observed_wall_throughput_fps": 9.400446730168843,
+        "peak_process_rss_bytes": 395493376,
+        "pipeline_elapsed_s": 430.741805221,
+        "preprocessing_latency": {
+          "max_ms": 1.786125,
+          "mean_ms": 0.1728034241978937,
+          "min_ms": 0.095583,
+          "p50_ms": 0.167666,
+          "p95_ms": 0.22375,
+          "p99_ms": 0.2914163799999996
+        },
+        "throughput_fps": 9.47899635120195
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 3384,
+          "evaluated_frames": 4083,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 617,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 4081,
+            "WARN": 2
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 3,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": false,
+      "relative_to_baseline_percent": {
+        "p50_latency": 99.82916487724785,
+        "p95_latency": 90.31218771130457,
+        "p99_latency": 91.9912841012054,
+        "peak_rss": -2.8728926085382045,
+        "throughput": -49.27283716738546
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "3f7357e11182c47a3935dc0c9e2cecacf38e5ff3f6b0c0b55e60fab572d848ec",
+        "cpu_threads": 4,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "7d43bf861812120c1020f9be35e62c299faace2f0b3a120fbd79a3beccdbc552",
+        "experiment": "threads-4",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 1,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 1,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 4083,
+        "matched_detection_pairs": 16,
+        "maximum_box_coordinate_absolute_difference": 0.0,
+        "maximum_score_absolute_difference": 0.0,
+        "minimum_matched_iou": 1.0
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": false,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 0.0032414910858995136,
+        "brake_frame_violations": 2,
+        "brake_frames": 617,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 4083,
+        "hazard_frame_violation_rate": 0.0032414910858995136,
+        "hazard_frame_violations": 2,
+        "hazard_frames": 617,
+        "thresholds": [
+          {
+            "brake_frame_violations": 353,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 353,
+            "violation_percentage": 58.65784962037717,
+            "violations": 2395
+          },
+          {
+            "brake_frame_violations": 2,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 2,
+            "violation_percentage": 0.29390154298310067,
+            "violations": 12
+          },
+          {
+            "brake_frame_violations": 2,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 2,
+            "violation_percentage": 0.14695077149155034,
+            "violations": 6
+          },
+          {
+            "brake_frame_violations": 1,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 1,
+            "violation_percentage": 0.09796718099436688,
+            "violations": 4
+          }
+        ],
+        "violation_percentage": 0.29390154298310067,
+        "violation_rate": 0.0029390154298310064,
+        "violations": 12
+      },
+      "evidence_directory": "screen_torchscript_runs1",
+      "key": "torchscript_screen",
+      "label": "TorchScript (one-run screen)",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.176,
+          "mean_ms": 0.011938820230222877,
+          "min_ms": 0.006667,
+          "p50_ms": 0.011333,
+          "p95_ms": 0.0145419,
+          "p99_ms": 0.027757559999999994
+        },
+        "decode_latency_informational": {
+          "max_ms": 126.85825,
+          "mean_ms": 0.816188788880725,
+          "min_ms": 0.3535,
+          "p50_ms": 0.78975,
+          "p95_ms": 1.0526833000000002,
+          "p99_ms": 1.4305244399999981
+        },
+        "end_to_end_latency": {
+          "max_ms": 839.151,
+          "mean_ms": 51.96257658437423,
+          "min_ms": 45.392417,
+          "p50_ms": 50.418917,
+          "p95_ms": 58.4159875,
+          "p99_ms": 76.88002749999966
+        },
+        "inference_latency": {
+          "max_ms": 835.444208,
+          "mean_ms": 51.79760072471222,
+          "min_ms": 45.257834,
+          "p50_ms": 50.266792,
+          "p95_ms": 58.2310833,
+          "p99_ms": 76.72149817999967
+        },
+        "observed_wall_elapsed_s": 215.815999125,
+        "observed_wall_throughput_fps": 18.918893949262486,
+        "peak_process_rss_bytes": 460750848,
+        "pipeline_elapsed_s": 212.163200194,
+        "preprocessing_latency": {
+          "max_ms": 13.477833,
+          "mean_ms": 0.15303703943179034,
+          "min_ms": 0.112041,
+          "p50_ms": 0.134916,
+          "p95_ms": 0.2070631,
+          "p99_ms": 0.3092744399999991
+        },
+        "throughput_fps": 19.244619218915172
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 3384,
+          "evaluated_frames": 4083,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 617,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 4081,
+            "WARN": 2
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 3,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": false,
+      "relative_to_baseline_percent": {
+        "p50_latency": -4.296423614159385,
+        "p95_latency": -1.0344906749798404,
+        "p99_latency": 11.956857181885814,
+        "peak_rss": 13.153341648895506,
+        "throughput": 2.9882169588330387
+      },
+      "run": {
+        "backend": "torch-cpu",
+        "config_file_sha256": "3ce6e2c06fbd61cb6ef1a151070d32fbe62e69dacdfd67fb8d8181879537bc34",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "8f26a793be4f399d2f44a30630551e16c4ed6f8e7de824eaafc3ab3cf6d24676",
+        "execution_mode": "torchscript",
+        "experiment": "torchscript",
+        "interop_threads": 1,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 3,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 1,
+        "runtime_conversion_s": 0.667823750001844,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "generic PyTorch measured on Arm"
+    },
+    {
+      "consistency_vs_baseline": {
+        "action_agreement": 1.0,
+        "detection_count_agreement": 1.0,
+        "evaluated_frames": 4083,
+        "matched_detection_pairs": 16,
+        "maximum_box_coordinate_absolute_difference": 2.6702880859375e-05,
+        "maximum_score_absolute_difference": 2.384185791015625e-06,
+        "minimum_matched_iou": 0.9999981561453805
+      },
+      "controls_match": {
+        "confidence_threshold": true,
+        "critical_region": true,
+        "dataset_fingerprint": true,
+        "deadline_ms": true,
+        "device": true,
+        "iou_threshold": true,
+        "model_name": true,
+        "precision": true,
+        "report_deadlines_ms": true,
+        "runs": false,
+        "warmup": true,
+        "warning_region": true,
+        "weights_id": true
+      },
+      "deadline": {
+        "brake_frame_violation_rate": 1.0,
+        "brake_frame_violations": 617,
+        "brake_frames": 617,
+        "deadline_ms": 100.0,
+        "evaluated_frames": 4083,
+        "hazard_frame_violation_rate": 1.0,
+        "hazard_frame_violations": 617,
+        "hazard_frames": 617,
+        "thresholds": [
+          {
+            "brake_frame_violations": 617,
+            "deadline_ms": 50.0,
+            "hazard_frame_violations": 617,
+            "violation_percentage": 100.0,
+            "violations": 4083
+          },
+          {
+            "brake_frame_violations": 617,
+            "deadline_ms": 100.0,
+            "hazard_frame_violations": 617,
+            "violation_percentage": 100.0,
+            "violations": 4083
+          },
+          {
+            "brake_frame_violations": 617,
+            "deadline_ms": 150.0,
+            "hazard_frame_violations": 617,
+            "violation_percentage": 99.58363948077394,
+            "violations": 4066
+          },
+          {
+            "brake_frame_violations": 553,
+            "deadline_ms": 200.0,
+            "hazard_frame_violations": 553,
+            "violation_percentage": 48.91011511143767,
+            "violations": 1997
+          }
+        ],
+        "violation_percentage": 100.0,
+        "violation_rate": 1.0,
+        "violations": 4083
+      },
+      "evidence_directory": "screen_onnxruntime_runs1",
+      "key": "onnxruntime_screen",
+      "label": "ONNX Runtime CPU (one-run screen)",
+      "performance": {
+        "decision_latency": {
+          "max_ms": 0.114583,
+          "mean_ms": 0.011586135194709772,
+          "min_ms": 0.005708,
+          "p50_ms": 0.01125,
+          "p95_ms": 0.013161900000000004,
+          "p99_ms": 0.023965559999999993
+        },
+        "decode_latency_informational": {
+          "max_ms": 6.602833,
+          "mean_ms": 0.8393703240264512,
+          "min_ms": 0.333875,
+          "p50_ms": 0.839208,
+          "p95_ms": 1.1072916000000002,
+          "p99_ms": 1.4306363199999985
+        },
+        "end_to_end_latency": {
+          "max_ms": 313.850333,
+          "mean_ms": 198.11436733970118,
+          "min_ms": 141.839458,
+          "p50_ms": 199.000125,
+          "p95_ms": 235.42075060000002,
+          "p99_ms": 246.72823305999998
+        },
+        "inference_latency": {
+          "max_ms": 313.740375,
+          "mean_ms": 197.99268327749203,
+          "min_ms": 141.729875,
+          "p50_ms": 198.883459,
+          "p95_ms": 235.3063247,
+          "p99_ms": 246.61824506
+        },
+        "observed_wall_elapsed_s": 812.613928875,
+        "observed_wall_throughput_fps": 5.024526229389879,
+        "peak_process_rss_bytes": 657424384,
+        "pipeline_elapsed_s": 808.900961848,
+        "preprocessing_latency": {
+          "max_ms": 1.647291,
+          "mean_ms": 0.11009792701445016,
+          "min_ms": 0.094042,
+          "p50_ms": 0.105167,
+          "p95_ms": 0.1337375,
+          "p99_ms": 0.18965749999999987
+        },
+        "throughput_fps": 5.047589498066679
+      },
+      "quality": {
+        "decisions": {
+          "accuracy": 0.8288023512123439,
+          "correct": 3384,
+          "evaluated_frames": 4083,
+          "false_brake_count": 0,
+          "false_brake_rate": 0.0,
+          "missed_brake_count": 617,
+          "missed_brake_rate": 1.0,
+          "prediction_distribution": {
+            "BRAKE": 0,
+            "CLEAR": 4081,
+            "WARN": 2
+          }
+        },
+        "hazard_events": {
+          "detected_events": 0,
+          "detection_delay_frames": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "detection_delay_ms": {
+            "mean": null,
+            "p50": null,
+            "p95": null
+          },
+          "evaluated_events": 3,
+          "recall": 0.0
+        },
+        "person_detection": {
+          "evaluated_frames": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": null,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "quality_guardrails": {
+        "action_agreement_at_least_0_98": true,
+        "event_recall_drop_at_most_0_01": true,
+        "false_brake_rate_increase_at_most_0_02": true,
+        "missed_brake_rate_increase_at_most_0_01": true
+      },
+      "quality_guardrails_pass": true,
+      "rankable": false,
+      "relative_to_baseline_percent": {
+        "p50_latency": 277.7356753563217,
+        "p95_latency": 298.83832296436907,
+        "p99_latency": 259.2990071633049,
+        "peak_rss": 61.45334567255462,
+        "throughput": -72.9876576703022
+      },
+      "run": {
+        "backend": "onnxruntime-cpu",
+        "config_file_sha256": "b00a369751a335361bf31279249e9174d19c1a69e344bc2228417d8b5685beed",
+        "cpu_threads": 1,
+        "dataset_fingerprint_sha256": "fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344",
+        "dataset_identifier": "aeb-v1@1.0.0",
+        "device": "cpu",
+        "effective_config_sha256": "be1efa32b3eb9583759658b2faaa474d47aa9a9392b995f76777f7f4172c3550",
+        "execution_mode": "onnxruntime",
+        "experiment": "onnxruntime-cpu",
+        "interop_threads": 1,
+        "model_artifact_sha256": "48ca090f60fe7155b3ac2d7299045e25eb4ac9ff6d9acd7d5895bc58ec4f481c",
+        "model_artifact_size_bytes": 14185181,
+        "model_name": "ssdlite320_mobilenet_v3_large",
+        "optimization_stage": 4,
+        "precision": "fp32",
+        "preprocess_mode": "baseline",
+        "runs": 1,
+        "runtime_conversion_s": 2.703267958990182,
+        "runtime_initialization_s": 0.37454104199423455,
+        "warmup": 20,
+        "weights_id": "SSDLite320_MobileNet_V3_Large_Weights.COCO_V1"
+      },
+      "technique_class": "Arm-compatible generic runtime"
+    }
+  ]
+}
