@@ -561,6 +561,38 @@ def test_crossing_device_and_backend_relevance_are_validated(tmp_path, capsys):
     assert "requires --artifact" in capsys.readouterr().err
 
 
+def test_crossing_benchmark_executorch_requires_explicit_cpu_threads(tmp_path, capsys):
+    base = [
+        "crossing",
+        "benchmark",
+        "--checkpoint",
+        "best.pt",
+        "--backend",
+        "executorch-xnnpack",
+        "--artifact",
+        "model.pte",
+    ]
+
+    assert main([*base, "--output", str(tmp_path / "missing-threads")]) == 2
+    assert "requires explicit --cpu-threads" in capsys.readouterr().err
+
+    assert (
+        main(
+            [
+                *base,
+                "--output",
+                str(tmp_path / "unsupported-interop"),
+                "--cpu-threads",
+                "1",
+                "--interop-threads",
+                "1",
+            ]
+        )
+        == 2
+    )
+    assert "omit --interop-threads" in capsys.readouterr().err
+
+
 def test_crossing_build_artifact_is_train_only_and_forwards_bounded_controls(
     tmp_path, monkeypatch, capsys
 ):
@@ -668,6 +700,7 @@ def test_crossing_report_and_demo_defaults_are_canonical_and_strict(tmp_path, ca
     assert report.candidate_metadata.as_posix() == "reports/crossing_candidate_metadata.json"
     assert report.validation_evidence_root.as_posix() == "results/crossing/validation"
     assert report.test_evidence_root.as_posix() == "results/crossing/test"
+    assert report.screen_evidence_root is None
     assert report.no_plots is False
 
     with pytest.raises(SystemExit):
@@ -722,6 +755,7 @@ def test_crossing_report_forwards_explicit_evidence_and_no_plots(tmp_path, monke
                     "source_split": "test",
                     "reranking_performed": False,
                 },
+                "exploratory_validation_screens": {"rows": [{"key": "screen-eager-t2"}]},
             },
             json_path=json_output.resolve(),
             markdown_path=markdown_output.resolve(),
@@ -748,6 +782,8 @@ def test_crossing_report_forwards_explicit_evidence_and_no_plots(tmp_path, monke
         str(tmp_path / "validation"),
         "--test-evidence-root",
         str(tmp_path / "test"),
+        "--screen-evidence-root",
+        str(tmp_path / "screen"),
         "--json-output",
         str(json_output),
         "--markdown-output",
@@ -762,6 +798,7 @@ def test_crossing_report_forwards_explicit_evidence_and_no_plots(tmp_path, monke
         "json_output": str(json_output.resolve()),
         "markdown_output": str(markdown_output.resolve()),
         "plots": [],
+        "screen_count": 1,
         "selection_split": "validation",
         "status": "complete",
         "test_reranking_performed": False,
@@ -771,6 +808,7 @@ def test_crossing_report_forwards_explicit_evidence_and_no_plots(tmp_path, monke
     assert captured["dataset_audit"] == tmp_path / "audit.json"
     assert captured["evidence_root"] == tmp_path / "validation"
     assert captured["test_evidence_root"] == tmp_path / "test"
+    assert captured["screen_evidence_root"] == tmp_path / "screen"
     assert captured["render_plots"] is False
     assert captured["output_json"] == json_output.resolve()
     assert captured["output_markdown"] == markdown_output.resolve()

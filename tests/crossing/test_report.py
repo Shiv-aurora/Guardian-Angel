@@ -23,6 +23,19 @@ def _write_json(path: Path, value: object) -> Path:
     return path
 
 
+def _write_benchmark_supporting_files(directory: Path) -> None:
+    _write_json(directory / "environment.json", {"fixture": True})
+    (directory / "events.jsonl").write_text(
+        json.dumps({"event_id": "fixture-event"}, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (directory / "raw_frames.jsonl").write_text(
+        json.dumps({"frame_index": 0, "fixture": True}, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (directory / "summary.csv").write_text("metric,value\nfixture,1\n", encoding="utf-8")
+
+
 def _canonical_sha(value: dict) -> str:
     payload = json.dumps(
         value,
@@ -150,6 +163,8 @@ def _benchmark_evidence(
     identities_base: dict,
     artifact_character: str,
     evaluation_split: str,
+    runs: int = 5,
+    warmup: int = 20,
 ):
     runtime = {
         "backend": "torch-cpu" if mode in {"eager", "torchscript"} else mode,
@@ -186,8 +201,8 @@ def _benchmark_evidence(
         "evaluation_split": evaluation_split,
         "deadline_ms": 20.0,
         "report_deadlines_ms": [20.0, 100.0],
-        "warmup": 20,
-        "runs": 5,
+        "warmup": warmup,
+        "runs": runs,
         "seed": 0,
         "opencv_threads": 10,
         "alert_threshold": 0.5,
@@ -218,11 +233,12 @@ def _benchmark_evidence(
         ),
     }
     config["effective_config_sha256"] = _canonical_sha(_effective_config(config))
-    total_frames = 1000
+    total_frames = 200 * runs
+    violations = total_frames // 100
     deadline_rows = [
         {
             "deadline_ms": 20.0,
-            "violations": 10,
+            "violations": violations,
             "violation_rate": 0.01,
             "violation_percentage": 1.0,
             "crossing_frames": 500,
@@ -249,8 +265,8 @@ def _benchmark_evidence(
             "evaluated_frames_per_run": 200,
             "evaluated_frames_total": total_frames,
             "quality_scored_run_index": 0,
-            "runs": 5,
-            "warmup": 20,
+            "runs": runs,
+            "warmup": warmup,
             "alert_threshold": 0.5,
             "effective_config_sha256": config["effective_config_sha256"],
             **identities,
@@ -283,6 +299,7 @@ def _benchmark_evidence(
     }
     _write_json(directory / "config.json", config)
     _write_json(directory / "summary.json", summary)
+    _write_benchmark_supporting_files(directory)
     return config, summary
 
 
@@ -536,7 +553,7 @@ def _report_fixture(tmp_path: Path):
     return paths
 
 
-def _generate(paths: dict[str, Path]):
+def _generate(paths: dict[str, Path], *, screen_evidence_root: Path | None = None):
     return generate_crossing_report(
         dataset_audit=paths["dataset_audit"],
         dataset_fingerprint=paths["dataset_fingerprint"],
@@ -546,10 +563,143 @@ def _generate(paths: dict[str, Path]):
         candidate_metadata=paths["candidate_metadata"],
         evidence_root=paths["evidence_root"],
         test_evidence_root=paths["test_evidence_root"],
+        screen_evidence_root=screen_evidence_root,
         output_json=paths["output_json"],
         output_markdown=paths["output_markdown"],
         render_plots=False,
     )
+
+
+def _add_screen_attempt(paths: dict[str, Path], **attempt: object) -> None:
+    metadata = json.loads(paths["candidate_metadata"].read_text(encoding="utf-8"))
+    metadata["attempts"].append(attempt)
+    _write_json(paths["candidate_metadata"], metadata)
+
+
+def _copy_screen_evidence(
+    paths: dict[str, Path],
+    *,
+    key: str = "screen-eager-t2",
+    directory_name: str = "eager-t2",
+    evaluation_split: str = "validation",
+    runs: int = 1,
+    warmup: int = 7,
+) -> Path:
+    source = paths["evidence_root"] / "eager_fp32"
+    config = json.loads((source / "config.json").read_text(encoding="utf-8"))
+    summary = json.loads((source / "summary.json").read_text(encoding="utf-8"))
+    config.update(
+        {
+            "experiment": key,
+            "evaluation_split": evaluation_split,
+            "runs": runs,
+            "warmup": warmup,
+        }
+    )
+    config["runtime"]["cpu_threads"] = 2
+    config["effective_config_sha256"] = _canonical_sha(_effective_config(config))
+    summary["run"].update(
+        {
+            "experiment": key,
+            "evaluation_split": evaluation_split,
+            "runs": runs,
+            "warmup": warmup,
+            "evaluated_frames_total": 200 * runs,
+            "effective_config_sha256": config["effective_config_sha256"],
+        }
+    )
+    summary["runtime"] = copy.deepcopy(config["runtime"])
+    latency = summary["performance"]["decoded_rgb_to_decision_latency"]
+    latency.update({"count": 200 * runs, "p50_ms": 2.0, "p95_ms": 3.0, "p99_ms": 4.0})
+    summary["performance"]["throughput_fps"] = 333.0
+    for row in summary["deadline"]["thresholds"]:
+        row["violations"] = 0
+        row["violation_rate"] = 0.0
+        row["violation_percentage"] = 0.0
+    screen_directory = paths["evidence_root"].parent / "screen" / directory_name
+    _write_json(screen_directory / "config.json", config)
+    _write_json(screen_directory / "summary.json", summary)
+    _write_benchmark_supporting_files(screen_directory)
+    return screen_directory.parent
+
+
+def test_exploratory_validation_screens_are_descriptive_only(tmp_path):
+    paths = _report_fixture(tmp_path)
+    screen_root = _copy_screen_evidence(paths)
+    _add_screen_attempt(
+        paths,
+        key="screen-eager-t2-attempt",
+        status="not_promoted",
+        reason="one-run triage only",
+        screen_experiment="screen-eager-t2",
+        screen_evidence_directory="eager-t2",
+    )
+
+    result = _generate(paths, screen_evidence_root=screen_root)
+
+    assert result.report["selection"]["winner_key"] == "fast_valid"
+    assert result.report["selection"]["ranking"] == [
+        "fast_valid",
+        "portable_tie",
+        "apple_tie",
+        "eager_fp32",
+    ]
+    screens = result.report["exploratory_validation_screens"]
+    assert screens["used_for_ranking"] is False
+    assert screens["used_for_guardrails"] is False
+    assert screens["source_split"] == "validation"
+    assert screens["rows"] == [
+        {
+            "key": "screen-eager-t2",
+            "attempt_key": "screen-eager-t2-attempt",
+            "evidence_directory": "eager-t2",
+            "backend": "torch-cpu",
+            "execution_mode": "eager",
+            "precision": "fp32",
+            "cpu_threads": 2,
+            "interop_threads": 1,
+            "runs": 1,
+            "warmup": 7,
+            "p50_ms": 2.0,
+            "p95_ms": 3.0,
+            "p99_ms": 4.0,
+            "throughput_fps": 333.0,
+            "model_size_bytes": 1_000_000,
+            "crossing_recall": 0.9,
+            "event_recall": 0.9,
+            "status": "not_promoted",
+            "reason": "one-run triage only",
+            "config_sha256": screens["rows"][0]["config_sha256"],
+            "summary_sha256": screens["rows"][0]["summary_sha256"],
+            "evidence_sha256": screens["rows"][0]["evidence_sha256"],
+            "files": screens["rows"][0]["files"],
+        }
+    ]
+    assert "guardrails" not in screens["rows"][0]
+    markdown = result.markdown_path.read_text(encoding="utf-8")
+    assert "Exploratory VALIDATION screens — not used for final claims" in markdown
+    assert "one-run triage only" in markdown
+
+
+@pytest.mark.parametrize(
+    ("evaluation_split", "runs", "message"),
+    [("test", 1, "TEST screens are prohibited"), ("validation", 3, "exactly one run")],
+)
+def test_exploratory_screens_reject_test_or_canonical_run_counts(
+    tmp_path, evaluation_split, runs, message
+):
+    paths = _report_fixture(tmp_path)
+    screen_root = _copy_screen_evidence(paths, evaluation_split=evaluation_split, runs=runs)
+    _add_screen_attempt(
+        paths,
+        key="screen-attempt",
+        status="not_promoted",
+        reason="screen fixture",
+        screen_experiment="screen-eager-t2",
+    )
+
+    with pytest.raises(CrossingReportError, match=message):
+        _generate(paths, screen_evidence_root=screen_root)
 
 
 def test_validation_selects_winner_even_when_test_latency_would_choose_reference(tmp_path):
@@ -773,3 +923,96 @@ def test_report_rejects_reference_that_differs_from_frozen_test(tmp_path):
 
     with pytest.raises(CrossingReportError, match="eager reference frozen TEST"):
         _generate(paths)
+
+
+def test_report_binds_every_authoritative_benchmark_evidence_file(tmp_path):
+    paths = _report_fixture(tmp_path)
+
+    result = _generate(paths)
+
+    inventory = result.report["evidence_inventory"]
+    required_files = [
+        "config.json",
+        "environment.json",
+        "events.jsonl",
+        "raw_frames.jsonl",
+        "summary.csv",
+        "summary.json",
+    ]
+    assert inventory["schema"] == "deadlineai-crossing-benchmark-evidence-v1"
+    assert inventory["algorithm"] == "sha256"
+    assert inventory["required_files"] == required_files
+    assert len(inventory["validation"]) == 5
+    assert len(inventory["test"]) == 2
+
+    eager = next(row for row in inventory["validation"] if row["key"] == "eager_fp32")
+    evidence_directory = paths["evidence_root"] / "eager_fp32"
+    for name in required_files:
+        payload = (evidence_directory / name).read_bytes()
+        assert eager["files"][name] == {
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "size_bytes": len(payload),
+        }
+    assert eager["config_sha256"] == eager["files"]["config.json"]["sha256"]
+    assert eager["summary_sha256"] == eager["files"]["summary.json"]["sha256"]
+    assert eager["evidence_sha256"] == _canonical_sha(
+        {
+            "schema": "deadlineai-crossing-benchmark-evidence-v1",
+            "files": eager["files"],
+        }
+    )
+    eager_candidate = next(
+        row for row in result.report["validation_candidates"] if row["key"] == "eager_fp32"
+    )
+    assert eager_candidate["evidence"] == {
+        key: value for key, value in eager.items() if key != "key"
+    }
+    assert eager["evidence_sha256"] in result.markdown_path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "config.json",
+        "environment.json",
+        "events.jsonl",
+        "raw_frames.jsonl",
+        "summary.csv",
+        "summary.json",
+    ],
+)
+def test_report_fails_closed_when_authoritative_evidence_file_is_missing(tmp_path, filename):
+    paths = _report_fixture(tmp_path)
+    missing = paths["evidence_root"] / "fast_valid" / filename
+    missing.unlink()
+
+    with pytest.raises(CrossingReportError, match=rf"required.*{filename}"):
+        _generate(paths)
+
+    assert not paths["output_json"].exists()
+    assert not paths["output_markdown"].exists()
+
+
+def test_report_fails_closed_when_evidence_changes_during_generation(monkeypatch, tmp_path):
+    paths = _report_fixture(tmp_path)
+    raw_path = paths["evidence_root"] / "fast_valid" / "raw_frames.jsonl"
+    original_build_plot_data = report_module.build_plot_data
+
+    def mutate_after_ingestion(*args, **kwargs):
+        result = original_build_plot_data(*args, **kwargs)
+        raw_path.write_text(
+            raw_path.read_text(encoding="utf-8") + '{"changed": true}\n',
+            encoding="utf-8",
+        )
+        return result
+
+    monkeypatch.setattr(report_module, "build_plot_data", mutate_after_ingestion)
+
+    with pytest.raises(
+        CrossingReportError,
+        match=r"changed during report generation.*raw_frames\.jsonl",
+    ):
+        _generate(paths)
+
+    assert not paths["output_json"].exists()
+    assert not paths["output_markdown"].exists()

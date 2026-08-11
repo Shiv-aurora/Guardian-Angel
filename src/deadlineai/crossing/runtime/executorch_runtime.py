@@ -26,6 +26,13 @@ from deadlineai.crossing.runtime.binding import (
     load_and_verify_artifact_binding,
     write_artifact_binding_sidecar,
 )
+from deadlineai.crossing.runtime.executorch_threading import (
+    EXECUTORCH_THREAD_COUNT_API,
+    EXECUTORCH_THREAD_COUNT_API_STATUS,
+    EXECUTORCH_THREAD_COUNT_SOURCE,
+    configure_executorch_threadpool,
+    validate_executorch_cpu_threads,
+)
 
 
 class ExecuTorchUnavailableError(RuntimeError):
@@ -40,6 +47,8 @@ class _ExecuTorchBindings:
     partitioner_factory: Any
     compile_config_factory: Any
     runtime_get: Any
+    reset_threadpool: Any
+    get_thread_count: Any
     version: str
 
 
@@ -62,7 +71,9 @@ class ExecuTorchRuntimeMetadata(RuntimeMetadata):
     xnnpack_backend_registered: bool
     delegation_manifest_path: str
     executorch_version: str
-    runtime_thread_count_source: str = "executorch_default_all_host_cores"
+    runtime_thread_count_source: str = EXECUTORCH_THREAD_COUNT_SOURCE
+    runtime_thread_count_api: str = EXECUTORCH_THREAD_COUNT_API
+    runtime_thread_count_api_status: str = EXECUTORCH_THREAD_COUNT_API_STATUS
 
     def __post_init__(self) -> None:
         RuntimeMetadata.__post_init__(self)
@@ -85,6 +96,10 @@ def _load_bindings() -> _ExecuTorchBindings:
             get_xnnpack_edge_compile_config,
         )
         from executorch.exir import to_edge_transform_and_lower
+        from executorch.extension.pybindings.portable_lib import (
+            _threadpool_get_thread_count,
+            _unsafe_reset_threadpool,
+        )
         from executorch.runtime import Runtime
     except (ImportError, ModuleNotFoundError, OSError) as exc:
         raise ExecuTorchUnavailableError(
@@ -103,6 +118,8 @@ def _load_bindings() -> _ExecuTorchBindings:
         partitioner_factory=XnnpackPartitioner,
         compile_config_factory=get_xnnpack_edge_compile_config,
         runtime_get=Runtime.get,
+        reset_threadpool=_unsafe_reset_threadpool,
+        get_thread_count=_threadpool_get_thread_count,
         version=version,
     )
 
@@ -291,12 +308,14 @@ class ExecuTorchCrossingRuntime(CrossingRuntime):
         input_shape: tuple[int, int, int, int],
         preprocessor: PreprocessorCallable,
         checkpoint_binding: CheckpointArtifactBinding,
+        cpu_threads: int,
         model: Any | None = None,
         model_name: str = "mobilenet_v3_small_crossing",
         overwrite_artifact: bool = False,
         _bindings: _ExecuTorchBindings | None = None,
     ) -> None:
         _validate_input_shape(input_shape)
+        validate_executorch_cpu_threads(cpu_threads)
         if not callable(preprocessor):
             raise TypeError("preprocessor must be callable")
         if not isinstance(checkpoint_binding, CheckpointArtifactBinding):
@@ -329,6 +348,11 @@ class ExecuTorchCrossingRuntime(CrossingRuntime):
         delegation = _load_delegation_manifest(self.artifact_path, input_shape)
 
         self._torch = bindings.torch
+        effective_threads = configure_executorch_threadpool(
+            cpu_threads=cpu_threads,
+            reset_threadpool=bindings.reset_threadpool,
+            get_thread_count=bindings.get_thread_count,
+        )
         self._runtime = bindings.runtime_get()
         registry = self._runtime.backend_registry
         if not registry.is_available("XnnpackBackend"):
@@ -342,14 +366,13 @@ class ExecuTorchCrossingRuntime(CrossingRuntime):
         self._method = self._program.load_method("forward")
         artifact_sha256, artifact_size_bytes = artifact_identity(path=self.artifact_path)
         assert artifact_sha256 is not None and artifact_size_bytes is not None
-        host_threads = os.cpu_count() or 1
         self._metadata = ExecuTorchRuntimeMetadata(
             backend=self.backend_name,
             execution_mode="executorch-xnnpack",
             model_name=model_name,
             device="cpu",
             precision="fp32",
-            cpu_threads=host_threads,
+            cpu_threads=effective_threads,
             interop_threads=1,
             startup_ns=time.perf_counter_ns() - startup_start,
             conversion_ns=conversion_ns,

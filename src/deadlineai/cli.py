@@ -349,8 +349,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     crossing_benchmark.add_argument("--device", choices=["cpu"], default="cpu")
     crossing_benchmark.add_argument("--execution-mode", choices=["eager", "torchscript"])
-    crossing_benchmark.add_argument("--cpu-threads", type=_positive_int)
-    crossing_benchmark.add_argument("--interop-threads", type=_positive_int)
+    crossing_benchmark.add_argument(
+        "--cpu-threads",
+        type=_positive_int,
+        help=(
+            "CPU worker count; required for ExecuTorch and reset/getter-verified before PTE load"
+        ),
+    )
+    crossing_benchmark.add_argument(
+        "--interop-threads",
+        type=_positive_int,
+        help="PyTorch/ONNX interop count; unsupported and must be omitted for ExecuTorch",
+    )
     crossing_benchmark.add_argument("--warmup", type=_nonnegative_int, default=20)
     crossing_benchmark.add_argument("--runs", type=_positive_int, default=5)
     crossing_benchmark.add_argument("--deadline-ms", type=_positive_float, default=20.0)
@@ -452,6 +462,14 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("results/crossing/test"),
         help="root containing only the predeclared receipt-gated TEST evidence set",
+    )
+    crossing_report.add_argument(
+        "--screen-evidence-root",
+        type=Path,
+        help=(
+            "optional root of linked one-run VALIDATION screens; reported descriptively and "
+            "never ranked (recommended: results/crossing/screen)"
+        ),
     )
     crossing_report.add_argument(
         "--json-output",
@@ -865,6 +883,7 @@ def _run_crossing_report(args: argparse.Namespace) -> int:
         candidate_metadata=args.candidate_metadata,
         evidence_root=args.validation_evidence_root,
         test_evidence_root=args.test_evidence_root,
+        screen_evidence_root=args.screen_evidence_root,
         output_json=json_output,
         output_markdown=markdown_output,
         plots_directory=plots_directory,
@@ -880,6 +899,7 @@ def _run_crossing_report(args: argparse.Namespace) -> int:
                 "selection_split": selection["source_split"],
                 "confirmation_split": confirmation["source_split"],
                 "test_reranking_performed": confirmation["reranking_performed"],
+                "screen_count": len(result.report["exploratory_validation_screens"]["rows"]),
                 "timing_scope": result.report["identity"]["timing_scope"],
                 "json_output": str(result.json_path),
                 "markdown_output": str(result.markdown_path),

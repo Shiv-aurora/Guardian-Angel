@@ -80,13 +80,17 @@ class CrossingRuntimeFactoryConfig:
             if self.backend != "onnxruntime-cpu" and self.onnx_exporter is not None:
                 raise ValueError("--exporter is valid only for onnxruntime-cpu")
 
-        if self.backend in {"executorch-xnnpack", "executorch-xnnpack-int8"} and (
-            self.cpu_threads is not None or self.interop_threads is not None
-        ):
-            raise ValueError(
-                "ExecuTorch/XNNPACK thread counts are runtime-controlled; omit explicit thread "
-                "arguments rather than claiming an unsupported setting"
-            )
+        if self.backend in {"executorch-xnnpack", "executorch-xnnpack-int8"}:
+            if self.cpu_threads is None:
+                raise ValueError(
+                    "ExecuTorch/XNNPACK requires explicit --cpu-threads so the process-global "
+                    "pool can be configured and verified before PTE loading"
+                )
+            if self.interop_threads is not None:
+                raise ValueError(
+                    "ExecuTorch/XNNPACK does not expose a separate interop-thread control; "
+                    "omit --interop-threads"
+                )
 
 
 def build_crossing_runtime_factory(config: CrossingRuntimeFactoryConfig):
@@ -137,6 +141,7 @@ def build_crossing_runtime_factory(config: CrossingRuntimeFactoryConfig):
                 input_shape=input_shape,
                 preprocessor=preprocessor,
                 checkpoint_binding=checkpoint_binding,
+                cpu_threads=cpu_threads,
                 model=checkpoint.model,
                 model_name=model_name,
             )
@@ -146,6 +151,7 @@ def build_crossing_runtime_factory(config: CrossingRuntimeFactoryConfig):
                 artifact_path=config.artifact_path,
                 preprocessing=preprocessing,
                 checkpoint_binding=checkpoint_binding,
+                cpu_threads=cpu_threads,
             )
         if config.backend == "onnxruntime-int8":
             assert config.artifact_path is not None

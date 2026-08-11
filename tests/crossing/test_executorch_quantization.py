@@ -157,13 +157,22 @@ class _Runtime:
         return _Program()
 
 
-def _bindings(*, delegates=2, quantized_graph=True, observers=False, xnnpack_available=True):
+def _bindings(
+    *,
+    delegates=2,
+    quantized_graph=True,
+    observers=False,
+    xnnpack_available=True,
+    reported_threads=None,
+):
     calls = {
         "export": [],
         "calibration": [],
         "quantization_config": [],
         "lower": [],
+        "thread_events": [],
     }
+    thread_state = {"count": 6}
 
     class Quantizer:
         def set_global(self, config):
@@ -195,6 +204,19 @@ def _bindings(*, delegates=2, quantized_graph=True, observers=False, xnnpack_ava
         )
         return _EdgeProgram(delegates)
 
+    def reset_threadpool(cpu_threads):
+        calls["thread_events"].append(("reset", cpu_threads))
+        thread_state["count"] = cpu_threads
+
+    def get_thread_count():
+        effective = thread_state["count"] if reported_threads is None else reported_threads
+        calls["thread_events"].append(("get", effective))
+        return effective
+
+    def runtime_get():
+        calls["thread_events"].append(("runtime_get", thread_state["count"]))
+        return _Runtime(xnnpack_available=xnnpack_available)
+
     return (
         _ExecuTorchINT8Bindings(
             torch=torch,
@@ -206,7 +228,9 @@ def _bindings(*, delegates=2, quantized_graph=True, observers=False, xnnpack_ava
             partitioner_factory=lambda: "xnnpack-partitioner",
             compile_config_factory=lambda: "xnnpack-compile-config",
             lower=lower,
-            runtime_get=lambda: _Runtime(xnnpack_available=xnnpack_available),
+            runtime_get=runtime_get,
+            reset_threadpool=reset_threadpool,
+            get_thread_count=get_thread_count,
             executorch_version="1.3.0-test",
             torchao_version="0.17.0-test",
         ),
@@ -347,7 +371,7 @@ def test_unverified_quantization_or_delegation_never_publishes_artifacts(
 
 
 def test_verified_int8_runtime_requires_sidecar_xnnpack_and_returns_raw_logit(tmp_path):
-    bindings, _ = _bindings(delegates=1)
+    bindings, calls = _bindings(delegates=1)
     preprocessing = PreprocessConfig(width=8, height=6)
     model = _SourceModel()
     binding = checkpoint_binding(model, preprocessing)
@@ -365,6 +389,7 @@ def test_verified_int8_runtime_requires_sidecar_xnnpack_and_returns_raw_logit(tm
         artifact_path=artifact.artifact_path,
         preprocessing=preprocessing,
         checkpoint_binding=binding,
+        cpu_threads=1,
         _bindings=bindings,
     )
 
@@ -374,6 +399,15 @@ def test_verified_int8_runtime_requires_sidecar_xnnpack_and_returns_raw_logit(tm
     assert np.isfinite(logit)
     assert runtime.metadata.precision == "int8"
     assert runtime.metadata.backend == "executorch-xnnpack-int8-cpu"
+    assert runtime.metadata.cpu_threads == 1
+    assert runtime.metadata.runtime_thread_count_source == (
+        "executorch_preload_reset_getter_verified"
+    )
+    assert calls["thread_events"] == [
+        ("reset", 1),
+        ("get", 1),
+        ("runtime_get", 1),
+    ]
     assert runtime.metadata.xnnpack_delegate_call_count == 1
     assert runtime.metadata.xnnpack_backend_registered is True
     runtime.close()
@@ -386,6 +420,7 @@ def test_verified_int8_runtime_requires_sidecar_xnnpack_and_returns_raw_logit(tm
             artifact_path=artifact.artifact_path,
             preprocessing=preprocessing,
             checkpoint_binding=binding,
+            cpu_threads=1,
             _bindings=unavailable_bindings,
         )
 
@@ -394,8 +429,38 @@ def test_verified_int8_runtime_requires_sidecar_xnnpack_and_returns_raw_logit(tm
             artifact_path=artifact.artifact_path,
             preprocessing=preprocessing,
             checkpoint_binding=replace(binding, checkpoint_sha256="d" * 64),
+            cpu_threads=1,
             _bindings=bindings,
         )
+
+
+def test_int8_runtime_fails_before_loading_when_threadpool_getter_disagrees(tmp_path):
+    export_bindings, _ = _bindings(delegates=1)
+    preprocessing = PreprocessConfig(width=8, height=6)
+    model = _SourceModel()
+    binding = checkpoint_binding(model, preprocessing)
+    artifact = export_xnnpack_int8_pte(
+        model=model,
+        calibration_records=_training_records(tmp_path),
+        config=ExecuTorchINT8Config(
+            artifact_path=tmp_path / "runtime-mismatch.pte",
+            preprocessing=preprocessing,
+            checkpoint_binding=binding,
+        ),
+        _bindings=export_bindings,
+    )
+    runtime_bindings, calls = _bindings(reported_threads=2)
+
+    with pytest.raises(RuntimeError, match="requested 1, reported 2"):
+        ExecuTorchINT8CrossingRuntime(
+            artifact_path=artifact.artifact_path,
+            preprocessing=preprocessing,
+            checkpoint_binding=binding,
+            cpu_threads=1,
+            _bindings=runtime_bindings,
+        )
+
+    assert calls["thread_events"] == [("reset", 1), ("get", 2)]
 
 
 @pytest.mark.skipif(

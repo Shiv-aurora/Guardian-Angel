@@ -33,6 +33,13 @@ from deadlineai.crossing.runtime.binding import (
     model_state_sha256,
     verify_artifact_envelope,
 )
+from deadlineai.crossing.runtime.executorch_threading import (
+    EXECUTORCH_THREAD_COUNT_API,
+    EXECUTORCH_THREAD_COUNT_API_STATUS,
+    EXECUTORCH_THREAD_COUNT_SOURCE,
+    configure_executorch_threadpool,
+    validate_executorch_cpu_threads,
+)
 
 MAX_CALIBRATION_SAMPLES = 4096
 MAX_CALIBRATION_STRIDE = 4096
@@ -61,6 +68,8 @@ class _ExecuTorchINT8Bindings:
     compile_config_factory: Any
     lower: Any
     runtime_get: Any
+    reset_threadpool: Any
+    get_thread_count: Any
     executorch_version: str
     torchao_version: str
 
@@ -169,6 +178,9 @@ class ExecuTorchINT8RuntimeMetadata(RuntimeMetadata):
     calibration_tensor_sha256: str
     executorch_version: str
     artifact_conversion_ns: int
+    runtime_thread_count_source: str = EXECUTORCH_THREAD_COUNT_SOURCE
+    runtime_thread_count_api: str = EXECUTORCH_THREAD_COUNT_API
+    runtime_thread_count_api_status: str = EXECUTORCH_THREAD_COUNT_API_STATUS
 
     def __post_init__(self) -> None:
         RuntimeMetadata.__post_init__(self)
@@ -248,6 +260,10 @@ def _load_bindings() -> _ExecuTorchINT8Bindings:
             get_xnnpack_edge_compile_config,
         )
         from executorch.exir import to_edge_transform_and_lower
+        from executorch.extension.pybindings.portable_lib import (
+            _threadpool_get_thread_count,
+            _unsafe_reset_threadpool,
+        )
         from executorch.runtime import Runtime
     except (ImportError, ModuleNotFoundError, OSError) as exc:
         raise ExecuTorchINT8UnavailableError(
@@ -273,6 +289,8 @@ def _load_bindings() -> _ExecuTorchINT8Bindings:
         compile_config_factory=get_xnnpack_edge_compile_config,
         lower=to_edge_transform_and_lower,
         runtime_get=Runtime.get,
+        reset_threadpool=_unsafe_reset_threadpool,
+        get_thread_count=_threadpool_get_thread_count,
         executorch_version=executorch_version,
         torchao_version=_installed_version("torchao"),
     )
@@ -698,8 +716,10 @@ class ExecuTorchINT8CrossingRuntime(CrossingRuntime):
         artifact_path: str | Path,
         preprocessing: PreprocessConfig,
         checkpoint_binding: CheckpointArtifactBinding,
+        cpu_threads: int,
         _bindings: _ExecuTorchINT8Bindings | None = None,
     ) -> None:
+        validate_executorch_cpu_threads(cpu_threads)
         if not isinstance(preprocessing, PreprocessConfig):
             raise TypeError("preprocessing must be the shared frozen PreprocessConfig")
         if not isinstance(checkpoint_binding, CheckpointArtifactBinding):
@@ -726,6 +746,11 @@ class ExecuTorchINT8CrossingRuntime(CrossingRuntime):
         self.checkpoint_binding = checkpoint_binding
         bindings = _bindings or _load_bindings()
         self._torch = bindings.torch
+        effective_threads = configure_executorch_threadpool(
+            cpu_threads=cpu_threads,
+            reset_threadpool=bindings.reset_threadpool,
+            get_thread_count=bindings.get_thread_count,
+        )
         self._runtime = bindings.runtime_get()
         if not self._runtime.backend_registry.is_available("XnnpackBackend"):
             raise RuntimeError(
@@ -746,7 +771,7 @@ class ExecuTorchINT8CrossingRuntime(CrossingRuntime):
             model_name=sidecar["model_name"],
             device="cpu",
             precision="int8",
-            cpu_threads=os.cpu_count() or 1,
+            cpu_threads=effective_threads,
             interop_threads=1,
             startup_ns=time.perf_counter_ns() - startup_start,
             conversion_ns=0,

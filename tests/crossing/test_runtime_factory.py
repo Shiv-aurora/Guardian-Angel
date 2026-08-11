@@ -93,7 +93,7 @@ def test_int8_factory_uses_verified_artifact_directory_and_checkpoint_preprocess
     assert captured["checkpoint_binding"].model_state_sha256
 
 
-def test_executorch_int8_factory_is_bound_and_uses_no_claimed_thread_control(tmp_path, monkeypatch):
+def test_executorch_int8_factory_is_bound_and_uses_verified_thread_control(tmp_path, monkeypatch):
     captured = {}
     sentinel = object()
 
@@ -108,11 +108,38 @@ def test_executorch_int8_factory_is_bound_and_uses_no_claimed_thread_control(tmp
             backend="executorch-xnnpack-int8",
             checkpoint_path=tmp_path / "best.pt",
             artifact_path=artifact,
+            cpu_threads=1,
         )
     )
 
     assert runtime_factory(_checkpoint()) is sentinel
     assert captured["artifact_path"] == artifact
+    assert captured["cpu_threads"] == 1
+    assert captured["checkpoint_binding"].checkpoint_sha256 == "a" * 64
+
+
+def test_executorch_fp32_factory_forwards_explicit_verified_thread_control(tmp_path, monkeypatch):
+    captured = {}
+    sentinel = object()
+
+    def fake_runtime(**kwargs):
+        captured.update(kwargs)
+        return sentinel
+
+    monkeypatch.setattr(factory_module, "ExecuTorchCrossingRuntime", fake_runtime)
+    artifact = tmp_path / "model.pte"
+    runtime_factory = build_crossing_runtime_factory(
+        CrossingRuntimeFactoryConfig(
+            backend="executorch-xnnpack",
+            checkpoint_path=tmp_path / "best.pt",
+            artifact_path=artifact,
+            cpu_threads=1,
+        )
+    )
+
+    assert runtime_factory(_checkpoint()) is sentinel
+    assert captured["artifact_path"] == artifact
+    assert captured["cpu_threads"] == 1
     assert captured["checkpoint_binding"].checkpoint_sha256 == "a" * 64
 
 
@@ -136,12 +163,22 @@ def test_executorch_int8_factory_is_bound_and_uses_no_claimed_thread_control(tmp
         {
             "backend": "executorch-xnnpack",
             "artifact_path": "model.pte",
-            "cpu_threads": 2,
         },
         {
             "backend": "executorch-xnnpack-int8",
             "artifact_path": "model.int8.pte",
-            "cpu_threads": 2,
+        },
+        {
+            "backend": "executorch-xnnpack",
+            "artifact_path": "model.pte",
+            "cpu_threads": 1,
+            "interop_threads": 1,
+        },
+        {
+            "backend": "executorch-xnnpack-int8",
+            "artifact_path": "model.int8.pte",
+            "cpu_threads": 1,
+            "interop_threads": 1,
         },
     ],
 )

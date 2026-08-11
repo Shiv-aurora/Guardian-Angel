@@ -352,6 +352,7 @@ deadlineai crossing report \
   --training-config results/crossing/training-final/training_config.json \
   --frozen-evaluation results/crossing/frozen-test \
   --candidate-metadata reports/crossing_candidate_metadata.json \
+  --screen-evidence-root results/crossing/screen \
   --validation-evidence-root results/crossing/validation \
   --test-evidence-root results/crossing/test \
   --json-output reports/crossing_model_arm_optimization.json \
@@ -364,6 +365,13 @@ SVG plots, or add `--no-plots` to validate and write only JSON and Markdown. The
 not generated from guesses: it must enumerate actual VALIDATION candidates, their explicit
 generic/Arm-relevant and portability classifications, the eager reference, the evidence-derived
 `frozen_candidate_key`, and the TEST candidates declared before confirmation.
+
+`--screen-evidence-root` is optional. When supplied, completed one-run VALIDATION screens appear
+only in a separate **Exploratory VALIDATION screens — not used for final claims** table. A screen
+must be linked by a candidate-metadata attempt through `screen_experiment` or a root-relative
+`screen_evidence_directory`, with explicit `status` and `reason`. Screens may vary warmup and
+thread settings; they are never admitted to guardrails, ranking, plots, or final claims, and TEST
+screens are rejected.
 
 The local replay is likewise evidence-only: it aligns the same held-out sequence between a
 baseline and selected candidate and serves recorded source frames, probabilities, decisions,

@@ -11,6 +11,7 @@ import importlib
 import json
 import math
 import os
+import stat
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +22,16 @@ _SOURCE_CATEGORIES = ("standard", "adverse_weather")
 _OPTIMIZATION_CLASSES = frozenset({"generic", "arm_relevant"})
 _PORTABILITY_CLASSES = frozenset({"portable", "apple_specific"})
 _PORTABILITY_ORDER = {"portable": 0, "apple_specific": 1}
+_SCREEN_TITLE = "Exploratory VALIDATION screens — not used for final claims"
+_EVIDENCE_INVENTORY_SCHEMA = "deadlineai-crossing-benchmark-evidence-v1"
+_REQUIRED_EVIDENCE_FILES = (
+    "config.json",
+    "environment.json",
+    "events.jsonl",
+    "raw_frames.jsonl",
+    "summary.csv",
+    "summary.json",
+)
 
 
 class CrossingReportError(ValueError):
@@ -57,6 +68,8 @@ class _Evidence:
     summary: dict[str, Any]
     config_sha256: str
     summary_sha256: str
+    file_inventory: dict[str, dict[str, int | str]]
+    evidence_sha256: str
 
 
 def _canonical_sha256(value: Mapping[str, Any]) -> str:
@@ -89,6 +102,118 @@ def _sha256_file(path: Path) -> str:
         while chunk := source.read(1024 * 1024):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _file_identity(value: os.stat_result) -> tuple[int, int, int, int, int]:
+    return (
+        value.st_dev,
+        value.st_ino,
+        value.st_mode,
+        value.st_size,
+        value.st_mtime_ns,
+    )
+
+
+def _snapshot_evidence_file(path: Path, *, capture: bool) -> tuple[dict[str, int | str], bytes]:
+    if path.is_symlink():
+        raise CrossingReportError(f"benchmark evidence file must not be a symbolic link: {path}")
+    digest = hashlib.sha256()
+    size_bytes = 0
+    captured: list[bytes] = []
+    try:
+        with path.open("rb") as source:
+            before = os.fstat(source.fileno())
+            if not stat.S_ISREG(before.st_mode):
+                raise CrossingReportError(
+                    f"required benchmark evidence path is not a regular file: {path}"
+                )
+            while chunk := source.read(1024 * 1024):
+                digest.update(chunk)
+                size_bytes += len(chunk)
+                if capture:
+                    captured.append(chunk)
+            after = os.fstat(source.fileno())
+    except FileNotFoundError as exc:
+        raise CrossingReportError(
+            f"required benchmark evidence file does not exist: {path}"
+        ) from exc
+    except OSError as exc:
+        raise CrossingReportError(f"could not read benchmark evidence file: {path}: {exc}") from exc
+    try:
+        path_after = path.stat()
+    except OSError as exc:
+        raise CrossingReportError(
+            f"benchmark evidence file changed while it was being hashed: {path}"
+        ) from exc
+    if (
+        _file_identity(before) != _file_identity(after)
+        or _file_identity(after) != _file_identity(path_after)
+        or size_bytes != after.st_size
+    ):
+        raise CrossingReportError(
+            f"benchmark evidence file changed while it was being hashed: {path}"
+        )
+    return (
+        {"sha256": digest.hexdigest(), "size_bytes": size_bytes},
+        b"".join(captured),
+    )
+
+
+def _evidence_set_sha256(files: Mapping[str, Mapping[str, int | str]]) -> str:
+    return _canonical_sha256(
+        {
+            "schema": _EVIDENCE_INVENTORY_SCHEMA,
+            "files": dict(files),
+        }
+    )
+
+
+def _snapshot_evidence_directory(
+    directory: Path, *, capture_json: bool
+) -> tuple[dict[str, dict[str, int | str]], dict[str, bytes], str]:
+    files: dict[str, dict[str, int | str]] = {}
+    captured: dict[str, bytes] = {}
+    for name in _REQUIRED_EVIDENCE_FILES:
+        record, payload = _snapshot_evidence_file(
+            directory / name,
+            capture=capture_json and name in {"config.json", "summary.json"},
+        )
+        files[name] = record
+        if capture_json and name in {"config.json", "summary.json"}:
+            captured[name] = payload
+    return files, captured, _evidence_set_sha256(files)
+
+
+def _decode_evidence_object(payload: bytes, path: Path, description: str) -> dict[str, Any]:
+    try:
+        value = json.loads(payload.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise CrossingReportError(f"{description} is not valid JSON: {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise CrossingReportError(f"{description} must contain a JSON object: {path}")
+    return value
+
+
+def _verify_evidence_unchanged(evidence: Sequence[_Evidence]) -> None:
+    for item in evidence:
+        try:
+            files, _, evidence_sha256 = _snapshot_evidence_directory(
+                item.directory, capture_json=False
+            )
+        except CrossingReportError as exc:
+            raise CrossingReportError(
+                f"benchmark evidence changed during report generation: {item.directory}: {exc}"
+            ) from exc
+        if files != item.file_inventory or evidence_sha256 != item.evidence_sha256:
+            changed = sorted(
+                name
+                for name in _REQUIRED_EVIDENCE_FILES
+                if files.get(name) != item.file_inventory.get(name)
+            )
+            detail = ", ".join(changed) if changed else "evidence-set digest"
+            raise CrossingReportError(
+                f"benchmark evidence changed during report generation: {item.directory}: {detail}"
+            )
 
 
 def _read_object(path: str | Path, description: str) -> tuple[Path, dict[str, Any]]:
@@ -368,14 +493,12 @@ def _load_candidate_metadata(
 
 
 def discover_evidence_directories(root: str | Path) -> tuple[Path, ...]:
-    """Find complete crossing benchmark evidence directories below ``root``."""
+    """Find candidate crossing benchmark evidence directories below ``root``."""
     resolved = Path(root).expanduser().resolve()
     if not resolved.is_dir():
         raise CrossingReportError(f"benchmark evidence root does not exist: {resolved}")
     directories = {
-        summary.parent
-        for summary in resolved.rglob("summary.json")
-        if (summary.parent / "config.json").is_file()
+        path.parent for name in ("config.json", "summary.json") for path in resolved.rglob(name)
     }
     return tuple(sorted(directories, key=lambda item: item.as_posix()))
 
@@ -388,15 +511,26 @@ def _load_evidence(directories: Sequence[str | Path]) -> tuple[_Evidence, ...]:
         if directory in seen_paths:
             raise CrossingReportError(f"duplicate benchmark evidence directory: {directory}")
         seen_paths.add(directory)
-        config_path, config = _read_object(directory / "config.json", "benchmark config")
-        summary_path, summary = _read_object(directory / "summary.json", "benchmark summary")
+        if not directory.is_dir():
+            raise CrossingReportError(f"benchmark evidence directory does not exist: {directory}")
+        files, captured, evidence_sha256 = _snapshot_evidence_directory(
+            directory, capture_json=True
+        )
+        config = _decode_evidence_object(
+            captured["config.json"], directory / "config.json", "benchmark config"
+        )
+        summary = _decode_evidence_object(
+            captured["summary.json"], directory / "summary.json", "benchmark summary"
+        )
         loaded.append(
             _Evidence(
                 directory=directory,
                 config=config,
                 summary=summary,
-                config_sha256=_sha256_file(config_path),
-                summary_sha256=_sha256_file(summary_path),
+                config_sha256=str(files["config.json"]["sha256"]),
+                summary_sha256=str(files["summary.json"]["sha256"]),
+                file_inventory=files,
+                evidence_sha256=evidence_sha256,
             )
         )
     if not loaded:
@@ -724,6 +858,8 @@ def _validate_benchmark_evidence(
     _equal(
         run.get("effective_config_sha256"), effective_sha, f"{experiment} effective config summary"
     )
+    _equal(config.get("runs"), run.get("runs"), f"{experiment} configured runs")
+    _equal(config.get("warmup"), run.get("warmup"), f"{experiment} configured warmup")
     timing = _mapping(config.get("timing"), f"{experiment} timing")
     if timing.get("jpeg_decode_in_decoded_rgb_to_decision_timing") is not False:
         raise CrossingReportError(
@@ -758,10 +894,11 @@ def _validate_benchmark_evidence(
         performance.get("decoded_rgb_to_decision_latency"),
         f"{experiment} decoded-RGB-to-decision latency",
     )
+    p50_ms = _number(latency.get("p50_ms"), f"{experiment} p50", minimum=0.0)
     p95_ms = _number(latency.get("p95_ms"), f"{experiment} p95", minimum=0.0)
     p99_ms = _number(latency.get("p99_ms"), f"{experiment} p99", minimum=0.0)
-    if p99_ms < p95_ms:
-        raise CrossingReportError(f"benchmark {experiment} p99 is below p95")
+    if p95_ms < p50_ms or p99_ms < p95_ms:
+        raise CrossingReportError(f"benchmark {experiment} latency percentiles are not ordered")
     throughput = _number(performance.get("throughput_fps"), f"{experiment} throughput", minimum=0.0)
     if throughput <= 0.0:
         raise CrossingReportError(f"benchmark {experiment} throughput must be positive")
@@ -817,6 +954,7 @@ def _validate_benchmark_evidence(
         "optimization_stage": _integer(run.get("optimization_stage"), f"{experiment} stage"),
         "runtime": runtime,
         "quality": quality,
+        "p50_ms": p50_ms,
         "p95_ms": p95_ms,
         "p99_ms": p99_ms,
         "throughput_fps": throughput,
@@ -839,6 +977,8 @@ def _validate_benchmark_evidence(
             "directory_name": evidence.directory.name,
             "config_sha256": evidence.config_sha256,
             "summary_sha256": evidence.summary_sha256,
+            "evidence_sha256": evidence.evidence_sha256,
+            "files": evidence.file_inventory,
         },
     }
 
@@ -956,6 +1096,159 @@ def _quality_snapshot(quality: Mapping[str, Any]) -> dict[str, Any]:
             for category in _SOURCE_CATEGORIES
         },
     }
+
+
+def _empty_screen_report() -> dict[str, Any]:
+    return {
+        "title": _SCREEN_TITLE,
+        "source_split": "validation",
+        "used_for_ranking": False,
+        "used_for_guardrails": False,
+        "rows": [],
+    }
+
+
+def _screen_attempts(metadata: Mapping[str, Any]) -> list[dict[str, Any]]:
+    selected: list[dict[str, Any]] = []
+    for index, raw_attempt in enumerate(
+        _sequence(metadata.get("attempts", []), "candidate metadata.attempts")
+    ):
+        attempt = _mapping(raw_attempt, f"candidate metadata.attempts[{index}]")
+        if not any(
+            field in attempt for field in ("screen_experiment", "screen_evidence_directory")
+        ):
+            continue
+        _string(attempt.get("key"), f"candidate metadata screen attempt {index}.key")
+        _string(attempt.get("status"), f"candidate metadata screen attempt {index}.status")
+        _string(attempt.get("reason"), f"candidate metadata screen attempt {index}.reason")
+        if "screen_experiment" in attempt:
+            _string(
+                attempt.get("screen_experiment"),
+                f"candidate metadata screen attempt {index}.screen_experiment",
+            )
+        if "screen_evidence_directory" in attempt:
+            _string(
+                attempt.get("screen_evidence_directory"),
+                f"candidate metadata screen attempt {index}.screen_evidence_directory",
+            )
+        selected.append(attempt)
+    return selected
+
+
+def _load_exploratory_screens(
+    root: str | Path | None,
+    *,
+    metadata: Mapping[str, Any],
+    canonical_candidate_keys: set[str],
+    dataset_identity: Mapping[str, Any],
+    model_identity: Mapping[str, Any],
+) -> tuple[dict[str, Any], tuple[_Evidence, ...]]:
+    result = _empty_screen_report()
+    if root is None:
+        return result, ()
+
+    resolved_root = Path(root).expanduser().resolve()
+    loaded = _load_evidence(discover_evidence_directories(resolved_root))
+    parsed_by_key: dict[str, tuple[_Evidence, dict[str, Any]]] = {}
+    parsed_by_directory: dict[str, tuple[_Evidence, dict[str, Any]]] = {}
+    for evidence in loaded:
+        config_split = evidence.config.get("evaluation_split")
+        summary_run = _mapping(evidence.summary.get("run"), "screen benchmark summary.run")
+        summary_split = summary_run.get("evaluation_split")
+        if config_split == "test" or summary_split == "test":
+            raise CrossingReportError(f"TEST screens are prohibited: {evidence.directory}")
+        parsed = _validate_benchmark_evidence(
+            evidence,
+            dataset_identity=dataset_identity,
+            model_identity=model_identity,
+            expected_split="validation",
+        )
+        if parsed["controls"]["runs"] != 1:
+            raise CrossingReportError(
+                f"exploratory screen {parsed['key']} must contain exactly one run"
+            )
+        if parsed["key"] in canonical_candidate_keys:
+            raise CrossingReportError(
+                f"exploratory screen key collides with a canonical candidate: {parsed['key']}"
+            )
+        if parsed["key"] in parsed_by_key:
+            raise CrossingReportError(
+                f"duplicate exploratory screen experiment key: {parsed['key']}"
+            )
+        relative_directory = evidence.directory.relative_to(resolved_root).as_posix()
+        parsed_by_key[parsed["key"]] = (evidence, parsed)
+        parsed_by_directory[relative_directory] = (evidence, parsed)
+
+    seen_evidence: set[Path] = set()
+    rows: list[dict[str, Any]] = []
+    for attempt in _screen_attempts(metadata):
+        experiment_ref = attempt.get("screen_experiment")
+        directory_ref = attempt.get("screen_evidence_directory")
+        experiment_match = parsed_by_key.get(experiment_ref) if experiment_ref is not None else None
+        directory_match: tuple[_Evidence, dict[str, Any]] | None = None
+        if directory_ref is not None:
+            supplied = Path(directory_ref)
+            if supplied.is_absolute() or ".." in supplied.parts or supplied.as_posix() in {"", "."}:
+                raise CrossingReportError(
+                    "screen_evidence_directory must be a nonempty root-relative path"
+                )
+            directory_match = parsed_by_directory.get(supplied.as_posix())
+        if experiment_ref is not None and experiment_match is None:
+            raise CrossingReportError(
+                f"screen attempt references unknown experiment: {experiment_ref}"
+            )
+        if directory_ref is not None and directory_match is None:
+            raise CrossingReportError(
+                f"screen attempt references unknown evidence directory: {directory_ref}"
+            )
+        match = experiment_match or directory_match
+        if match is None:
+            raise CrossingReportError("screen attempt must reference screen evidence")
+        if (
+            experiment_match is not None
+            and directory_match is not None
+            and experiment_match[0].directory != directory_match[0].directory
+        ):
+            raise CrossingReportError(
+                "screen_experiment and screen_evidence_directory reference different evidence"
+            )
+        evidence, parsed = match
+        if evidence.directory in seen_evidence:
+            raise CrossingReportError(
+                f"exploratory screen evidence is referenced more than once: {evidence.directory}"
+            )
+        seen_evidence.add(evidence.directory)
+        runtime = parsed["runtime"]
+        quality = _quality_snapshot(parsed["quality"])
+        rows.append(
+            {
+                "key": parsed["key"],
+                "attempt_key": attempt["key"],
+                "evidence_directory": evidence.directory.relative_to(resolved_root).as_posix(),
+                "backend": runtime.get("backend"),
+                "execution_mode": runtime.get("execution_mode"),
+                "precision": runtime.get("precision"),
+                "cpu_threads": runtime.get("cpu_threads"),
+                "interop_threads": runtime.get("interop_threads"),
+                "runs": parsed["controls"]["runs"],
+                "warmup": parsed["controls"]["warmup"],
+                "p50_ms": parsed["p50_ms"],
+                "p95_ms": parsed["p95_ms"],
+                "p99_ms": parsed["p99_ms"],
+                "throughput_fps": parsed["throughput_fps"],
+                "model_size_bytes": parsed["model_size_bytes"],
+                "crossing_recall": quality["crossing_recall"],
+                "event_recall": quality["event_recall"],
+                "status": attempt["status"],
+                "reason": attempt["reason"],
+                "config_sha256": evidence.config_sha256,
+                "summary_sha256": evidence.summary_sha256,
+                "evidence_sha256": evidence.evidence_sha256,
+                "files": evidence.file_inventory,
+            }
+        )
+    result["rows"] = sorted(rows, key=lambda row: (row["key"], row["evidence_directory"]))
+    return result, loaded
 
 
 def build_plot_data(
@@ -1388,6 +1681,38 @@ def _candidate_record(
     }
 
 
+def _benchmark_evidence_inventory(
+    validation_by_key: Mapping[str, Mapping[str, Any]],
+    test_by_key: Mapping[str, Mapping[str, Any]],
+    exploratory_screens: Mapping[str, Any],
+) -> dict[str, Any]:
+    def canonical_rows(values: Mapping[str, Mapping[str, Any]]) -> list[dict[str, Any]]:
+        return [
+            {"key": key, **dict(_mapping(values[key].get("evidence"), f"{key} evidence"))}
+            for key in sorted(values)
+        ]
+
+    screen_rows = [
+        {
+            "key": row["key"],
+            "directory_name": row["evidence_directory"],
+            "config_sha256": row["config_sha256"],
+            "summary_sha256": row["summary_sha256"],
+            "evidence_sha256": row["evidence_sha256"],
+            "files": row["files"],
+        }
+        for row in exploratory_screens["rows"]
+    ]
+    return {
+        "schema": _EVIDENCE_INVENTORY_SCHEMA,
+        "algorithm": "sha256",
+        "required_files": list(_REQUIRED_EVIDENCE_FILES),
+        "validation": canonical_rows(validation_by_key),
+        "test": canonical_rows(test_by_key),
+        "exploratory_validation_screens": screen_rows,
+    }
+
+
 def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_path: Path) -> str:
     identity = report["identity"]
     selection = report["selection"]
@@ -1415,19 +1740,44 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         f"- Frozen threshold: `{_fmt(identity['alert_threshold'])}`",
         f"- Canonical timing scope: `{identity['timing_scope']}`",
         "",
-        "## VALIDATION-only runtime selection",
+        "## Benchmark evidence integrity",
         "",
-        "Guardrails allow at most one percentage point of crossing-recall loss, no event-recall "
-        "decrease, at most 1% relative AUPRC loss, and at most one percentage point of F1 loss. "
-        "Valid candidates rank by decoded-RGB-to-decision p95, p99, then explicit portability.",
+        "Every accepted benchmark evidence directory is content-bound by SHA-256. The report "
+        "JSON contains each required file's digest and byte size; the digest below combines that "
+        "canonical per-file inventory.",
         "",
-        f"Frozen candidate: **{validation_candidates[selection['winner_key']]['label']}** "
-        f"(`{selection['winner_key']}`). This key was fixed before TEST evidence was accepted.",
-        "",
-        "| Rank | Candidate | Class | Portability | decoded RGB→decision p95 ms | "
-        "decoded RGB→decision p99 ms | FPS | Size bytes | Recall | Event recall | AUPRC | F1 |",
-        "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Split | Candidate | Directory | Evidence-set SHA-256 |",
+        "|---|---|---|---|",
     ]
+    evidence_inventory = report["evidence_inventory"]
+    for split, rows in (
+        ("VALIDATION", evidence_inventory["validation"]),
+        ("TEST", evidence_inventory["test"]),
+        ("VALIDATION screen", evidence_inventory["exploratory_validation_screens"]),
+    ):
+        for row in rows:
+            lines.append(
+                f"| {split} | `{row['key']}` | `{row['directory_name']}` | "
+                f"`{row['evidence_sha256']}` |"
+            )
+    lines.extend(
+        [
+            "",
+            "## VALIDATION-only runtime selection",
+            "",
+            "Guardrails allow at most one percentage point of crossing-recall loss, no "
+            "event-recall decrease, at most 1% relative AUPRC loss, and at most one percentage "
+            "point of F1 loss. "
+            "Valid candidates rank by decoded-RGB-to-decision p95, p99, then explicit portability.",
+            "",
+            f"Frozen candidate: **{validation_candidates[selection['winner_key']]['label']}** "
+            f"(`{selection['winner_key']}`). This key was fixed before TEST evidence was accepted.",
+            "",
+            "| Rank | Candidate | Class | Portability | decoded RGB→decision p95 ms | "
+            "decoded RGB→decision p99 ms | FPS | Size bytes | Recall | Event recall | AUPRC | F1 |",
+            "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
     for rank, key in enumerate(selection["ranking"], start=1):
         candidate = validation_candidates[key]
         quality = candidate["quality"]
@@ -1452,6 +1802,37 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
                 if not check["passed"]
             ]
             lines.append(f"- `{candidate['key']}`: failed {', '.join(failed)}.")
+    screens = report["exploratory_validation_screens"]
+    lines.extend(
+        [
+            "",
+            f"## {screens['title']}",
+            "",
+            "These completed one-run screens are descriptive triage evidence only. They are "
+            "excluded from quality guardrails, candidate ranking, plots, and final claims.",
+            "",
+        ]
+    )
+    if screens["rows"]:
+        lines.extend(
+            [
+                "| Key | Backend | Mode | Precision | Threads | Runs | Warmup | p50 ms | "
+                "p95 ms | p99 ms | FPS | Size bytes | Recall | Event recall | Status | Reason |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
+            ]
+        )
+        for row in screens["rows"]:
+            lines.append(
+                f"| `{row['key']}` | {row['backend']} | {row['execution_mode']} | "
+                f"{row['precision']} | {row['cpu_threads']}/{row['interop_threads']} | "
+                f"{row['runs']} | {row['warmup']} | {_fmt(row['p50_ms'])} | "
+                f"{_fmt(row['p95_ms'])} | {_fmt(row['p99_ms'])} | "
+                f"{_fmt(row['throughput_fps'])} | {row['model_size_bytes']} | "
+                f"{_fmt(row['crossing_recall'])} | {_fmt(row['event_recall'])} | "
+                f"{row['status']} | {row['reason']} |"
+            )
+    else:
+        lines.append("No linked exploratory screen evidence was supplied.")
     lines.extend(
         [
             "",
@@ -1529,6 +1910,7 @@ def generate_crossing_report(
     evidence_root: str | Path | None = None,
     test_evidence_directories: Sequence[str | Path] = (),
     test_evidence_root: str | Path | None = None,
+    screen_evidence_root: str | Path | None = None,
     render_plots: bool = True,
     guardrail_limits: GuardrailLimits = _DEFAULT_GUARDRAILS,
 ) -> CrossingReportResult:
@@ -1569,6 +1951,14 @@ def generate_crossing_report(
         training_summary=training_summary_value,
         dataset_identity=dataset_identity,
     )
+    exploratory_screens, screen_evidence = _load_exploratory_screens(
+        screen_evidence_root,
+        metadata=metadata,
+        canonical_candidate_keys=set(candidate_definitions),
+        dataset_identity=dataset_identity,
+        model_identity=model_identity,
+    )
+    validation_evidence = _load_evidence(validation_directories)
     validation_by_key = _index_evidence(
         [
             _validate_benchmark_evidence(
@@ -1577,10 +1967,11 @@ def generate_crossing_report(
                 model_identity=model_identity,
                 expected_split="validation",
             )
-            for evidence in _load_evidence(validation_directories)
+            for evidence in validation_evidence
         ],
         "VALIDATION",
     )
+    test_evidence = _load_evidence(test_directories)
     test_by_key = _index_evidence(
         [
             _validate_benchmark_evidence(
@@ -1589,7 +1980,7 @@ def generate_crossing_report(
                 model_identity=model_identity,
                 expected_split="test",
             )
-            for evidence in _load_evidence(test_directories)
+            for evidence in test_evidence
         ],
         "TEST",
     )
@@ -1691,6 +2082,9 @@ def generate_crossing_report(
         candidate for candidate in test_candidates if candidate["key"] == frozen_candidate_key
     )
     plot_data = build_plot_data(validation_candidates, winner_key, test_candidates)
+    evidence_inventory = _benchmark_evidence_inventory(
+        validation_by_key, test_by_key, exploratory_screens
+    )
     report: dict[str, Any] = {
         "schema_version": 2,
         "report_kind": "crossing_model_arm_optimization",
@@ -1711,6 +2105,7 @@ def generate_crossing_report(
             "frozen_evaluation_quality_sha256": _sha256_file(evaluation_quality_path),
             "candidate_metadata_sha256": _sha256_file(metadata_path),
         },
+        "evidence_inventory": evidence_inventory,
         "guardrail_policy": {
             "reference_key": reference_key,
             "crossing_recall_max_absolute_drop": guardrail_limits.crossing_recall_absolute_drop,
@@ -1738,6 +2133,7 @@ def generate_crossing_report(
             "reranking_performed": False,
             "candidates": test_candidates,
         },
+        "exploratory_validation_screens": exploratory_screens,
         "frozen_test_quality": frozen_snapshot,
         "attempts": metadata.get("attempts", []),
         "plot_data": plot_data,
@@ -1750,6 +2146,7 @@ def generate_crossing_report(
         else markdown_path.parent / "crossing_model_arm_optimization_plots"
     )
     plot_paths = render_report_plots(plot_data, selected_plots_directory) if render_plots else ()
+    _verify_evidence_unchanged((*validation_evidence, *test_evidence, *screen_evidence))
     json_path.parent.mkdir(parents=True, exist_ok=True)
     markdown_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(

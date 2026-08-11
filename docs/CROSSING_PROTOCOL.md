@@ -256,6 +256,16 @@ These deadlines are experimental controls, not automotive reaction-time standard
 or thread configuration must execute in a fresh process so process-global thread pools cannot leak
 between candidates.
 
+ExecuTorch/XNNPACK runs must pass an explicit CPU-thread count. In the isolated ExecuTorch 1.3
+Python environment, DeadlineAI applies that value through the wheel's experimental process-global
+`_unsafe_reset_threadpool` binding before loading the PTE, immediately verifies the effective
+count through `_threadpool_get_thread_count`, and fails closed on any mismatch. This follows
+ExecuTorch's [official performance-troubleshooting guidance](https://docs.pytorch.org/executorch/stable/using-executorch-faqs.html),
+which requires the reset before model load or execution. The underlying API is private,
+experimental, and deprecated in the bundled C++ header, so its exact name, lifecycle status, and
+verified effective count remain evidence metadata; it is not presented as a stable application
+API. `os.cpu_count()` is not an ExecuTorch thread-count measurement.
+
 PyTorch intra-op and inter-op counts are explicit protocol controls. The installed OpenCV build's
 effective thread count is queried and recorded because this macOS build does not reliably honor a
 requested `cv2.setNumThreads(1)` value. DeadlineAI does not claim an ineffective OpenCV setting;
@@ -464,6 +474,29 @@ labels TEST as confirmation without reranking. It emits deterministic machine-re
 Markdown, and evidence-only SVG plots. It must not hardcode measurements. Every TEST benchmark
 must carry the completed, passing receipt identity derived from the exact checkpoint, dataset
 fingerprint, and split fingerprint; VALIDATION evidence must not carry a TEST receipt.
+
+Exploratory screening evidence is a quarantined input, not part of the canonical comparison set.
+If `--screen-evidence-root` is supplied, the report may describe completed VALIDATION screens only
+when each row is linked from `candidate_metadata.attempts`. Screens must contain exactly one run;
+their recorded warmup and thread settings may differ from canonical runs. They must still match the
+frozen dataset, split, checkpoint/model, preprocessing, threshold, decoded-RGB timing, and quality
+identities. TEST screens are prohibited. Screen latency and quality are not evaluated by report
+guardrails, do not enter candidate ranking or plots, and cannot support final claims.
+
+This is a FORMAT EXAMPLE for a screen attempt, not benchmark evidence:
+
+```json
+{
+  "key": "screen-eager-t2-attempt",
+  "status": "not_promoted",
+  "reason": "one-run exploratory screen; not selected for a canonical rerun",
+  "screen_experiment": "screen-eager-t2",
+  "screen_evidence_directory": "eager-t2"
+}
+```
+
+Either screen reference is sufficient. If both are present, they must identify the same completed
+evidence directory below the supplied screen root.
 
 The demo is a read-only aligned replay. It verifies baseline and selected-candidate identities and
 serves only declared TEST JPEGs plus recorded run-0 probabilities, decisions, timings, and deadline
