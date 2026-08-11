@@ -142,11 +142,11 @@ vpc_id="$(aws ec2 describe-vpcs \
 subnet_id="$(aws ec2 describe-subnets \
   --region "$AWS_REGION" \
   --filters Name=vpc-id,Values="$vpc_id" Name=availability-zone,Values="${AWS_REGION}a" \
-  --query 'Subnets[?MapPublicIpOnLaunch==`true`][0].SubnetId' \
+  --query 'Subnets[?MapPublicIpOnLaunch].SubnetId | [0]' \
   --output text)"
 if [[ -z "$subnet_id" || "$subnet_id" == "None" ]]; then
   echo "ERROR: no public default subnet is available in ${AWS_REGION}a." >&2
-  exit 2
+  cleanup_failed_provision 2
 fi
 
 security_group_id="$(aws ec2 create-security-group \
