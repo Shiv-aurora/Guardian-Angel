@@ -28,7 +28,23 @@ if [[ -n "${SETUP_COMMAND_ID:-}" ]]; then
   exit 2
 fi
 
-aws ssm wait instance-online --region "$AWS_REGION" --instance-ids "$INSTANCE_ID"
+ssm_online="false"
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  ping_status="$(aws ssm describe-instance-information \
+    --region "$AWS_REGION" \
+    --filters Key=InstanceIds,Values="$INSTANCE_ID" \
+    --query 'InstanceInformationList[0].PingStatus' \
+    --output text)"
+  if [[ "$ping_status" == "Online" ]]; then
+    ssm_online="true"
+    break
+  fi
+  sleep 5
+done
+if [[ "$ssm_online" != "true" ]]; then
+  echo "ERROR: the benchmark instance did not become Online in SSM within 60 seconds." >&2
+  exit 2
+fi
 bootstrap="$(cat <<EOF
 set -Eeuo pipefail
 dnf install -y awscli2 git tar gzip xz curl
