@@ -94,3 +94,29 @@ def test_tracked_model_freeze_is_validation_selected_and_precedes_test_scoring()
         "detection_delay_frames_p95": 53.900000000000055,
     }
     assert identity["held_out_test_protocol"]["status"] == "not_yet_scored_at_freeze"
+
+
+def test_tracked_runtime_winner_is_validation_selected_before_test_timing():
+    metadata = json.loads(
+        (REPOSITORY / "configs/crossing_candidates.json").read_text(encoding="utf-8")
+    )
+
+    assert metadata["selection_split"] == "validation"
+    assert metadata["reference_key"] == "eager_fp32"
+    assert metadata["frozen_candidate_key"] == "executorch_xnnpack_fp32"
+    assert metadata["test_candidate_keys"] == [
+        "eager_fp32",
+        "executorch_xnnpack_fp32",
+    ]
+    candidates = {candidate["key"]: candidate for candidate in metadata["candidates"]}
+    assert set(candidates) == {
+        "eager_fp32",
+        "torchscript_fp32",
+        "onnxruntime_fp32",
+        "executorch_xnnpack_fp32",
+        "onnxruntime_int8",
+        "executorch_xnnpack_int8",
+    }
+    assert candidates["executorch_xnnpack_fp32"]["optimization_class"] == "arm_relevant"
+    assert all(candidate["portability"] == "portable" for candidate in candidates.values())
+    assert all(attempt["ranking_eligible"] is False for attempt in metadata["attempts"])

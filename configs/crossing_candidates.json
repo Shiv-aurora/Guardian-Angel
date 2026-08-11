@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "selection_split": "validation",
+  "selection_policy": "quality_guardrails_then_p95_then_p99_then_portability",
+  "reference_key": "eager_fp32",
+  "frozen_candidate_key": "executorch_xnnpack_fp32",
+  "test_candidate_keys": [
+    "eager_fp32",
+    "executorch_xnnpack_fp32"
+  ],
+  "candidates": [
+    {
+      "key": "eager_fp32",
+      "label": "PyTorch eager FP32 (1 thread)",
+      "optimization_class": "generic",
+      "portability": "portable"
+    },
+    {
+      "key": "torchscript_fp32",
+      "label": "TorchScript FP32 (1 thread)",
+      "optimization_class": "generic",
+      "portability": "portable"
+    },
+    {
+      "key": "onnxruntime_fp32",
+      "label": "ONNX Runtime FP32 (1 thread)",
+      "optimization_class": "generic",
+      "portability": "portable"
+    },
+    {
+      "key": "executorch_xnnpack_fp32",
+      "label": "ExecuTorch/XNNPACK FP32",
+      "optimization_class": "arm_relevant",
+      "portability": "portable"
+    },
+    {
+      "key": "onnxruntime_int8",
+      "label": "ONNX Runtime static INT8 (1 thread)",
+      "optimization_class": "generic",
+      "portability": "portable"
+    },
+    {
+      "key": "executorch_xnnpack_int8",
+      "label": "ExecuTorch/XNNPACK PT2E INT8",
+      "optimization_class": "arm_relevant",
+      "portability": "portable"
+    }
+  ],
+  "attempts": [
+    {
+      "key": "eager_t2_screen",
+      "status": "completed_rejected_screen",
+      "evidence_directory": "results/crossing/screen/eager-t2",
+      "ranking_eligible": false,
+      "reason": "Two intra-op threads regressed p95 and p99 versus the one-thread screen."
+    },
+    {
+      "key": "eager_t4_screen",
+      "status": "completed_rejected_screen",
+      "evidence_directory": "results/crossing/screen/eager-t4",
+      "ranking_eligible": false,
+      "reason": "Four intra-op threads severely regressed latency and deadline compliance."
+    },
+    {
+      "key": "executorch_main_environment",
+      "status": "blocked_then_resolved_in_isolated_environment",
+      "ranking_eligible": false,
+      "reason": "ExecuTorch 1.3.1 was ABI-incompatible with the main PyTorch 2.13 environment; the measured path uses an isolated PyTorch 2.12/torchvision 0.27/ExecuTorch 1.3.1 environment with the bundled flatc tool."
+    },
+    {
+      "key": "onnx_dynamo_exporter",
+      "status": "blocked_explicit_alternative_used",
+      "ranking_eligible": false,
+      "reason": "The modern exporter requires onnxscript, which is absent; the measured FP32 artifact uses the explicitly requested legacy exporter with numerical and identity verification rather than a silent fallback."
+    },
+    {
+      "key": "preprocessing_memory_flow",
+      "status": "shared_control_no_isolated_speed_claim",
+      "ranking_eligible": false,
+      "reason": "All candidates share the frozen direct contiguous NumPy FP32 CHW preprocessing path and CPU tensor wrapping. No separate preprocessing speedup is claimed because changing this shared semantic control after model freeze would confound runtime comparison."
+    }
+  ]
+}
