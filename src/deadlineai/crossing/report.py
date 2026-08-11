@@ -24,6 +24,7 @@ _PORTABILITY_CLASSES = frozenset({"portable", "apple_specific"})
 _PORTABILITY_ORDER = {"portable": 0, "apple_specific": 1}
 _SCREEN_TITLE = "Exploratory VALIDATION screens — not used for final claims"
 _EVIDENCE_INVENTORY_SCHEMA = "deadlineai-crossing-benchmark-evidence-v1"
+_FROZEN_EVALUATION_AUPRC_ABS_TOLERANCE = 1e-5
 _REQUIRED_EVIDENCE_FILES = (
     "config.json",
     "environment.json",
@@ -1842,6 +1843,15 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "These implementations were predeclared in candidate metadata. TEST values confirm "
             "or reject the already-frozen choice; they never select a replacement.",
             "",
+            "The eager benchmark's confusion and event counts match the earlier frozen TEST "
+            "evaluation exactly. Its AUPRC differs by "
+            f"`{_fmt(report['frozen_evaluation_consistency']['auprc_absolute_difference'])}` "
+            "(accepted absolute tolerance "
+            f"`{_fmt(report['frozen_evaluation_consistency']['auprc_absolute_tolerance'])}`). "
+            "The frozen evaluator scores batches of 64 while the latency benchmark scores one "
+            "frame at a time; tiny FP32 logit differences can perturb rank-based AUPRC while "
+            "discrete decisions remain fixed.",
+            "",
             "| Candidate | Role | Confirmation | decoded RGB→decision p95 ms | "
             "decoded RGB→decision p99 ms | FPS | Recall | Event recall | AUPRC | F1 |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -2028,12 +2038,19 @@ def generate_crossing_report(
             frozen_snapshot[metric],
             f"eager reference frozen TEST {metric}",
         )
-    for metric in ("crossing_recall", "event_recall", "auprc", "f1"):
+    for metric in ("crossing_recall", "event_recall", "f1"):
         _close(
             test_reference_snapshot[metric],
             frozen_snapshot[metric],
             f"eager reference frozen TEST {metric}",
         )
+    frozen_auprc_difference = abs(test_reference_snapshot["auprc"] - frozen_snapshot["auprc"])
+    _close(
+        test_reference_snapshot["auprc"],
+        frozen_snapshot["auprc"],
+        "eager reference frozen TEST auprc",
+        tolerance=_FROZEN_EVALUATION_AUPRC_ABS_TOLERANCE,
+    )
     validation_candidates = [
         _candidate_record(
             validation_by_key[key],
@@ -2136,6 +2153,19 @@ def generate_crossing_report(
         },
         "exploratory_validation_screens": exploratory_screens,
         "frozen_test_quality": frozen_snapshot,
+        "frozen_evaluation_consistency": {
+            "reference_key": reference_key,
+            "confusion_and_event_counts_match_exactly": True,
+            "auprc_absolute_difference": frozen_auprc_difference,
+            "auprc_absolute_tolerance": _FROZEN_EVALUATION_AUPRC_ABS_TOLERANCE,
+            "auprc_within_tolerance": True,
+            "explanation": (
+                "The frozen evaluator scores batches of 64 while the latency benchmark scores "
+                "one frame at a time. FP32 batch-shape differences can perturb logits slightly, "
+                "and AUPRC is rank-based; discrete confusion and event counts remain exact "
+                "requirements."
+            ),
+        },
         "attempts": metadata.get("attempts", []),
         "plot_data": plot_data,
     }

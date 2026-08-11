@@ -927,6 +927,27 @@ def test_report_rejects_reference_that_differs_from_frozen_test(tmp_path):
         _generate(paths)
 
 
+def test_report_accepts_only_tiny_frozen_reference_auprc_variance(tmp_path):
+    paths = _report_fixture(tmp_path)
+    summary_path = paths["test_evidence_root"] / "eager_fp32" / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["quality"]["frame"]["auprc"] += 5e-6
+    _write_json(summary_path, summary)
+
+    result = _generate(paths)
+
+    consistency = result.report["frozen_evaluation_consistency"]
+    assert consistency["confusion_and_event_counts_match_exactly"] is True
+    assert consistency["auprc_absolute_difference"] == pytest.approx(5e-6)
+    assert consistency["auprc_absolute_tolerance"] == 1e-5
+    assert consistency["auprc_within_tolerance"] is True
+
+    summary["quality"]["frame"]["auprc"] += 2e-5
+    _write_json(summary_path, summary)
+    with pytest.raises(CrossingReportError, match="eager reference frozen TEST auprc"):
+        _generate(paths)
+
+
 def test_report_binds_every_authoritative_benchmark_evidence_file(tmp_path):
     paths = _report_fixture(tmp_path)
 
