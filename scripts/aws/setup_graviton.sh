@@ -78,9 +78,17 @@ fi
 mkdir -p /opt/deadlineai-transfer
 aws s3 cp s3://$BUCKET_NAME/$OBJECT_PREFIX/deadlineai-transfer.tar.gz /opt/deadlineai-transfer/payload.tar.gz --region $AWS_REGION --only-show-errors
 tar -C /opt/deadlineai-transfer -xzf /opt/deadlineai-transfer/payload.tar.gz
-rm -rf /home/ec2-user/deadlineai
-git clone /opt/deadlineai-transfer/deadlineai.bundle /home/ec2-user/deadlineai
-git -C /home/ec2-user/deadlineai checkout $COMMIT_SHA
+if [[ -d /home/ec2-user/deadlineai/.git ]]; then
+  if [[ -n "\$(git -C /home/ec2-user/deadlineai status --porcelain --untracked-files=no)" ]]; then
+    echo 'ERROR: existing remote checkout has tracked modifications.' >&2
+    exit 2
+  fi
+  git -C /home/ec2-user/deadlineai fetch /opt/deadlineai-transfer/deadlineai.bundle HEAD
+  git -C /home/ec2-user/deadlineai checkout --detach $COMMIT_SHA
+else
+  git clone /opt/deadlineai-transfer/deadlineai.bundle /home/ec2-user/deadlineai
+  git -C /home/ec2-user/deadlineai checkout $COMMIT_SHA
+fi
 cp -a /opt/deadlineai-transfer/results /home/ec2-user/deadlineai/
 mkdir -p /home/ec2-user/deadlineai/splits/.deadlineai-evaluation-receipts
 cp -a /opt/deadlineai-transfer/splits/.deadlineai-evaluation-receipts/. /home/ec2-user/deadlineai/splits/.deadlineai-evaluation-receipts/
