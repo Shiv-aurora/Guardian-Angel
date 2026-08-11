@@ -24,6 +24,50 @@ readonly PAYLOAD_DIR="$STATE_DIR/payload"
 readonly PAYLOAD_ARCHIVE="$STATE_DIR/deadlineai-transfer.tar.gz"
 readonly COMMIT_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
 
+instance_id=""
+security_group_id=""
+
+cleanup_failed_provision() {
+  local exit_code="$1"
+  trap - ERR
+  set +e
+  echo "Provisioning failed; removing only resources named for $RUN_ID." >&2
+  if [[ -n "$instance_id" ]]; then
+    aws ec2 terminate-instances \
+      --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1
+    aws ec2 wait instance-terminated \
+      --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1
+  fi
+  aws scheduler delete-schedule \
+    --region "$AWS_REGION" --name "$SCHEDULE_NAME" >/dev/null 2>&1
+  aws iam delete-role-policy \
+    --role-name "$SCHEDULER_ROLE" \
+    --policy-name TerminateExactDeadlineAIInstance >/dev/null 2>&1
+  aws iam delete-role --role-name "$SCHEDULER_ROLE" >/dev/null 2>&1
+  aws iam remove-role-from-instance-profile \
+    --instance-profile-name "$INSTANCE_PROFILE" \
+    --role-name "$INSTANCE_ROLE" >/dev/null 2>&1
+  aws iam delete-instance-profile \
+    --instance-profile-name "$INSTANCE_PROFILE" >/dev/null 2>&1
+  aws iam delete-role-policy \
+    --role-name "$INSTANCE_ROLE" \
+    --policy-name ExactDeadlineAIPayloadRead >/dev/null 2>&1
+  aws iam detach-role-policy \
+    --role-name "$INSTANCE_ROLE" \
+    --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore >/dev/null 2>&1
+  aws iam delete-role --role-name "$INSTANCE_ROLE" >/dev/null 2>&1
+  if [[ -n "$security_group_id" ]]; then
+    aws ec2 delete-security-group \
+      --region "$AWS_REGION" --group-id "$security_group_id" >/dev/null 2>&1
+  fi
+  aws s3 rm "s3://$BUCKET_NAME" \
+    --recursive --region "$AWS_REGION" --only-show-errors >/dev/null 2>&1
+  aws s3api delete-bucket \
+    --region "$AWS_REGION" --bucket "$BUCKET_NAME" >/dev/null 2>&1
+  exit "$exit_code"
+}
+trap 'cleanup_failed_provision $?' ERR
+
 rm -rf "$PAYLOAD_DIR"
 mkdir -p \
   "$PAYLOAD_DIR/results/crossing/training-final" \
@@ -56,7 +100,7 @@ aws s3api put-bucket-encryption \
 aws s3api put-bucket-tagging \
   --region "$AWS_REGION" \
   --bucket "$BUCKET_NAME" \
-  --tagging "TagSet=$(tag_json)"
+  --tagging "{\"TagSet\":$(tag_json)}"
 aws s3api put-bucket-lifecycle-configuration \
   --region "$AWS_REGION" \
   --bucket "$BUCKET_NAME" \
@@ -238,3 +282,4 @@ aws ec2 create-tags \
 printf 'Provisioned %s (%s) in %s.\n' "$instance_id" "$INSTANCE_TYPE" "$AWS_REGION"
 printf 'Verified independent termination schedule: %s at %sZ.\n' "$SCHEDULE_NAME" "$terminate_at"
 printf 'No inbound security-group rules were created.\n'
+trap - ERR
