@@ -8,6 +8,7 @@ import pytest
 import torch
 
 import deadlineai.crossing.benchmark as benchmark_module
+import deadlineai.crossing.evaluation as evaluation_module
 from deadlineai.crossing.benchmark import CrossingBenchmarkConfig, run_crossing_benchmark
 from deadlineai.crossing.data import (
     DEFAULT_SPLIT_RATIOS,
@@ -16,7 +17,10 @@ from deadlineai.crossing.data import (
     compute_crossing_fingerprint,
     validate_crossing_dataset,
 )
-from deadlineai.crossing.evaluation import frozen_test_receipt_identity
+from deadlineai.crossing.evaluation import (
+    frozen_test_receipt_identity,
+    validate_completed_frozen_test_receipt,
+)
 from deadlineai.crossing.model import (
     CrossingCheckpointMetadata,
     CrossingModelConfig,
@@ -253,6 +257,29 @@ def _config(manifest, split, checkpoint, output, **overrides):
     }
     values.update(overrides)
     return CrossingBenchmarkConfig(**values)
+
+
+def test_completed_receipt_primary_path_is_portable_across_repository_roots(tmp_path, monkeypatch):
+    manifest, split = _write_dataset(tmp_path)
+    checkpoint, _ = _install_checkpoint_fixture(monkeypatch, tmp_path, manifest, split)
+    receipt_path = _write_completed_test_receipt(tmp_path, manifest, split, checkpoint)
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    receipt["primary_receipt"] = (
+        f"/original/host/repository/splits/.deadlineai-evaluation-receipts/{receipt_path.name}"
+    )
+    receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+
+    report = validate_crossing_dataset(manifest, split)
+    fingerprint = compute_crossing_fingerprint(report)
+    monkeypatch.setattr(evaluation_module, "enforce_crossing_protocol_identity", lambda *_: {})
+    validated = validate_completed_frozen_test_receipt(
+        report,
+        fingerprint,
+        sha256_file(checkpoint),
+        receipt_path,
+        protocol_identity=object(),
+    )
+    assert validated["receipt_identity_sha256"] == receipt_path.stem
 
 
 def _read_jsonl(path):

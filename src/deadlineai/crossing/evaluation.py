@@ -412,7 +412,15 @@ def validate_completed_frozen_test_receipt(
 
     primary = path.parent / f"{expected_identity}.json"
     raw_primary = receipt.get("primary_receipt")
-    if not isinstance(raw_primary, str) or Path(raw_primary).expanduser().resolve() != primary:
+    portable_primary = isinstance(raw_primary, str) and tuple(Path(raw_primary).parts[-3:]) == (
+        "splits",
+        ".deadlineai-evaluation-receipts",
+        primary.name,
+    )
+    local_primary = (
+        isinstance(raw_primary, str) and Path(raw_primary).expanduser().resolve() == primary
+    )
+    if not local_primary and not (protocol_identity is not None and portable_primary):
         raise ValueError("frozen TEST evaluation receipt has an invalid primary_receipt")
     bug_recheck = receipt.get("bug_recheck")
     if not isinstance(bug_recheck, bool):
@@ -431,7 +439,16 @@ def validate_completed_frozen_test_receipt(
     output_value = receipt.get("output_directory")
     if not isinstance(output_value, str) or not output_value.strip():
         raise ValueError("completed receipt is missing output_directory")
-    output = Path(output_value).expanduser().resolve()
+    output = Path(output_value).expanduser()
+    if not output.is_dir() and protocol_identity is not None:
+        # Canonical receipts record an absolute path for provenance, but that host-specific prefix
+        # must not prevent the same receipt and attested bytes from being verified on another Arm
+        # machine. Only the frozen repository-relative evidence location is relocatable.
+        canonical_suffix = ("results", "crossing", "frozen-test")
+        if tuple(output.parts[-3:]) == canonical_suffix:
+            repository_root = report.manifest.split_path.parent.parent
+            output = repository_root.joinpath(*canonical_suffix)
+    output = output.resolve()
     if not output.is_dir():
         raise ValueError(f"held-out evaluation output directory does not exist: {output}")
     artifacts = receipt.get("evidence_artifacts")
