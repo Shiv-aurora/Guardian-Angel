@@ -62,19 +62,27 @@ aws sns set-topic-attributes \
   --attribute-value "$(cat "$STATE_DIR/budget-topic-policy.json")"
 
 action_id=""
-if action_id="$(aws budgets create-budget-action \
-  --account-id "$AWS_ACCOUNT_ID" \
-  --budget-name "$BUDGET_NAME" \
-  --notification-type ACTUAL \
-  --action-type RUN_SSM_DOCUMENTS \
-  --action-threshold ActionThresholdValue=100,ActionThresholdType=PERCENTAGE \
-  --definition "SsmActionDefinition={ActionSubType=STOP_EC2_INSTANCES,Region=$AWS_REGION,InstanceIds=[$INSTANCE_ID]}" \
-  --execution-role-arn "$budget_role_arn" \
-  --approval-model AUTOMATIC \
-  --subscribers "SubscriptionType=SNS,Address=$topic_arn" \
-  --resource-tags "$(tag_json)" \
-  --query ActionId \
-  --output text)"; then
+action_created="false"
+for _ in 1 2 3 4 5 6; do
+  if action_id="$(aws budgets create-budget-action \
+    --account-id "$AWS_ACCOUNT_ID" \
+    --budget-name "$BUDGET_NAME" \
+    --notification-type ACTUAL \
+    --action-type RUN_SSM_DOCUMENTS \
+    --action-threshold ActionThresholdValue=100,ActionThresholdType=PERCENTAGE \
+    --definition "SsmActionDefinition={ActionSubType=STOP_EC2_INSTANCES,Region=$AWS_REGION,InstanceIds=[$INSTANCE_ID]}" \
+    --execution-role-arn "$budget_role_arn" \
+    --approval-model AUTOMATIC \
+    --subscribers "SubscriptionType=SNS,Address=$topic_arn" \
+    --resource-tags "$(tag_json)" \
+    --query ActionId \
+    --output text 2>/dev/null)"; then
+    action_created="true"
+    break
+  fi
+  sleep 5
+done
+if [[ "$action_created" == "true" ]]; then
   action="$(aws budgets describe-budget-action \
     --account-id "$AWS_ACCOUNT_ID" \
     --budget-name "$BUDGET_NAME" \
@@ -108,4 +116,3 @@ else
   state_set BUDGET_ACTION_STATUS "not_created_api_error"
   echo "Budget backstop was not created; mandatory TTL schedule remains verified." >&2
 fi
-
