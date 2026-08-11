@@ -18,13 +18,35 @@ if [[ "$(deadlineai_active_ec2_count)" != "0" ]]; then
   exit 2
 fi
 
-tagged_resource_count="$(aws resourcegroupstaggingapi get-resources \
+volume_count="$(aws ec2 describe-volumes \
   --region "$AWS_REGION" \
-  --tag-filters Key=Project,Values="$PROJECT_TAG" \
-  --query 'length(ResourceTagMappingList)' \
+  --filters Name=tag:Project,Values="$PROJECT_TAG" \
+  --query 'length(Volumes)' \
   --output text)"
-if [[ "$tagged_resource_count" != "0" ]]; then
-  echo "ERROR: existing DeadlineAI-tagged resources require manual inspection; refusing launch." >&2
+security_group_count="$(aws ec2 describe-security-groups \
+  --region "$AWS_REGION" \
+  --filters Name=tag:Project,Values="$PROJECT_TAG" \
+  --query 'length(SecurityGroups)' \
+  --output text)"
+schedule_count="$(aws scheduler list-schedules \
+  --region "$AWS_REGION" \
+  --name-prefix deadlineai-graviton- \
+  --query 'length(Schedules)' \
+  --output text)"
+role_count="$(aws iam list-roles \
+  --query 'length(Roles[?starts_with(RoleName, `deadlineai-graviton-`)])' \
+  --output text)"
+profile_count="$(aws iam list-instance-profiles \
+  --query 'length(InstanceProfiles[?starts_with(InstanceProfileName, `deadlineai-graviton-`)])' \
+  --output text)"
+bucket_count="$(aws s3api list-buckets \
+  --query 'length(Buckets[?starts_with(Name, `deadlineai-graviton-`)])' \
+  --output text)"
+managed_resource_count=$((
+  volume_count + security_group_count + schedule_count + role_count + profile_count + bucket_count
+))
+if [[ "$managed_resource_count" != "0" ]]; then
+  echo "ERROR: existing DeadlineAI managed resources require manual inspection; refusing launch." >&2
   exit 2
 fi
 
@@ -82,7 +104,7 @@ print(json.dumps({
     "status": "VALID",
     "region": "us-east-1",
     "active_ec2_instances": 0,
-    "deadlineai_tagged_resources": 0,
+    "deadlineai_managed_resources": 0,
     "budget": {
         "name": budget["BudgetName"],
         "limit": budget["BudgetLimit"],
