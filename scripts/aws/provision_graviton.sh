@@ -231,15 +231,26 @@ print(json.dumps({
 }))
 PY
 )"
-aws scheduler create-schedule \
-  --region "$AWS_REGION" \
-  --name "$SCHEDULE_NAME" \
-  --description "Terminate exact DeadlineAI instance $instance_id after 12 hours" \
-  --schedule-expression "at($terminate_at)" \
-  --schedule-expression-timezone UTC \
-  --flexible-time-window '{"Mode":"OFF"}' \
-  --action-after-completion DELETE \
-  --target "$target_json" >/dev/null
+schedule_created="false"
+for _ in 1 2 3 4 5 6; do
+  if aws scheduler create-schedule \
+    --region "$AWS_REGION" \
+    --name "$SCHEDULE_NAME" \
+    --description "Terminate exact DeadlineAI instance $instance_id after 12 hours" \
+    --schedule-expression "at($terminate_at)" \
+    --schedule-expression-timezone UTC \
+    --flexible-time-window '{"Mode":"OFF"}' \
+    --action-after-completion DELETE \
+    --target "$target_json" >/dev/null 2>&1; then
+    schedule_created="true"
+    break
+  fi
+  sleep 5
+done
+if [[ "$schedule_created" != "true" ]]; then
+  echo "ERROR: Scheduler could not assume its exact-instance role after bounded retries." >&2
+  cleanup_failed_provision 2
+fi
 schedule_arn="$(aws scheduler get-schedule \
   --region "$AWS_REGION" \
   --name "$SCHEDULE_NAME" \
