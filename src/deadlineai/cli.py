@@ -1012,7 +1012,9 @@ def _run_crossing_error_analysis(args: argparse.Namespace) -> int:
                 "evaluated_frames": result.report["identity"]["evaluated_frames"],
                 "false_positives": confusion["false_positive"],
                 "false_negatives": confusion["false_negative"],
-                "demo_sequence_id": result.report["demo_recommendation"]["sequence_id"],
+                "coverage_replay_sequence_id": result.report["coverage_replay_candidate"][
+                    "sequence_id"
+                ],
                 "json_output": str(result.json_path),
                 "markdown_output": str(result.markdown_path),
                 "inference_performed": False,

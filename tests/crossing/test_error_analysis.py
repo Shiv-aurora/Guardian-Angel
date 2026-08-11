@@ -295,8 +295,8 @@ def test_error_analysis_is_evidence_only_and_deterministic(tmp_path, monkeypatch
         ]["frame_index"]
         == 1
     )
-    assert result.report["demo_recommendation"]["sequence_id"] == "test-standard"
-    assert result.report["demo_recommendation"]["selection_uses_error_rate"] is False
+    assert result.report["coverage_replay_candidate"]["sequence_id"] == "test-standard"
+    assert result.report["coverage_replay_candidate"]["selection_uses_error_rate"] is False
     assert set(result.report["source_evidence"]) == {
         "manifest",
         "split",
@@ -370,7 +370,7 @@ def test_analyze_errors_cli_defaults_and_forwarding(tmp_path, monkeypatch, capsy
         report = {
             "identity": {"evaluated_frames": 8},
             "counts": {"confusion_matrix": {"false_positive": 1, "false_negative": 2}},
-            "demo_recommendation": {"sequence_id": "test-standard"},
+            "coverage_replay_candidate": {"sequence_id": "test-standard"},
         }
         output = Path(kwargs["output_directory"])
         return CrossingErrorAnalysisResult(report, output / "report.json", output / "report.md")
@@ -392,6 +392,7 @@ def test_analyze_errors_cli_defaults_and_forwarding(tmp_path, monkeypatch, capsy
     assert payload["status"] == "complete"
     assert payload["inference_performed"] is False
     assert payload["threshold_tuning_performed"] is False
+    assert payload["coverage_replay_sequence_id"] == "test-standard"
     assert captured["frozen_evaluation"] == Path("results/crossing/frozen-test")
     assert captured["fingerprint"] == Path("data/crossing-v1/fingerprint.json")
     assert captured["model_freeze"] == Path("models/crossing-v1-baseline.json")

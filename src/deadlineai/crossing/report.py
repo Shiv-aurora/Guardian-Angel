@@ -1540,7 +1540,7 @@ def render_report_plots(
             (
                 "throughput",
                 "validation_throughput.svg",
-                "VALIDATION measured throughput",
+                "VALIDATION decoded-RGB pipeline throughput",
                 "Frames per second",
                 1.0,
             ),
@@ -2215,8 +2215,8 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "Held-out decoded-RGB-to-decision gain: "
             f"**{_fmt(report['winner']['heldout_test_vs_reference']['p95']['speedup'])}x "
             "p95 speedup / "
-            f"({_fmt(report['winner']['heldout_test_vs_reference']['p95']['reduction_percent'])}% "
-            "lower p95) and "
+            f"{_fmt(report['winner']['heldout_test_vs_reference']['p95']['reduction_percent'])}% "
+            "lower p95** and "
             f"{_fmt(report['winner']['heldout_test_vs_reference']['throughput']['speedup'])}x "
             "pipeline throughput.",
             "",

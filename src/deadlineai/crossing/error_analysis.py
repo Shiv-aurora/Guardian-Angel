@@ -719,7 +719,7 @@ def _hardest_examples(scored: Sequence[ScoredFrame], threshold: float) -> dict[s
     }
 
 
-def _demo_recommendation(scored: Sequence[ScoredFrame], threshold: float) -> dict[str, Any]:
+def _coverage_replay_candidate(scored: Sequence[ScoredFrame], threshold: float) -> dict[str, Any]:
     by_sequence: dict[str, list[ScoredFrame]] = defaultdict(list)
     for frame in scored:
         by_sequence[frame.sequence_id].append(frame)
@@ -799,7 +799,7 @@ def _markdown(report: Mapping[str, Any]) -> str:
     counts = report["counts"]
     confusion = counts["confusion_matrix"]
     errors = report["error_concentration"]
-    demo = report["demo_recommendation"]
+    replay = report["coverage_replay_candidate"]
     distributions = report["probability_distributions"]
     shortcut = report["shortcut_diagnostic"]
     boundary = report["boundary_distance"]
@@ -933,14 +933,14 @@ def _markdown(report: Mapping[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Presentation-only demo recommendation",
+            "## Coverage-only replay candidate",
             "",
-            f"- Sequence: `{demo.get('sequence_id')}`",
-            f"- Category / frames: `{demo.get('source_category')}` / {demo.get('frame_count')}",
-            f"- Truth: CLEAR={demo.get('true_CLEAR_frames')}, "
-            f"CROSSING_ALERT={demo.get('true_CROSSING_ALERT_frames')}",
-            f"- Confusion: {demo.get('confusion_matrix')}",
-            f"- Rule: {demo.get('selection_rule', demo.get('reason'))}",
+            f"- Sequence: `{replay.get('sequence_id')}`",
+            f"- Category / frames: `{replay.get('source_category')}` / {replay.get('frame_count')}",
+            f"- Truth: CLEAR={replay.get('true_CLEAR_frames')}, "
+            f"CROSSING_ALERT={replay.get('true_CROSSING_ALERT_frames')}",
+            f"- Confusion: {replay.get('confusion_matrix')}",
+            f"- Rule: {replay.get('selection_rule', replay.get('reason'))}",
             "",
             "## Caveats",
             "",
@@ -1238,7 +1238,7 @@ def generate_crossing_error_analysis(
         "shortcut_diagnostic": _shortcut_diagnostic(scored, threshold),
         "boundary_distance": _boundary_analysis(scored, threshold),
         "hardest_distinct_sequence_examples": _hardest_examples(scored, threshold),
-        "demo_recommendation": _demo_recommendation(scored, threshold),
+        "coverage_replay_candidate": _coverage_replay_candidate(scored, threshold),
         "caveats": [
             (
                 "This is a post-freeze descriptive TEST audit; it must not select or tune a "
@@ -1257,7 +1257,7 @@ def generate_crossing_error_analysis(
                 "and do not establish causal shortcuts or annotation error."
             ),
             (
-                "The demo recommendation is presentation-only and uses coverage and stable "
+                "The coverage replay candidate is presentation-only and uses coverage and stable "
                 "identity, never error rate or runtime evidence."
             ),
             (

@@ -426,7 +426,12 @@ must not be launched. The post-freeze illustrative 900-frame replay has one boun
 alert, detects its single crossing event with zero-frame delay, and records 900/900 eager versus
 0/900 optimized
 violations at 10 ms. Ten milliseconds is a secondary experimental budget, not an automotive safety
-requirement; both implementations meet 20 ms throughout this particular replay.
+requirement; both implementations meet 20 ms throughout this particular replay. This showcased
+sequence was selected after the model/runtime freeze for visual clarity, so it is explicitly not a
+representative quality sample and supports no aggregate claim. Full claims use all 24,759 TEST
+frames. The diagnostic bundle below separately emits `e6a298e0-e86e-4032-9c83-60ee3668385d-0`
+under a deterministic coverage/balance/length rule that never consults error rate or runtime; it is
+a neutral robustness replay candidate, not the showcase identity.
 
 The tracked evidence-only diagnostic bundle was generated without running inference or changing
 the frozen model, threshold, candidate, or TEST receipt. The command below records that provenance;
