@@ -47,7 +47,7 @@ def test_crossing_training_recipe_is_frozen_to_validation_only_mps_controls():
 def test_crossing_baseline_recipe_is_cpu_fp32_eager_test_reference():
     config = _load("configs/crossing_baseline.toml")
 
-    assert config["experiment"]["name"] == "baseline"
+    assert config["experiment"]["name"] == "eager_fp32"
     assert config["experiment"]["optimization_stage"] == 0
     assert config["dataset"]["evaluation_split"] == "test"
     assert config["benchmark"] == {

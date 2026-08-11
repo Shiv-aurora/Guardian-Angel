@@ -1,11 +1,13 @@
 # DeadlineAI crossing-v1 frozen protocol
 
-Status: **governing protocol for the present-frame crossing workload**
+Status: **governing protocol for the completed local present-frame crossing milestone**
 
-This document freezes the task, dataset boundary, training/evaluation separation, quality gates,
-benchmark timing scope, and candidate-selection policy before final competition measurements are
-interpreted. Structural dataset counts are provenance facts. Performance and model-quality values
-must come from generated evidence; this protocol contains no fabricated result.
+This document froze the task, dataset boundary, training/evaluation separation, quality gates,
+benchmark timing scope, and candidate-selection policy before final competition measurements were
+interpreted. The completed evidence-derived result is published in
+[`CROSSING_MODEL_ARM_OPTIMIZATION.md`](../reports/CROSSING_MODEL_ARM_OPTIMIZATION.md); the selected
+local candidate is `executorch_xnnpack_fp32_t2`. Structural dataset counts are provenance facts.
+Performance and model-quality values come from generated evidence, not invented protocol values.
 
 ## 1. Scope and semantic contract
 
@@ -238,7 +240,7 @@ classifier as the competition solution.
 
 The reference recipe is `configs/crossing_baseline.toml`:
 
-- experiment: `baseline`, optimization stage 0;
+- experiment: `eager_fp32`, optimization stage 0;
 - evaluation partition: TEST;
 - backend: PyTorch CPU;
 - execution: eager and synchronous;
@@ -256,7 +258,7 @@ These deadlines are experimental controls, not automotive reaction-time standard
 or thread configuration must execute in a fresh process so process-global thread pools cannot leak
 between candidates.
 
-ExecuTorch/XNNPACK runs must pass an explicit CPU-thread count. In the isolated ExecuTorch 1.3
+ExecuTorch/XNNPACK runs must pass an explicit CPU-thread count. In the isolated ExecuTorch 1.3.1
 Python environment, DeadlineAI applies that value through the wheel's experimental process-global
 `_unsafe_reset_threadpool` binding before loading the PTE, immediately verifies the effective
 count through `_threadpool_get_thread_count`, and fails closed on any mismatch. This follows
@@ -266,10 +268,11 @@ experimental, and deprecated in the bundled C++ header, so its exact name, lifec
 verified effective count remain evidence metadata; it is not presented as a stable application
 API. `os.cpu_count()` is not an ExecuTorch thread-count measurement.
 
-PyTorch intra-op and inter-op counts are explicit protocol controls. The installed OpenCV build's
-effective thread count is queried and recorded because this macOS build does not reliably honor a
-requested `cv2.setNumThreads(1)` value. DeadlineAI does not claim an ineffective OpenCV setting;
-like-for-like report validation requires the recorded effective count to match across candidates.
+PyTorch intra-op and inter-op counts are explicit protocol controls. DeadlineAI calls the OpenCV
+disable-threading convention `cv2.setNumThreads(0)`, then queries and records the effective getter
+count. The canonical macOS evidence reports an effective count of one. DeadlineAI does not infer
+the applied value from the request; like-for-like report validation requires the recorded effective
+count and control string to match across candidates.
 
 ## 10. Measurement boundary
 
@@ -428,9 +431,9 @@ Linux-compatible XNNPACK may be portable. Backend initialization, export/delegat
 artifact identity, and numerical/quality consistency must all be recorded before making a runtime
 claim.
 
-The current ExecuTorch compatibility record is deliberately narrow: an isolated PyTorch 2.12,
-torchvision 0.27, ExecuTorch 1.3 environment with ExecuTorch's bundled `flatc` on `PATH` passed real
-checkpoint FP32 and PT2E INT8 XNNPACK smoke tests. ExecuTorch 1.3 in the main PyTorch 2.13
+The current ExecuTorch compatibility record is deliberately narrow: an isolated PyTorch 2.12.0,
+torchvision 0.27.0, ExecuTorch 1.3.1 environment with ExecuTorch's bundled `flatc` on `PATH` passed
+real checkpoint FP32 and PT2E INT8 XNNPACK smoke tests. ExecuTorch 1.3.1 in the main PyTorch 2.13.0
 environment failed to load because of a `libc10` ABI symbol mismatch. Isolation is therefore a
 reproducibility requirement for that candidate. A smoke pass is not a latency measurement,
 verified operator-delegation report, quality result, or winner claim.
@@ -467,13 +470,18 @@ environment/config evidence. An anomaly or regression may be discussed but not s
 ## 16. Reports and evidence replay
 
 The authoritative crossing report consumes dataset audit/fingerprint JSON, training config and
-summary, frozen TEST identity/quality, explicit candidate classification/freeze metadata,
-complete VALIDATION benchmark directories, and a separate predeclared TEST evidence set. It
+summary, the tracked pre-TEST model freeze at `models/crossing-v1-baseline.json`, frozen TEST
+identity/quality, explicit candidate classification/freeze metadata, complete VALIDATION benchmark
+directories, and a separate predeclared TEST evidence set. It
 derives ranking and the winner only from VALIDATION, asserts that the metadata freeze agrees, and
 labels TEST as confirmation without reranking. It emits deterministic machine-readable JSON,
 Markdown, and evidence-only SVG plots. It must not hardcode measurements. Every TEST benchmark
 must carry the completed, passing receipt identity derived from the exact checkpoint, dataset
 fingerprint, and split fingerprint; VALIDATION evidence must not carry a TEST receipt.
+
+The reporter is invoked with `--model-freeze models/crossing-v1-baseline.json` and records its
+SHA-256 (`5ada4fb64483aa04975c7eaf98ccb461e413605733642cb317d5062518733ced`)
+alongside every other source-evidence identity.
 
 Exploratory screening evidence is a quarantined input, not part of the canonical comparison set.
 If `--screen-evidence-root` is supplied, the report may describe completed VALIDATION screens only
@@ -516,10 +524,10 @@ and identities.
 
 ## 18. Second Arm64 platform
 
-After a valid local winner is selected, the next milestone is Linux Arm64/AWS Graviton
-reproduction. The external run must use the same dataset fingerprint, split, checkpoint/model
-identity, preprocessing, threshold, warmup, runs, deadlines, quality calculations, and ranking
-policy. Platform-specific environment differences must remain visible.
+The valid local winner is now frozen as `executorch_xnnpack_fp32_t2`. The next milestone is Linux
+Arm64/AWS Graviton reproduction. The external run must use the same dataset fingerprint, split,
+checkpoint/model identity, preprocessing, threshold, warmup, runs, deadlines, quality
+calculations, and ranking policy. Platform-specific environment differences must remain visible.
 
 No Graviton, AWS, cross-platform speedup, or universal Arm-performance result is claimed until that
 evidence exists.

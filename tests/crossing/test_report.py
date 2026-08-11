@@ -764,7 +764,26 @@ def test_validation_selects_winner_even_when_test_latency_would_choose_reference
     }
     assert winner["heldout_test_vs_reference"]["p95"]["candidate_ms"] == 50.0
     assert winner["heldout_test_vs_reference"]["peak_rss"]["change_bytes"] == 0
-    assert "quality_regression" in result.markdown_path.read_text(encoding="utf-8")
+    assert winner["heldout_test_vs_reference"]["deadlines"] == [
+        {
+            "deadline_ms": 20.0,
+            "reference_violations": 10,
+            "candidate_violations": 10,
+            "evaluated_frames": 1000,
+        },
+        {
+            "deadline_ms": 100.0,
+            "reference_violations": 0,
+            "candidate_violations": 0,
+            "evaluated_frames": 1000,
+        },
+    ]
+    markdown = result.markdown_path.read_text(encoding="utf-8")
+    assert "quality_regression" in markdown
+    assert "Pre-TEST model-freeze SHA-256" in markdown
+    assert "Material limitation" in markdown
+    assert "unique TEST frames from run 0" in markdown
+    assert "Sampled peak process RSS" in markdown
 
 
 def test_test_guardrail_failure_cannot_promote_a_runner_up(tmp_path):
@@ -894,6 +913,26 @@ def test_report_rejects_test_benchmark_without_frozen_receipt(tmp_path):
     _write_json(config_path, config)
 
     with pytest.raises(CrossingReportError, match="frozen TEST receipt"):
+        _generate(paths)
+
+
+def test_report_rejects_duplicate_deadline_thresholds(tmp_path):
+    paths = _report_fixture(tmp_path)
+    directory = paths["evidence_root"] / "eager_fp32"
+    config_path = directory / "config.json"
+    summary_path = directory / "summary.json"
+    config = json.loads(config_path.read_text())
+    summary = json.loads(summary_path.read_text())
+    config["report_deadlines_ms"] = [20.0, 20.0]
+    first_deadline = copy.deepcopy(summary["deadline"]["thresholds"][0])
+    summary["deadline"]["thresholds"] = [first_deadline, copy.deepcopy(first_deadline)]
+    effective_sha = _canonical_sha(_effective_config(config))
+    config["effective_config_sha256"] = effective_sha
+    summary["run"]["effective_config_sha256"] = effective_sha
+    _write_json(config_path, config)
+    _write_json(summary_path, summary)
+
+    with pytest.raises(CrossingReportError, match="duplicate thresholds"):
         _generate(paths)
 
 

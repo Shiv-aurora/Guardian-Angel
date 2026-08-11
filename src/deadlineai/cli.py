@@ -34,6 +34,7 @@ from deadlineai.crossing.data import (
     write_split_definition,
 )
 from deadlineai.crossing.demo import build_demo_payload, serve_demo
+from deadlineai.crossing.error_analysis import generate_crossing_error_analysis
 from deadlineai.crossing.evaluation import (
     FrozenTestEvaluationConfig,
     run_frozen_test_evaluation,
@@ -310,6 +311,41 @@ def build_parser() -> argparse.ArgumentParser:
     crossing_evaluate.add_argument(
         "--bug-recheck-reason",
         help="explicit justification for a new evaluation after a primary receipt exists",
+    )
+
+    crossing_error_analysis = crossing_subparsers.add_parser(
+        "analyze-errors",
+        help="audit immutable frozen TEST predictions without inference or tuning",
+    )
+    crossing_error_analysis.add_argument(
+        "--frozen-evaluation",
+        type=Path,
+        default=Path("results/crossing/frozen-test"),
+        help="receipt-protected frozen TEST evaluation directory",
+    )
+    crossing_error_analysis.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_error_analysis.add_argument(
+        "--split", type=Path, default=Path("splits/crossing-v1.json")
+    )
+    crossing_error_analysis.add_argument(
+        "--fingerprint",
+        type=Path,
+        default=Path("data/crossing-v1/fingerprint.json"),
+        help="frozen dataset fingerprint JSON authenticated and recomputed during analysis",
+    )
+    crossing_error_analysis.add_argument(
+        "--model-freeze",
+        type=Path,
+        default=Path("models/crossing-v1-baseline.json"),
+        help="tracked pre-TEST model, checkpoint, preprocessing, and threshold freeze",
+    )
+    crossing_error_analysis.add_argument(
+        "--output",
+        type=Path,
+        default=Path("reports/crossing_error_analysis"),
+        help="new atomic report-bundle directory containing report.json and report.md",
     )
 
     crossing_benchmark = crossing_subparsers.add_parser(
@@ -660,8 +696,11 @@ def _print_crossing_payload(payload: dict[str, object], *, json_output: bool) ->
 
 
 def _refuse_existing_crossing_output(path: Path, *, purpose: str) -> None:
-    destination = path.expanduser().resolve()
-    if os.path.lexists(destination):
+    requested = path.expanduser()
+    if os.path.lexists(requested):
+        raise FileExistsError(f"refusing to overwrite {purpose}: {requested}")
+    destination = requested.resolve()
+    if destination != requested and os.path.lexists(destination):
         raise FileExistsError(f"refusing to overwrite {purpose}: {destination}")
 
 
@@ -953,6 +992,38 @@ def _run_crossing_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_crossing_error_analysis(args: argparse.Namespace) -> int:
+    output = args.output.expanduser()
+    _refuse_existing_crossing_output(output, purpose="crossing error-analysis bundle")
+    result = generate_crossing_error_analysis(
+        frozen_evaluation=args.frozen_evaluation,
+        manifest=args.manifest,
+        split=args.split,
+        fingerprint=args.fingerprint,
+        model_freeze=args.model_freeze,
+        output_directory=output,
+    )
+    confusion = result.report["counts"]["confusion_matrix"]
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "evaluation_split": "test",
+                "evaluated_frames": result.report["identity"]["evaluated_frames"],
+                "false_positives": confusion["false_positive"],
+                "false_negatives": confusion["false_negative"],
+                "demo_sequence_id": result.report["demo_recommendation"]["sequence_id"],
+                "json_output": str(result.json_path),
+                "markdown_output": str(result.markdown_path),
+                "inference_performed": False,
+                "threshold_tuning_performed": False,
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def _run_crossing_command(args: argparse.Namespace) -> int:
     json_output = bool(getattr(args, "json", False))
     try:
@@ -1019,6 +1090,8 @@ def _run_crossing_command(args: argparse.Namespace) -> int:
             return _run_crossing_train(args)
         if args.crossing_command == "evaluate":
             return _run_crossing_evaluate(args)
+        if args.crossing_command == "analyze-errors":
+            return _run_crossing_error_analysis(args)
         if args.crossing_command == "benchmark":
             return _run_crossing_benchmark(args)
         if args.crossing_command == "build-artifact":

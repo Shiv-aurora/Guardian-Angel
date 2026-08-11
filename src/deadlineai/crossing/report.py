@@ -1019,6 +1019,8 @@ def _validate_benchmark_evidence(
         _number(value, f"{experiment} configured deadline")
         for value in _sequence(config.get("report_deadlines_ms"), f"{experiment} report deadlines")
     ]
+    if len(set(configured_deadlines)) != len(configured_deadlines):
+        raise CrossingReportError(f"{experiment} report deadlines contain duplicate thresholds")
     _equal(
         [row["deadline_ms"] for row in deadline_rows],
         configured_deadlines,
@@ -1832,6 +1834,25 @@ def _performance_comparison(
     candidate_size = _integer(
         candidate_performance.get("model_size_bytes"), "candidate model size", minimum=1
     )
+    reference_deadlines = {
+        _number(row.get("deadline_ms"), "reference deadline"): row
+        for row in _sequence(reference.get("deadlines"), "reference deadlines")
+    }
+    candidate_deadlines = {
+        _number(row.get("deadline_ms"), "candidate deadline"): row
+        for row in _sequence(candidate.get("deadlines"), "candidate deadlines")
+    }
+    _equal(
+        sorted(candidate_deadlines),
+        sorted(reference_deadlines),
+        "winner/reference deadline thresholds",
+    )
+    for deadline_ms in reference_deadlines:
+        _equal(
+            candidate_deadlines[deadline_ms].get("evaluated_frames"),
+            reference_deadlines[deadline_ms].get("evaluated_frames"),
+            f"winner/reference evaluated frames at {deadline_ms} ms",
+        )
     return {
         "timing_scope": "decoded_rgb_to_decision",
         "p50": latency_claim("p50_ms"),
@@ -1855,11 +1876,21 @@ def _performance_comparison(
             "change_bytes": candidate_size - reference_size,
             "change_percent": (candidate_size - reference_size) / reference_size * 100.0,
         },
+        "deadlines": [
+            {
+                "deadline_ms": deadline_ms,
+                "reference_violations": reference_deadlines[deadline_ms]["violations"],
+                "candidate_violations": candidate_deadlines[deadline_ms]["violations"],
+                "evaluated_frames": reference_deadlines[deadline_ms]["evaluated_frames"],
+            }
+            for deadline_ms in sorted(reference_deadlines)
+        ],
     }
 
 
 def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_path: Path) -> str:
     identity = report["identity"]
+    source_evidence = _mapping(report.get("source_evidence"), "report source evidence")
     selection = report["selection"]
     validation_candidates = {
         candidate["key"]: candidate for candidate in report["validation_candidates"]
@@ -1880,6 +1911,7 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         f"- Checkpoint SHA-256: `{identity['checkpoint_sha256']}`",
         f"- Model-state SHA-256: `{identity['model_state_sha256']}`",
         f"- Preprocessing SHA-256: `{identity['preprocessing_config_sha256']}`",
+        f"- Pre-TEST model-freeze SHA-256: `{source_evidence['model_freeze_sha256']}`",
         "- Frozen TEST receipt identity: "
         f"`{identity['frozen_test_evaluation_receipt_identity_sha256']}`",
         f"- Frozen threshold: `{_fmt(identity['alert_threshold'])}`",
@@ -1887,14 +1919,18 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
     ]
     dataset = _mapping(report.get("dataset"), "report dataset")
     by_split = _mapping(dataset.get("by_split"), "report dataset.by_split")
+    decoded_dimensions = dataset.get("decoded_dimensions")
+    dimension_text = "documented source dimensions"
+    if isinstance(decoded_dimensions, list) and len(decoded_dimensions) == 1:
+        dimension = _mapping(decoded_dimensions[0], "report dataset decoded dimension")
+        dimension_text = f"{dimension.get('width')}x{dimension.get('height')}"
     lines.extend(
         [
             "",
             "## Dataset",
             "",
             f"Verified source: {dataset['sequences']} sequences, {dataset['frames']} frames, "
-            f"{dataset['crossing_events']} contiguous crossing events, stored at "
-            f"{dataset.get('decoded_dimensions', 'documented source dimensions')}. "
+            f"{dataset['crossing_events']} contiguous crossing events, stored at {dimension_text}. "
             "Splits are sequence-level and TEST was not used for selection.",
             "",
             "| Split | Sequences | Frames | Positive frames | Negative frames | Events |",
@@ -1943,7 +1979,7 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             f"selected epoch {training.get('selected_epoch')} in "
             f"{_fmt(training.get('elapsed_seconds'))} seconds",
             f"- Frozen threshold: {_fmt(decision['alert_threshold'])}, selected on VALIDATION "
-            f"by `{decision['threshold_source']}`",
+            f"by `{training.get('threshold_selection', decision['threshold_source'])}`",
             "- Every reported inference measurement is CPU-only; MPS training time is not an "
             "inference result.",
         ]
@@ -2003,6 +2039,20 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             f"{_fmt(frame.get('crossing_recall'))} | {_fmt(frame.get('f1'))} | "
             f"{events['detected_events']}/{events['distinct_events']} |"
         )
+    adverse = _mapping(categories.get("adverse_weather"), "held-out adverse-weather quality")
+    adverse_frame = _mapping(adverse.get("frame"), "held-out adverse-weather frame quality")
+    adverse_events = _mapping(adverse.get("events"), "held-out adverse-weather event quality")
+    lines.extend(
+        [
+            "",
+            "**Material limitation:** adverse-weather crossing recall is "
+            f"{_fmt(adverse_frame['crossing_recall'])} "
+            f"({_mapping(adverse_frame['confusion_matrix'], 'adverse confusion')['true_positive']}/"
+            f"{adverse_frame['positive_labels']} positive frames), with "
+            f"{adverse_events['detected_events']}/{adverse_events['distinct_events']} events "
+            "detected. Passing the frozen guardrails is not a production-safety claim.",
+        ]
+    )
     lines.extend(
         [
             "",
@@ -2111,6 +2161,13 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "These implementations were predeclared in candidate metadata. TEST values confirm "
             "or reject the already-frozen choice; they never select a replacement.",
             "",
+            f"Quality uses {test_confirmation['candidates'][0]['quality']['evaluated_frames']} "
+            "unique TEST frames from run 0. Latency and deadline statistics use "
+            f"{test_confirmation['candidates'][0]['deadlines'][0]['evaluated_frames']} "
+            "measurements across complete repeated runs. Canonical timing starts with decoded RGB "
+            "and includes preprocessing, synchronous inference, and the decision; JPEG I/O/decode, "
+            "runtime startup/conversion, and warmup are excluded.",
+            "",
             "The eager benchmark's confusion and event counts match the earlier frozen TEST "
             "evaluation exactly. Its AUPRC differs by "
             f"`{_fmt(report['frozen_evaluation_consistency']['auprc_absolute_difference'])}` "
@@ -2145,6 +2202,10 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             f"{_fmt(performance['relative_p95_gain_percent'])}% |"
         )
     status = "PASSED" if test_confirmation["frozen_candidate_guardrails_passed"] else "FAILED"
+    rss_change = report["winner"]["heldout_test_vs_reference"]["peak_rss"]["change_percent"]
+    rss_direction = (
+        "unchanged" if rss_change == 0.0 else "increased" if rss_change > 0.0 else "decreased"
+    )
     lines.extend(
         [
             "",
@@ -2153,15 +2214,25 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "",
             "Held-out decoded-RGB-to-decision gain: "
             f"**{_fmt(report['winner']['heldout_test_vs_reference']['p95']['speedup'])}x "
-            "lower p95 latency** "
+            "p95 speedup / "
             f"({_fmt(report['winner']['heldout_test_vs_reference']['p95']['reduction_percent'])}% "
-            "reduction) and "
+            "lower p95) and "
             f"{_fmt(report['winner']['heldout_test_vs_reference']['throughput']['speedup'])}x "
             "pipeline throughput.",
             "",
-            "Peak process RSS changed by "
-            f"{_fmt(report['winner']['heldout_test_vs_reference']['peak_rss']['change_percent'])}% "
-            "for the winner versus eager; this report does not claim a memory reduction.",
+            f"Sampled peak process RSS was {rss_direction}"
+            + (f" by {_fmt(abs(rss_change))}%" if rss_change != 0.0 else "")
+            + " for the winner "
+            "versus eager; this report does not claim a memory reduction or an exact allocator "
+            "high-water mark.",
+            "",
+            "TEST deadline violations (eager -> winner): "
+            + ", ".join(
+                f"{_fmt(row['deadline_ms'])} ms {row['reference_violations']} -> "
+                f"{row['candidate_violations']}"
+                for row in report["winner"]["heldout_test_vs_reference"]["deadlines"]
+            )
+            + ".",
         ]
     )
     final = report["plot_data"]["final_confusion_matrix"]

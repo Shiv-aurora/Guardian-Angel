@@ -2,7 +2,7 @@
 schema_version = 1
 
 [experiment]
-name = "baseline"
+name = "eager_fp32"
 task = "present-frame-crossing-classification"
 optimization_stage = 0
 

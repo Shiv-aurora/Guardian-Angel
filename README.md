@@ -55,6 +55,7 @@ src/deadlineai/crossing/
 ├── benchmark.py           raw synchronous latency and deadline evidence
 ├── metrics.py             frame, event, and weather quality metrics
 ├── report.py              identity checks, guardrails, ranking, and evidence-only plots
+├── error_analysis.py      evidence-only confidence, concentration, and shortcut diagnostics
 └── demo.py                read-only aligned evidence replay
 ```
 
@@ -129,11 +130,12 @@ pretend that the base environment silently provides it. A missing optional runti
 targeted error rather than falling back to a different backend.
 
 The verified compatibility setup for the current ExecuTorch work is an isolated environment with
-PyTorch 2.12, torchvision 0.27, ExecuTorch 1.3, and ExecuTorch's bundled `flatc` on `PATH`. Real
-checkpoint FP32 and PT2E INT8 XNNPACK smoke tests both passed there. Loading ExecuTorch 1.3
-in the main PyTorch 2.13 environment instead failed with a `libc10` ABI symbol error, so the
-isolation requirement is explicit. These are compatibility-smoke facts, not latency results,
-delegation proof, or a claim that either runtime is the selected candidate.
+PyTorch 2.12.0, torchvision 0.27.0, ExecuTorch 1.3.1, and ExecuTorch's bundled `flatc` on `PATH`.
+Real checkpoint FP32 and PT2E INT8 XNNPACK smoke tests both passed there. Loading ExecuTorch 1.3.1
+in the main PyTorch 2.13.0 environment instead failed with a `libc10` ABI symbol error, so the
+isolation requirement is explicit. Those smoke checks alone are not performance evidence; the
+selected runtime's delegated artifact identity, verified thread controls, raw timings, quality,
+and environment are bound separately in the canonical report.
 
 ## Prepare and freeze `crossing-v1`
 
@@ -239,8 +241,8 @@ written into candidate metadata before canonical TEST benchmark evidence is acce
 
 ## One-time frozen TEST quality
 
-After the model, preprocessing, checkpoint, and validation-selected threshold are frozen, perform
-the held-out quality evaluation once:
+The one-time held-out quality evaluation was recorded with this provenance invocation after the
+model, preprocessing, checkpoint, and validation-selected threshold were frozen:
 
 ```bash
 deadlineai crossing evaluate \
@@ -252,7 +254,8 @@ deadlineai crossing evaluate \
   --device cpu
 ```
 
-The evaluator reserves a receipt keyed by checkpoint, dataset, and split before the first TEST
+Do not rerun this primary evaluation. The evaluator reserves a receipt keyed by checkpoint,
+dataset, and split before the first TEST
 model inference and quality scoring. The earlier model-free full-JPEG integrity decode is source
 validation, not model evaluation. A second primary evaluation is refused. A recheck is permitted
 only for a documented bug, uses a new destination and receipt, and must not become an undeclared
@@ -276,7 +279,7 @@ deadlineai crossing benchmark \
   --checkpoint results/crossing/training-final/best.pt \
   --output results/crossing/test/eager_fp32 \
   --evaluation-split test \
-  --frozen-test-receipt splits/.deadlineai-evaluation-receipts/REPLACE_WITH_RECEIPT_SHA256.json \
+  --frozen-test-receipt splits/.deadlineai-evaluation-receipts/525ae7f6d2a1cee017b2b028f55e0c7c07fe076a177c056a945bfca09c77f4e0.json \
   --backend torch-cpu \
   --device cpu \
   --execution-mode eager \
@@ -287,14 +290,14 @@ deadlineai crossing benchmark \
   --deadline-ms 20 \
   --report-deadlines-ms 5 10 20 30 50 100 \
   --seed 0 \
-  --experiment baseline \
+  --experiment eager_fp32 \
   --optimization-stage 0
 ```
 
-Replace `REPLACE_WITH_RECEIPT_SHA256` with the exact split-anchored receipt identity printed by the completed
-`crossing evaluate` command. TEST benchmarking refuses a missing, incomplete, mismatched, or
-quality-gate-failing receipt before decoding a TEST frame. Store every other predeclared TEST
-candidate under `results/crossing/test/<candidate-key>` using that same receipt identity.
+The split-anchored receipt above is the completed, passing receipt from the one-time frozen quality
+evaluation. TEST benchmarking refuses a missing, incomplete, mismatched, or quality-gate-failing
+receipt before decoding a TEST frame. Only the predeclared eager reference and frozen validation
+winner were benchmarked on TEST with this receipt.
 
 Run each thread/runtime configuration in a fresh process. Evidence destinations cannot already
 exist. Model loading, conversion, and warmup are outside frame timing. Canonical
@@ -338,11 +341,28 @@ reports/CROSSING_MODEL_ARM_OPTIMIZATION.md
 reports/crossing_model_arm_optimization_plots/*.svg
 ```
 
-No crossing latency or winner is hardcoded in this README. Those fields remain intentionally
-unpopulated until the complete canonical evidence set passes the protocol.
+The complete canonical evidence set now passes the protocol. The authoritative
+[machine-readable report](reports/crossing_model_arm_optimization.json) and
+[review report](reports/CROSSING_MODEL_ARM_OPTIMIZATION.md) identify the frozen local winner as
+ExecuTorch/XNNPACK FP32 with two getter-verified runtime threads. This is a measured stack
+comparison—one-thread PyTorch 2.13.0 eager versus two-thread ExecuTorch 1.3.1/PyTorch 2.12.0—not
+an isolated claim that changing only the runtime caused the whole gain. On held-out TEST it reduced
+decoded-RGB-to-decision p95 from 11.6504 ms to 2.2399 ms (5.201×) while preserving every discrete
+decision and all event counts across 24,759 unique frames. Latency uses 74,277 measurements (three
+complete runs); JPEG decode, model/runtime startup, conversion, and warmup are excluded. Derived
+pipeline throughput is 90.870→481.071 FPS, while separately observed wall throughput is
+86.289→389.293 FPS (4.512×). Peak process RSS is sampled rather than an allocator high-water mark
+and increased by 12.01%, so DeadlineAI makes no memory-reduction claim. At the primary experimental
+20 ms budget, violations changed from 1/74,277 to 0/74,277; this is not an automotive requirement.
+Adverse-weather recall remains only 0.323889 (583/1,800 frames; 5/6 events), versus 0.920824 in the
+standard subset. Thermal probes failed and CPU frequency was uncontrolled. These values are
+generated and verified from the bound raw evidence; the report, not this prose summary, is
+authoritative.
 
-Once candidate metadata explicitly freezes the VALIDATION-derived winner and the predeclared TEST
-set is complete, generate the authoritative report with explicit evidence paths:
+The authoritative report was generated from the already-frozen metadata and completed evidence
+with the recorded provenance invocation below. Its destinations are now occupied and immutable;
+do not rerun this exact command. For an independent reproduction, change all three output paths to
+new destinations instead of replacing the tracked report:
 
 ```bash
 deadlineai crossing report \
@@ -377,14 +397,14 @@ screens are rejected.
 The local replay is likewise evidence-only: it aligns the same held-out sequence between a
 baseline and selected candidate and serves recorded source frames, probabilities, decisions,
 stage timings, and deadline status. It performs no live inference. Submission demo assets remain
-explicit placeholders until final evidence exists:
+derived from the frozen evidence:
 
 | Demo input/artifact | Population rule |
 |---|---|
 | Baseline evidence directory | canonical Stage-0 run only |
-| Optimized evidence directory | report-selected valid candidate only |
-| Held-out sequence | declared TEST sequence; never TRAIN/validation |
-| Deadline toggle | recorded deadline thresholds only |
+| Optimized evidence directory | `executorch_xnnpack_fp32_t2`, the validation-selected winner |
+| Held-out sequence | `b705cb3a-ebac-465b-a809-30e2317cadd7-0`, a declared TEST sequence |
+| Deadline toggle | recorded 10 ms secondary experimental budget |
 | Screenshot/video | capture from the verified replay; do not mock values |
 
 Serve that replay locally after the report has confirmed the frozen candidate:
@@ -394,16 +414,38 @@ deadlineai crossing demo \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --baseline-evidence results/crossing/test/eager_fp32 \
-  --optimized-evidence results/crossing/test/REPLACE_WITH_FROZEN_CANDIDATE_KEY \
-  --sequence-id REPLACE_WITH_HELD_OUT_TEST_SEQUENCE_ID \
-  --deadline-ms 20 \
+  --optimized-evidence results/crossing/test/executorch_xnnpack_fp32_t2 \
+  --sequence-id b705cb3a-ebac-465b-a809-30e2317cadd7-0 \
+  --deadline-ms 10 \
   --port 8000
 ```
 
 The demo binds only to `127.0.0.1`, validates aligned receipt-gated TEST evidence with canonical
 `decoded_rgb_to_decision` timings, and performs no live inference. Add `--no-open` when a browser
-must not be launched. Placeholder values above must be replaced with identities already present
-in the frozen report and split; they are not fabricated examples.
+must not be launched. The post-freeze illustrative 900-frame replay has one boundary-adjacent false
+alert, detects its single crossing event with zero-frame delay, and records 900/900 eager versus
+0/900 optimized
+violations at 10 ms. Ten milliseconds is a secondary experimental budget, not an automotive safety
+requirement; both implementations meet 20 ms throughout this particular replay.
+
+The tracked evidence-only diagnostic bundle was generated without running inference or changing
+the frozen model, threshold, candidate, or TEST receipt. The command below records that provenance;
+after the bundle is present, use a new `--output` directory for an independent reproduction:
+
+```bash
+deadlineai crossing analyze-errors \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --fingerprint data/crossing-v1/fingerprint.json \
+  --model-freeze models/crossing-v1-baseline.json \
+  --frozen-evaluation results/crossing/frozen-test \
+  --output reports/crossing_error_analysis
+```
+
+The create-once output bundle contains `report.json` and `report.md`. That analysis is
+observational. It reports confidence distributions and sequence-level error concentration, but it
+neither relabels the source nor uses TEST findings to tune the already-frozen model. In particular,
+low adverse-weather recall remains an explicit limitation rather than a post-hoc selection input.
 
 ## Arm relevance without marketing shortcuts
 
