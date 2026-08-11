@@ -697,8 +697,8 @@ def test_crossing_report_and_demo_defaults_are_canonical_and_strict(tmp_path, ca
     assert report.training_summary.as_posix().endswith("training-final/training_summary.json")
     assert report.training_config.as_posix().endswith("training-final/training_config.json")
     assert report.frozen_evaluation.as_posix() == "results/crossing/frozen-test"
-    assert report.candidate_metadata.as_posix() == "reports/crossing_candidate_metadata.json"
-    assert report.validation_evidence_root.as_posix() == "results/crossing/validation"
+    assert report.candidate_metadata.as_posix() == "configs/crossing_candidates.json"
+    assert report.validation_evidence_root.as_posix() == "results/crossing/validation-final"
     assert report.test_evidence_root.as_posix() == "results/crossing/test"
     assert report.screen_evidence_root is None
     assert report.no_plots is False

@@ -103,20 +103,22 @@ def test_tracked_runtime_winner_is_validation_selected_before_test_timing():
 
     assert metadata["selection_split"] == "validation"
     assert metadata["reference_key"] == "eager_fp32"
-    assert metadata["frozen_candidate_key"] == "executorch_xnnpack_fp32"
+    assert metadata["frozen_candidate_key"] == "executorch_xnnpack_fp32_t2"
     assert metadata["test_candidate_keys"] == [
         "eager_fp32",
-        "executorch_xnnpack_fp32",
+        "executorch_xnnpack_fp32_t2",
     ]
     candidates = {candidate["key"]: candidate for candidate in metadata["candidates"]}
     assert set(candidates) == {
         "eager_fp32",
         "torchscript_fp32",
         "onnxruntime_fp32",
-        "executorch_xnnpack_fp32",
+        "executorch_xnnpack_fp32_t1",
+        "executorch_xnnpack_fp32_t2",
         "onnxruntime_int8",
-        "executorch_xnnpack_int8",
+        "executorch_xnnpack_int8_t2",
     }
-    assert candidates["executorch_xnnpack_fp32"]["optimization_class"] == "arm_relevant"
+    assert candidates["executorch_xnnpack_fp32_t1"]["optimization_class"] == "arm_relevant"
+    assert candidates["executorch_xnnpack_fp32_t2"]["optimization_class"] == "arm_relevant"
     assert all(candidate["portability"] == "portable" for candidate in candidates.values())
     assert all(attempt["ranking_eligible"] is False for attempt in metadata["attempts"])

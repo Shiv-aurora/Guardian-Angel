@@ -3,10 +3,10 @@
   "selection_split": "validation",
   "selection_policy": "quality_guardrails_then_p95_then_p99_then_portability",
   "reference_key": "eager_fp32",
-  "frozen_candidate_key": "executorch_xnnpack_fp32",
+  "frozen_candidate_key": "executorch_xnnpack_fp32_t2",
   "test_candidate_keys": [
     "eager_fp32",
-    "executorch_xnnpack_fp32"
+    "executorch_xnnpack_fp32_t2"
   ],
   "candidates": [
     {
@@ -28,8 +28,14 @@
       "portability": "portable"
     },
     {
-      "key": "executorch_xnnpack_fp32",
-      "label": "ExecuTorch/XNNPACK FP32",
+      "key": "executorch_xnnpack_fp32_t1",
+      "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+      "optimization_class": "arm_relevant",
+      "portability": "portable"
+    },
+    {
+      "key": "executorch_xnnpack_fp32_t2",
+      "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
       "optimization_class": "arm_relevant",
       "portability": "portable"
     },
@@ -40,8 +46,8 @@
       "portability": "portable"
     },
     {
-      "key": "executorch_xnnpack_int8",
-      "label": "ExecuTorch/XNNPACK PT2E INT8",
+      "key": "executorch_xnnpack_int8_t2",
+      "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
       "optimization_class": "arm_relevant",
       "portability": "portable"
     }
@@ -50,16 +56,50 @@
     {
       "key": "eager_t2_screen",
       "status": "completed_rejected_screen",
-      "evidence_directory": "results/crossing/screen/eager-t2",
+      "screen_evidence_directory": "eager-t2",
       "ranking_eligible": false,
-      "reason": "Two intra-op threads regressed p95 and p99 versus the one-thread screen."
+      "reason": "Two PyTorch intra-op threads regressed p95 and p99 versus the one-thread eager screen."
     },
     {
       "key": "eager_t4_screen",
       "status": "completed_rejected_screen",
-      "evidence_directory": "results/crossing/screen/eager-t4",
+      "screen_evidence_directory": "eager-t4",
       "ranking_eligible": false,
-      "reason": "Four intra-op threads severely regressed latency and deadline compliance."
+      "reason": "Four PyTorch intra-op threads severely regressed latency and deadline compliance."
+    },
+    {
+      "key": "executorch_t1_controlled_screen",
+      "status": "completed_promoted_runtime_isolation",
+      "screen_evidence_directory": "executorch-fp32-t1-controlled",
+      "ranking_eligible": false,
+      "reason": "One verified XNNPACK worker isolates the runtime change from thread tuning; it was promoted to a canonical three-run validation measurement."
+    },
+    {
+      "key": "executorch_t2_controlled_screen",
+      "status": "completed_promoted_final_candidate",
+      "screen_evidence_directory": "executorch-fp32-t2-controlled",
+      "ranking_eligible": false,
+      "reason": "Two verified XNNPACK workers had the lowest screen p95 and p99 and were promoted to the canonical Stage 3 validation candidate."
+    },
+    {
+      "key": "executorch_t4_controlled_screen",
+      "status": "completed_rejected_screen",
+      "screen_evidence_directory": "executorch-fp32-t4-controlled",
+      "ranking_eligible": false,
+      "reason": "Four verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers."
+    },
+    {
+      "key": "executorch_t6_controlled_screen",
+      "status": "completed_rejected_screen",
+      "screen_evidence_directory": "executorch-fp32-t6-controlled",
+      "ranking_eligible": false,
+      "reason": "Six verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers."
+    },
+    {
+      "key": "executorch_default_thread_metadata",
+      "status": "invalidated_and_superseded",
+      "ranking_eligible": false,
+      "reason": "The first ExecuTorch evidence recorded os.cpu_count()=10 without querying the runtime pool. It remains preserved for audit but is excluded from all final comparisons and was replaced by explicit reset/getter-verified runs."
     },
     {
       "key": "executorch_main_environment",

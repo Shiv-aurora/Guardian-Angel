@@ -448,13 +448,13 @@ def build_parser() -> argparse.ArgumentParser:
     crossing_report.add_argument(
         "--candidate-metadata",
         type=Path,
-        default=Path("reports/crossing_candidate_metadata.json"),
+        default=Path("configs/crossing_candidates.json"),
         help="explicit candidate classification and frozen-winner metadata JSON",
     )
     crossing_report.add_argument(
         "--validation-evidence-root",
         type=Path,
-        default=Path("results/crossing/validation"),
+        default=Path("results/crossing/validation-final"),
         help="root containing complete VALIDATION benchmark evidence directories",
     )
     crossing_report.add_argument(
@@ -468,7 +468,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help=(
             "optional root of linked one-run VALIDATION screens; reported descriptively and "
-            "never ranked (recommended: results/crossing/screen)"
+            "never ranked (recommended: results/crossing/screen-final)"
         ),
     )
     crossing_report.add_argument(

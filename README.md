@@ -216,7 +216,7 @@ deadlineai crossing benchmark \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --checkpoint results/crossing/training-final/best.pt \
-  --output results/crossing/validation/eager-fp32 \
+  --output results/crossing/validation-final/eager_fp32 \
   --evaluation-split validation \
   --backend torch-cpu \
   --device cpu \
@@ -228,7 +228,7 @@ deadlineai crossing benchmark \
   --deadline-ms 20 \
   --report-deadlines-ms 5 10 20 30 50 100 \
   --seed 0 \
-  --experiment baseline \
+  --experiment eager_fp32 \
   --optimization-stage 0
 ```
 
@@ -351,9 +351,9 @@ deadlineai crossing report \
   --training-summary results/crossing/training-final/training_summary.json \
   --training-config results/crossing/training-final/training_config.json \
   --frozen-evaluation results/crossing/frozen-test \
-  --candidate-metadata reports/crossing_candidate_metadata.json \
-  --screen-evidence-root results/crossing/screen \
-  --validation-evidence-root results/crossing/validation \
+  --candidate-metadata configs/crossing_candidates.json \
+  --screen-evidence-root results/crossing/screen-final \
+  --validation-evidence-root results/crossing/validation-final \
   --test-evidence-root results/crossing/test \
   --json-output reports/crossing_model_arm_optimization.json \
   --markdown-output reports/CROSSING_MODEL_ARM_OPTIMIZATION.md \

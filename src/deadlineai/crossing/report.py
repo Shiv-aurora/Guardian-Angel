@@ -702,6 +702,7 @@ def _effective_config(config: Mapping[str, Any]) -> dict[str, Any]:
         "warmup": config.get("warmup"),
         "runs": config.get("runs"),
         "seed": config.get("seed"),
+        "opencv_threading_control": config.get("opencv_threading_control"),
         "opencv_threads": config.get("opencv_threads"),
         "alert_threshold": config.get("alert_threshold"),
         "model": config.get("model"),
