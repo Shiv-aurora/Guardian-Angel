@@ -801,6 +801,17 @@ def test_compact_candidate_plot_labels_are_deterministic(key, expected):
     assert report_module._compact_candidate_label(key) == expected
 
 
+def test_plot_candidate_label_marks_quality_rejection():
+    assert (
+        report_module._plot_candidate_label({"key": "onnxruntime_int8", "valid": False})
+        == "ORT INT8 — REJECT"
+    )
+    assert (
+        report_module._plot_candidate_label({"key": "executorch_xnnpack_fp32_t2", "valid": True})
+        == "ET/XNNPACK FP32 t2"
+    )
+
+
 def test_test_guardrail_failure_cannot_promote_a_runner_up(tmp_path):
     paths = _report_fixture(tmp_path)
     summary_path = paths["test_evidence_root"] / "fast_valid" / "summary.json"

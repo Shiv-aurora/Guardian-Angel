@@ -1480,6 +1480,13 @@ def _compact_candidate_label(key: str) -> str:
     )
 
 
+def _plot_candidate_label(row: Mapping[str, Any]) -> str:
+    """Compact a candidate identity and make any rejected evidence unmistakable."""
+    label = _compact_candidate_label(str(row["key"]))
+    accepted = row.get("valid", row.get("confirmation_passed"))
+    return f"{label} — REJECT" if accepted is False else label
+
+
 def render_report_plots(
     plot_data: Mapping[str, Any], output_directory: str | Path
 ) -> tuple[Path, ...]:
@@ -1498,7 +1505,7 @@ def render_report_plots(
         }
     ):
         latency = list(plot_data["latency"])
-        labels = [row["label"] for row in latency]
+        labels = [_plot_candidate_label(row) for row in latency]
         positions = list(range(len(labels)))
         figure, axis = plt.subplots()
         axis.bar(
@@ -1527,7 +1534,7 @@ def render_report_plots(
         paths.append(path)
 
         heldout = list(plot_data["heldout_test"])
-        labels = [row["label"] for row in heldout]
+        labels = [_plot_candidate_label(row) for row in heldout]
         positions = list(range(len(labels)))
         figure, axis = plt.subplots()
         axis.bar(
@@ -1579,7 +1586,7 @@ def render_report_plots(
                 title=title,
                 ylabel=ylabel,
                 xticks=list(range(len(rows))),
-                xticklabels=[row["label"] for row in rows],
+                xticklabels=[_plot_candidate_label(row) for row in rows],
             )
             axis.tick_params(axis="x", rotation=20)
             path = output / filename
@@ -1611,7 +1618,7 @@ def render_report_plots(
         paths.append(path)
 
         rows = list(plot_data["weather_recall"])
-        candidate_labels = list(dict.fromkeys(row["label"] for row in rows))
+        candidate_labels = list(dict.fromkeys(_plot_candidate_label(row) for row in rows))
         figure, axis = plt.subplots()
         width = 0.38
         for category_index, category in enumerate(_SOURCE_CATEGORIES):
@@ -1638,13 +1645,13 @@ def render_report_plots(
 
         rows = list(plot_data["deadlines"])
         figure, axis = plt.subplots()
-        for label in dict.fromkeys(row["label"] for row in rows):
-            selected = [row for row in rows if row["label"] == label]
+        for key in dict.fromkeys(row["key"] for row in rows):
+            selected = [row for row in rows if row["key"] == key]
             axis.plot(
                 [row["deadline_ms"] for row in selected],
                 [row["violation_percentage"] for row in selected],
                 marker="o",
-                label=label,
+                label=_plot_candidate_label(selected[0]),
             )
         axis.set(
             title="VALIDATION deadline violations",
