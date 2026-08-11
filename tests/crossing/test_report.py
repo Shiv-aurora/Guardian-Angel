@@ -784,6 +784,21 @@ def test_validation_selects_winner_even_when_test_latency_would_choose_reference
     assert "Material limitation" in markdown
     assert "unique TEST frames from run 0" in markdown
     assert "Sampled peak process RSS" in markdown
+    assert "Pipeline FPS" in markdown
+    assert "not the separately recorded observed wall rate" in markdown
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("eager_fp32", "Eager FP32"),
+        ("torchscript_fp32", "TorchScript FP32"),
+        ("onnxruntime_int8", "ORT INT8"),
+        ("executorch_xnnpack_fp32_t2", "ET/XNNPACK FP32 t2"),
+    ],
+)
+def test_compact_candidate_plot_labels_are_deterministic(key, expected):
+    assert report_module._compact_candidate_label(key) == expected
 
 
 def test_test_guardrail_failure_cannot_promote_a_runner_up(tmp_path):

@@ -1458,7 +1458,26 @@ def _load_pyplot():
 
 def _save_figure(figure: Any, path: Path) -> None:
     figure.tight_layout()
-    figure.savefig(path, format="svg", metadata={"Date": None})
+    figure.savefig(path, format="svg", metadata={"Date": None}, bbox_inches="tight")
+
+
+def _compact_candidate_label(key: str) -> str:
+    """Return a deterministic, plot-sized label without changing evidence identity."""
+    prefixes = (
+        ("executorch_xnnpack_", "ET/XNNPACK "),
+        ("onnxruntime_", "ORT "),
+        ("torchscript_", "TorchScript "),
+        ("eager_", "Eager "),
+    )
+    label = key
+    for prefix, replacement in prefixes:
+        if label.startswith(prefix):
+            label = replacement + label.removeprefix(prefix)
+            break
+    return " ".join(
+        token.upper() if token in {"fp32", "int8"} else token
+        for token in label.replace("_", " ").split()
+    )
 
 
 def render_report_plots(
@@ -1569,21 +1588,23 @@ def render_report_plots(
             paths.append(path)
 
         rows = list(plot_data["quality_latency"])
-        figure, axis = plt.subplots()
+        figure, axis = plt.subplots(figsize=(9.4, 4.8))
         for row in rows:
             marker = "o" if row["valid"] else "x"
-            axis.scatter(row["p95_ms"], row["auprc"], marker=marker, s=60)
-            axis.annotate(
-                row["label"],
-                (row["p95_ms"], row["auprc"]),
-                xytext=(4, 4),
-                textcoords="offset points",
+            status = "PASS" if row["valid"] else "REJECT"
+            axis.scatter(
+                row["p95_ms"],
+                row["auprc"],
+                marker=marker,
+                s=60,
+                label=f"{_compact_candidate_label(row['key'])} — {status}",
             )
         axis.set(
             title="VALIDATION quality-latency trade-off",
             xlabel="decoded RGB to decision p95 (ms)",
             ylabel="AUPRC",
         )
+        axis.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8)
         path = output / "validation_quality_latency.svg"
         _save_figure(figure, path)
         plt.close(figure)
@@ -1638,11 +1659,14 @@ def render_report_plots(
 
         confusion = _mapping(plot_data["final_confusion_matrix"], "final confusion matrix")
         matrix = confusion["matrix"]
-        figure, axis = plt.subplots(figsize=(5.4, 4.8))
+        figure, axis = plt.subplots(figsize=(6.2, 4.8))
         image = axis.imshow(matrix, cmap="Blues")
         labels = confusion["labels"]
         axis.set(
-            title=f"Final TEST confusion matrix: {confusion['source_candidate']}",
+            title=(
+                "Final TEST confusion matrix\n"
+                f"{_compact_candidate_label(confusion['source_candidate'])}"
+            ),
             xlabel="Predicted",
             ylabel="Actual",
             xticks=[0, 1],
@@ -1916,6 +1940,8 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         f"`{identity['frozen_test_evaluation_receipt_identity_sha256']}`",
         f"- Frozen threshold: `{_fmt(identity['alert_threshold'])}`",
         f"- Canonical timing scope: `{identity['timing_scope']}`",
+        "- Pipeline FPS is evaluated frames divided by summed decoded-RGB-to-decision time; "
+        "it is not the separately recorded observed wall rate.",
     ]
     dataset = _mapping(report.get("dataset"), "report dataset")
     by_split = _mapping(dataset.get("by_split"), "report dataset.by_split")
@@ -2091,7 +2117,7 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             f"(`{selection['winner_key']}`). This key was fixed before TEST evidence was accepted.",
             "",
             "| Rank | Candidate | Status | Class | Portability | Threads | p50 ms | p95 ms | "
-            "p99 ms | FPS | Peak RSS bytes | Size bytes | Recall | F1 | Event recall | "
+            "p99 ms | Pipeline FPS | Peak RSS bytes | Size bytes | Recall | F1 | Event recall | "
             "p95 gain vs eager |",
             "|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
@@ -2137,7 +2163,8 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         lines.extend(
             [
                 "| Key | Backend | Mode | Precision | Threads | Runs | Warmup | p50 ms | "
-                "p95 ms | p99 ms | FPS | Size bytes | Recall | Event recall | Status | Reason |",
+                "p95 ms | p99 ms | Pipeline FPS | Size bytes | Recall | Event recall | Status | "
+                "Reason |",
                 "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
             ]
         )
@@ -2177,8 +2204,9 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "frame at a time; tiny FP32 logit differences can perturb rank-based AUPRC while "
             "discrete decisions remain fixed.",
             "",
-            "| Candidate | Role | Confirmation | Threads | p50 ms | p95 ms | p99 ms | FPS | "
-            "Peak RSS bytes | Size bytes | Recall | Event recall | AUPRC | F1 | p95 gain |",
+            "| Candidate | Role | Confirmation | Threads | p50 ms | p95 ms | p99 ms | "
+            "Pipeline FPS | Peak RSS bytes | Size bytes | Recall | Event recall | AUPRC | F1 | "
+            "p95 gain |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
