@@ -329,6 +329,8 @@ def _validate_identity(
         "threshold_source": "frozen_checkpoint_metadata",
         "device": "cpu",
         "precision": "fp32",
+        "bug_recheck": False,
+        "bug_recheck_reason": None,
     }
     mismatches = [
         f"{key}: actual={identity.get(key)!r}, expected={value!r}"

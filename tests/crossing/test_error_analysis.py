@@ -447,6 +447,19 @@ def test_error_analysis_rejects_test_selected_threshold_provenance(tmp_path, mon
         _generate(paths, tmp_path)
 
 
+def test_error_analysis_rejects_identity_that_claims_bug_recheck(tmp_path, monkeypatch):
+    paths = _frozen_evidence(tmp_path, monkeypatch)
+    identity_path = paths["evaluation"] / "identity.json"
+    identity = json.loads(identity_path.read_text(encoding="utf-8"))
+    identity["bug_recheck"] = True
+    identity["bug_recheck_reason"] = "conflicts with primary receipt"
+    identity_path.write_text(json.dumps(identity), encoding="utf-8")
+    _reattest(paths, identity_path)
+
+    with pytest.raises(CrossingErrorAnalysisError, match="frozen evaluation identity mismatch"):
+        _generate(paths, tmp_path)
+
+
 def test_error_analysis_rejects_protected_outputs_and_broken_symlink(tmp_path, monkeypatch):
     paths = _frozen_evidence(tmp_path, monkeypatch)
 
