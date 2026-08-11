@@ -129,6 +129,24 @@ def test_selective_extraction_writes_only_rgb_frames_and_is_idempotent(tmp_path,
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == original_hash
 
 
+def test_selective_extraction_uses_single_pass_xz_streaming(tmp_path, monkeypatch):
+    archive = _write_archive(tmp_path / "fixture.tar.xz")
+    _allow_test_archive(monkeypatch, archive)
+    original_open = prepare_module.tarfile.open
+    observed_modes = []
+
+    def recording_open(*args, **kwargs):
+        observed_modes.append(kwargs.get("mode"))
+        return original_open(*args, **kwargs)
+
+    monkeypatch.setattr(prepare_module.tarfile, "open", recording_open)
+
+    result = extract_rgb_frames(archive, tmp_path / "extracted")
+
+    assert result.archive_frame_count == 7
+    assert observed_modes == ["r|xz"]
+
+
 def test_extraction_refuses_nonmatching_existing_frames_unless_explicitly_overwritten(
     tmp_path, monkeypatch
 ):

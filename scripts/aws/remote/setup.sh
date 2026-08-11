@@ -5,6 +5,7 @@ set -Eeuo pipefail
 readonly REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 readonly ARCHIVE_URL="https://zenodo.org/api/records/18226882/files/DVS_PedX_CARLA_FULL.tar.xz/content"
 readonly ARCHIVE_PATH="$REPO_ROOT/data/source/dvs-pedx/downloads/DVS_PedX_CARLA_FULL.tar.xz"
+readonly ARCHIVE_SIZE_BYTES=9024759492
 readonly MAIN_VENV="/home/ec2-user/.venvs/deadlineai-main"
 readonly ET_VENV="/home/ec2-user/.venvs/deadlineai-executorch"
 readonly SETUP_EVIDENCE="$REPO_ROOT/results/aws/graviton/setup"
@@ -85,13 +86,16 @@ if not Runtime.get().backend_registry.is_available("XnnpackBackend"):
 PY
 
 mkdir -p "$(dirname "$ARCHIVE_PATH")" "$SETUP_EVIDENCE"
-curl --fail --location --retry 5 --retry-all-errors --continue-at - \
-  --output "$ARCHIVE_PATH" "$ARCHIVE_URL"
+if [[ ! -f "$ARCHIVE_PATH" ]] || [[ "$(stat -c %s "$ARCHIVE_PATH")" -ne "$ARCHIVE_SIZE_BYTES" ]]; then
+  curl --fail --location --retry 5 --retry-all-errors --continue-at - \
+    --output "$ARCHIVE_PATH" "$ARCHIVE_URL"
+fi
 
 "$MAIN_VENV/bin/deadlineai" crossing prepare \
   --archive "$ARCHIVE_PATH" \
   --extraction-root data/source/dvs-pedx/full-extracted \
   --output data/crossing-v1 \
+  --overwrite-extracted \
   --json >"$SETUP_EVIDENCE/prepare.json"
 "$MAIN_VENV/bin/deadlineai" crossing validate \
   --manifest data/crossing-v1/manifest.json \

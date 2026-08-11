@@ -6,7 +6,9 @@ import hashlib
 import json
 import os
 import tarfile
+import tempfile
 from collections.abc import Mapping
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, BinaryIO
@@ -160,6 +162,29 @@ def _streams_equal(source: BinaryIO, destination: Path) -> bool:
                 return True
 
 
+def _write_stream_atomically(source: BinaryIO, destination: Path) -> None:
+    """Write one extracted member without exposing a partial destination file."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        dir=destination.parent,
+        prefix=f".{destination.name}.",
+        suffix=".tmp",
+    )
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            while chunk := source.read(1024 * 1024):
+                output.write(chunk)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, destination)
+    except BaseException:
+        with suppress(OSError):
+            os.close(descriptor)
+        temporary.unlink(missing_ok=True)
+        raise
+
+
 def _extract_verified_rgb(
     archive: Path,
     extraction_root: Path,
@@ -169,24 +194,22 @@ def _extract_verified_rgb(
     extraction_root = extraction_root.expanduser().resolve()
     extraction_root.mkdir(parents=True, exist_ok=True)
     resolved_root = extraction_root.resolve()
+    frame_count = 0
     written = 0
     reused = 0
-    with tarfile.open(archive, mode="r:xz") as source:
-        members: list[tarfile.TarInfo] = []
+    # The archive has already passed its exact size and checksum verification.
+    # Streaming mode is essential here: random access causes repeated XZ
+    # decompression and makes extraction grow quadratically with archive size.
+    with tarfile.open(archive, mode="r|xz") as source:
         seen_names: set[tuple[str, ...]] = set()
-        for member in source.getmembers():
+        for member in source:
             parts = _safe_member_parts(member)
             if not _target_frame_member(member, parts):
                 continue
             if parts in seen_names:
                 raise CrossingDataError(f"duplicate RGB archive member: {member.name}")
             seen_names.add(parts)
-            members.append(member)
-        if not members:
-            raise CrossingDataError("official full archive contains no CARLA RGB frames")
-
-        for member in sorted(members, key=lambda item: item.name):
-            parts = PurePosixPath(member.name).parts
+            frame_count += 1
             destination = extraction_root.joinpath(*parts)
             resolved_destination = destination.resolve()
             if not resolved_destination.is_relative_to(resolved_root):
@@ -210,15 +233,13 @@ def _extract_verified_rgb(
                         )
                     reused += 1
                     continue
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                mode = "wb" if overwrite else "xb"
-                with destination.open(mode) as output:
-                    while chunk := extracted.read(1024 * 1024):
-                        output.write(chunk)
+                _write_stream_atomically(extracted, destination)
                 written += 1
+    if frame_count == 0:
+        raise CrossingDataError("official full archive contains no CARLA RGB frames")
     return ExtractionSummary(
         extraction_root / SOURCE_ROOT_NAME,
-        len(members),
+        frame_count,
         written,
         reused,
     )
