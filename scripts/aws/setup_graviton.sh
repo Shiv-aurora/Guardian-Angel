@@ -59,10 +59,16 @@ bootstrap="$(cat <<EOF
 set -Eeuo pipefail
 dnf install -y awscli-2 git tar gzip xz
 dnf install -y perf || true
-if dnf list --available python3.13 >/dev/null 2>&1; then
+if command -v python3.13 >/dev/null 2>&1; then
+  :
+elif dnf list --available python3.13 >/dev/null 2>&1; then
   dnf install -y python3.13
+elif command -v python3.12 >/dev/null 2>&1; then
+  :
 elif dnf list --available python3.12 >/dev/null 2>&1; then
   dnf install -y python3.12
+elif command -v python3.11 >/dev/null 2>&1; then
+  :
 elif dnf list --available python3.11 >/dev/null 2>&1; then
   dnf install -y python3.11
 else

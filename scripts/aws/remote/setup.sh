@@ -59,7 +59,9 @@ rm -rf "$MAIN_VENV" "$ET_VENV"
   psutil==7.2.2 \
   flatbuffers==25.12.19 \
   packaging \
-  pyyaml
+  pyyaml \
+  ruamel.yaml==0.19.1 \
+  tabulate==0.10.0
 "$ET_VENV/bin/python" -m pip install --no-deps --only-binary=:all: executorch==1.3.1
 "$ET_VENV/bin/python" -m pip install --no-deps -e .
 if [[ ! -x "$ET_VENV/bin/flatc" ]]; then
@@ -74,11 +76,11 @@ if torch.version.cuda is not None or torch.cuda.is_available():
 PY
 "$ET_VENV/bin/python" - <<'PY'
 import torch
-from executorch.runtime import backend_registry
+from executorch.runtime import Runtime
 
 if torch.version.cuda is not None or torch.cuda.is_available():
     raise SystemExit("ERROR: ExecuTorch environment is not a CPU-only PyTorch build")
-if not backend_registry.is_available("XnnpackBackend"):
+if not Runtime.get().backend_registry.is_available("XnnpackBackend"):
     raise SystemExit("ERROR: ExecuTorch XnnpackBackend is unavailable")
 PY
 
