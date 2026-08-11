@@ -286,6 +286,11 @@ def _benchmark_evidence(
             },
             "throughput_fps": 1000.0 / p95_ms,
         },
+        "memory": {
+            "peak_process_rss_bytes": 300_000_000,
+            "post_warmup_rss_bytes": 280_000_000,
+            "peak_rss_delta_from_post_warmup_bytes": 20_000_000,
+        },
         "deadline": {
             **deadline_rows[0],
             "timing_scope": "decoded_rgb_to_decision",
@@ -323,6 +328,7 @@ def _report_fixture(tmp_path: Path):
         "nominal_fps": 30.0,
         "sequences": 8,
         "frames": 800,
+        "crossing_events": 10,
         "by_split": {
             "train": {"sequences": 2, "frames": 400},
             "validation": {"sequences": 2, "frames": 200},
@@ -369,6 +375,39 @@ def _report_fixture(tmp_path: Path):
         "best_alert_threshold": 0.5,
         "checkpoint_sha256": checkpoint_sha,
     }
+    model_freeze = {
+        "schema_version": 1,
+        "status": "frozen_before_held_out_test_model_scoring",
+        "task": "present_frame_binary_pedestrian_crossing_classification",
+        "states": ["CLEAR", "CROSSING_ALERT"],
+        "dataset": {
+            "identifier": dataset["dataset_identifier"],
+            "fingerprint_sha256": dataset["digest"],
+            "split_sha256": dataset["split_sha256"],
+            "test_used_for_selection": False,
+        },
+        "model": {
+            **model,
+            "parameters": 1_518_881,
+            "precision": "fp32",
+        },
+        "preprocessing": preprocessing,
+        "training": {
+            "device": "mps",
+            "epochs_requested": 8,
+            "epochs_completed": 5,
+            "selected_epoch": 2,
+            "elapsed_seconds": 535.0,
+        },
+        "decision": {
+            "alert_threshold": 0.5,
+            "threshold_source": "validation_only",
+        },
+        "checkpoint": {"sha256": checkpoint_sha, "size_bytes": 2_000_000},
+        "validation_quality": _quality(),
+        "validation_majority_baseline": {"accuracy": 0.5, "crossing_recall": 0.0},
+        "held_out_test_protocol": {"runtime_or_model_selection_from_test": False},
+    }
     reference_quality = _quality(quality_gate=True)
     evaluation_identity = {
         "schema_version": 1,
@@ -396,6 +435,7 @@ def _report_fixture(tmp_path: Path):
         "training_summary": _write_json(
             tmp_path / "training" / "training_summary.json", training_summary
         ),
+        "model_freeze": _write_json(tmp_path / "model-freeze.json", model_freeze),
         "frozen_evaluation": tmp_path / "evaluation",
         "candidate_metadata": tmp_path / "attempts.json",
         "output_json": tmp_path / "reports" / "report.json",
@@ -561,6 +601,7 @@ def _generate(paths: dict[str, Path], *, screen_evidence_root: Path | None = Non
         dataset_fingerprint=paths["dataset_fingerprint"],
         training_summary=paths["training_summary"],
         training_config=paths["training_config"],
+        model_freeze=paths["model_freeze"],
         frozen_evaluation=paths["frozen_evaluation"],
         candidate_metadata=paths["candidate_metadata"],
         evidence_root=paths["evidence_root"],
@@ -710,6 +751,20 @@ def test_validation_selects_winner_even_when_test_latency_would_choose_reference
     result = _generate(paths)
 
     assert result.report["selection"]["winner_key"] == "fast_valid"
+    candidates = {row["key"]: row for row in result.report["validation_candidates"]}
+    assert candidates["fast_valid"]["performance"]["p50_ms"] == 3.5
+    assert candidates["fast_valid"]["performance"]["peak_rss_bytes"] == 300_000_000
+    assert candidates["fast_valid"]["performance"]["relative_p95_gain_percent"] == 50.0
+    winner = result.report["winner"]
+    assert winner["validation_vs_reference"]["p95"] == {
+        "reference_ms": 10.0,
+        "candidate_ms": 5.0,
+        "speedup": 2.0,
+        "reduction_percent": 50.0,
+    }
+    assert winner["heldout_test_vs_reference"]["p95"]["candidate_ms"] == 50.0
+    assert winner["heldout_test_vs_reference"]["peak_rss"]["change_bytes"] == 0
+    assert "quality_regression" in result.markdown_path.read_text(encoding="utf-8")
 
 
 def test_test_guardrail_failure_cannot_promote_a_runner_up(tmp_path):

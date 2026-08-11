@@ -350,6 +350,7 @@ deadlineai crossing report \
   --dataset-fingerprint data/crossing-v1/fingerprint.json \
   --training-summary results/crossing/training-final/training_summary.json \
   --training-config results/crossing/training-final/training_config.json \
+  --model-freeze models/crossing-v1-baseline.json \
   --frozen-evaluation results/crossing/frozen-test \
   --candidate-metadata configs/crossing_candidates.json \
   --screen-evidence-root results/crossing/screen-final \

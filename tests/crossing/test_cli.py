@@ -696,6 +696,7 @@ def test_crossing_report_and_demo_defaults_are_canonical_and_strict(tmp_path, ca
     assert report.dataset_fingerprint.as_posix() == "data/crossing-v1/fingerprint.json"
     assert report.training_summary.as_posix().endswith("training-final/training_summary.json")
     assert report.training_config.as_posix().endswith("training-final/training_config.json")
+    assert report.model_freeze.as_posix() == "models/crossing-v1-baseline.json"
     assert report.frozen_evaluation.as_posix() == "results/crossing/frozen-test"
     assert report.candidate_metadata.as_posix() == "configs/crossing_candidates.json"
     assert report.validation_evidence_root.as_posix() == "results/crossing/validation-final"

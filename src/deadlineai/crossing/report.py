@@ -691,6 +691,64 @@ def _validate_training_and_evaluation(
     }
 
 
+def _validate_model_freeze(
+    freeze: Mapping[str, Any],
+    *,
+    dataset_identity: Mapping[str, Any],
+    model_identity: Mapping[str, Any],
+    training_config: Mapping[str, Any],
+    training_summary: Mapping[str, Any],
+) -> dict[str, Any]:
+    value = dict(freeze)
+    if value.get("schema_version") != 1:
+        raise CrossingReportError("model freeze schema_version must be 1")
+    if value.get("status") != "frozen_before_held_out_test_model_scoring":
+        raise CrossingReportError("model freeze must predate held-out TEST model scoring")
+    dataset = _mapping(value.get("dataset"), "model freeze dataset")
+    _equal(
+        dataset.get("identifier"), dataset_identity["dataset_identifier"], "model freeze dataset"
+    )
+    _equal(
+        dataset.get("fingerprint_sha256"),
+        dataset_identity["dataset_fingerprint_sha256"],
+        "model freeze dataset fingerprint",
+    )
+    _equal(dataset.get("split_sha256"), dataset_identity["split_sha256"], "model freeze split")
+    if dataset.get("test_used_for_selection") is not False:
+        raise CrossingReportError("model freeze must state TEST was not used for selection")
+    model = _mapping(value.get("model"), "model freeze model")
+    training_model = _mapping(training_config.get("model"), "training model")
+    for field in ("architecture", "weights_id", "output_logits", "input_width", "input_height"):
+        _equal(model.get(field), training_model.get(field), f"model freeze {field}")
+    _integer(model.get("parameters"), "model freeze parameter count", minimum=1)
+    _equal(model.get("precision"), "fp32", "model freeze precision")
+    checkpoint = _mapping(value.get("checkpoint"), "model freeze checkpoint")
+    _equal(
+        checkpoint.get("sha256"),
+        model_identity["checkpoint_sha256"],
+        "model freeze checkpoint SHA-256",
+    )
+    _equal(
+        checkpoint.get("sha256"),
+        training_summary.get("checkpoint_sha256"),
+        "training/model-freeze checkpoint SHA-256",
+    )
+    decision = _mapping(value.get("decision"), "model freeze decision")
+    _close(
+        decision.get("alert_threshold"),
+        model_identity["alert_threshold"],
+        "model freeze alert threshold",
+    )
+    if decision.get("threshold_source") != "validation_only":
+        raise CrossingReportError("model freeze threshold_source must be validation_only")
+    heldout_protocol = _mapping(
+        value.get("held_out_test_protocol"), "model freeze held-out TEST protocol"
+    )
+    if heldout_protocol.get("runtime_or_model_selection_from_test") is not False:
+        raise CrossingReportError("model freeze must prohibit TEST-driven runtime/model selection")
+    return value
+
+
 def _effective_config(config: Mapping[str, Any]) -> dict[str, Any]:
     runtime = _mapping(config.get("runtime"), "benchmark config.runtime")
     return {
@@ -908,6 +966,22 @@ def _validate_benchmark_evidence(
     if artifact_size is None:
         artifact_size = config.get("checkpoint_size_bytes")
     model_size_bytes = _integer(artifact_size, f"{experiment} model size", minimum=1)
+    memory = _mapping(summary.get("memory"), f"{experiment} memory")
+    peak_rss_bytes = _integer(
+        memory.get("peak_process_rss_bytes"), f"{experiment} peak RSS", minimum=1
+    )
+    post_warmup_rss_bytes = _integer(
+        memory.get("post_warmup_rss_bytes"), f"{experiment} post-warmup RSS", minimum=1
+    )
+    peak_rss_delta_bytes = _integer(
+        memory.get("peak_rss_delta_from_post_warmup_bytes"),
+        f"{experiment} peak RSS delta",
+    )
+    _equal(
+        peak_rss_bytes - post_warmup_rss_bytes,
+        peak_rss_delta_bytes,
+        f"{experiment} peak RSS delta arithmetic",
+    )
     deadline = _mapping(summary.get("deadline"), f"{experiment} deadline")
     _equal(
         deadline.get("timing_scope"),
@@ -961,6 +1035,9 @@ def _validate_benchmark_evidence(
         "p99_ms": p99_ms,
         "throughput_fps": throughput,
         "model_size_bytes": model_size_bytes,
+        "peak_rss_bytes": peak_rss_bytes,
+        "post_warmup_rss_bytes": post_warmup_rss_bytes,
+        "peak_rss_delta_bytes": peak_rss_delta_bytes,
         "deadlines": deadline_rows,
         "controls": {
             "runs": _integer(run.get("runs"), f"{experiment} runs", minimum=1),
@@ -1652,6 +1729,7 @@ def _candidate_record(
     evidence: Mapping[str, Any],
     definition: Mapping[str, Any],
     reference_quality: Mapping[str, Any],
+    reference_p95_ms: float,
     *,
     limits: GuardrailLimits,
 ) -> dict[str, Any]:
@@ -1667,10 +1745,17 @@ def _candidate_record(
         "valid": guardrails["passed"],
         "guardrails": guardrails,
         "performance": {
+            "p50_ms": evidence["p50_ms"],
             "p95_ms": evidence["p95_ms"],
             "p99_ms": evidence["p99_ms"],
             "throughput_fps": evidence["throughput_fps"],
+            "peak_rss_bytes": evidence["peak_rss_bytes"],
+            "post_warmup_rss_bytes": evidence["post_warmup_rss_bytes"],
+            "peak_rss_delta_bytes": evidence["peak_rss_delta_bytes"],
             "model_size_bytes": evidence["model_size_bytes"],
+            "relative_p95_gain_percent": (
+                (reference_p95_ms - evidence["p95_ms"]) / reference_p95_ms * 100.0
+            ),
         },
         "quality": _quality_snapshot(evidence["quality"]),
         "deadlines": evidence["deadlines"],
@@ -1715,6 +1800,64 @@ def _benchmark_evidence_inventory(
     }
 
 
+def _performance_comparison(
+    reference: Mapping[str, Any], candidate: Mapping[str, Any]
+) -> dict[str, Any]:
+    reference_performance = _mapping(reference.get("performance"), "reference performance")
+    candidate_performance = _mapping(candidate.get("performance"), "candidate performance")
+
+    def latency_claim(metric: str) -> dict[str, float]:
+        reference_ms = _number(reference_performance.get(metric), f"reference {metric}")
+        candidate_ms = _number(candidate_performance.get(metric), f"candidate {metric}")
+        if reference_ms <= 0.0 or candidate_ms <= 0.0:
+            raise CrossingReportError("winner latency claims require positive measurements")
+        return {
+            "reference_ms": reference_ms,
+            "candidate_ms": candidate_ms,
+            "speedup": reference_ms / candidate_ms,
+            "reduction_percent": (reference_ms - candidate_ms) / reference_ms * 100.0,
+        }
+
+    reference_fps = _number(reference_performance.get("throughput_fps"), "reference FPS")
+    candidate_fps = _number(candidate_performance.get("throughput_fps"), "candidate FPS")
+    reference_rss = _integer(
+        reference_performance.get("peak_rss_bytes"), "reference peak RSS", minimum=1
+    )
+    candidate_rss = _integer(
+        candidate_performance.get("peak_rss_bytes"), "candidate peak RSS", minimum=1
+    )
+    reference_size = _integer(
+        reference_performance.get("model_size_bytes"), "reference model size", minimum=1
+    )
+    candidate_size = _integer(
+        candidate_performance.get("model_size_bytes"), "candidate model size", minimum=1
+    )
+    return {
+        "timing_scope": "decoded_rgb_to_decision",
+        "p50": latency_claim("p50_ms"),
+        "p95": latency_claim("p95_ms"),
+        "p99": latency_claim("p99_ms"),
+        "throughput": {
+            "reference_fps": reference_fps,
+            "candidate_fps": candidate_fps,
+            "speedup": candidate_fps / reference_fps,
+            "increase_percent": (candidate_fps - reference_fps) / reference_fps * 100.0,
+        },
+        "peak_rss": {
+            "reference_bytes": reference_rss,
+            "candidate_bytes": candidate_rss,
+            "change_bytes": candidate_rss - reference_rss,
+            "change_percent": (candidate_rss - reference_rss) / reference_rss * 100.0,
+        },
+        "artifact_size": {
+            "reference_bytes": reference_size,
+            "candidate_bytes": candidate_size,
+            "change_bytes": candidate_size - reference_size,
+            "change_percent": (candidate_size - reference_size) / reference_size * 100.0,
+        },
+    }
+
+
 def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_path: Path) -> str:
     identity = report["identity"]
     selection = report["selection"]
@@ -1741,16 +1884,138 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         f"`{identity['frozen_test_evaluation_receipt_identity_sha256']}`",
         f"- Frozen threshold: `{_fmt(identity['alert_threshold'])}`",
         f"- Canonical timing scope: `{identity['timing_scope']}`",
-        "",
-        "## Benchmark evidence integrity",
-        "",
-        "Every accepted benchmark evidence directory is content-bound by SHA-256. The report "
-        "JSON contains each required file's digest and byte size; the digest below combines that "
-        "canonical per-file inventory.",
-        "",
-        "| Split | Candidate | Directory | Evidence-set SHA-256 |",
-        "|---|---|---|---|",
     ]
+    dataset = _mapping(report.get("dataset"), "report dataset")
+    by_split = _mapping(dataset.get("by_split"), "report dataset.by_split")
+    lines.extend(
+        [
+            "",
+            "## Dataset",
+            "",
+            f"Verified source: {dataset['sequences']} sequences, {dataset['frames']} frames, "
+            f"{dataset['crossing_events']} contiguous crossing events, stored at "
+            f"{dataset.get('decoded_dimensions', 'documented source dimensions')}. "
+            "Splits are sequence-level and TEST was not used for selection.",
+            "",
+            "| Split | Sequences | Frames | Positive frames | Negative frames | Events |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for split in ("train", "validation", "test"):
+        row = _mapping(by_split.get(split), f"report dataset.by_split.{split}")
+        lines.append(
+            f"| {split} | {row['sequences']} | {row['frames']} | "
+            f"{_fmt(row.get('positive_frames'))} | {_fmt(row.get('negative_frames'))} | "
+            f"{_fmt(row.get('crossing_events'))} |"
+        )
+    by_category = dataset.get("by_source_category")
+    if isinstance(by_category, Mapping):
+        lines.extend(
+            [
+                "",
+                "| Source category | Sequences | Frames | Positive frames | Events |",
+                "|---|---:|---:|---:|---:|",
+            ]
+        )
+        for category in _SOURCE_CATEGORIES:
+            row = _mapping(by_category.get(category), f"report dataset.{category}")
+            lines.append(
+                f"| {category} | {row['sequences']} | {row['frames']} | "
+                f"{row['positive_frames']} | {row['crossing_events']} |"
+            )
+
+    model_training = _mapping(report.get("model_training"), "report model training")
+    model = _mapping(model_training.get("model"), "report model")
+    training = _mapping(model_training.get("training"), "report training")
+    decision = _mapping(model_training.get("decision"), "report decision")
+    checkpoint = _mapping(model_training.get("checkpoint"), "report checkpoint")
+    lines.extend(
+        [
+            "",
+            "## Model and training",
+            "",
+            f"- Architecture: `{model['architecture']}` with `{model['weights_id']}` and "
+            f"{model['parameters']} parameters",
+            f"- Input: {model['input_width']}x{model['input_height']}, one binary logit, "
+            f"checkpoint size {checkpoint.get('size_bytes')} bytes",
+            f"- Training: `{training.get('device')}` only, "
+            f"{training.get('epochs_completed')}/{training.get('epochs_requested')} epochs; "
+            f"selected epoch {training.get('selected_epoch')} in "
+            f"{_fmt(training.get('elapsed_seconds'))} seconds",
+            f"- Frozen threshold: {_fmt(decision['alert_threshold'])}, selected on VALIDATION "
+            f"by `{decision['threshold_source']}`",
+            "- Every reported inference measurement is CPU-only; MPS training time is not an "
+            "inference result.",
+        ]
+    )
+
+    heldout_quality = _mapping(report.get("heldout_test_quality"), "held-out TEST quality")
+    heldout_frame = _mapping(heldout_quality.get("frame"), "held-out TEST frame quality")
+    heldout_events = _mapping(heldout_quality.get("events"), "held-out TEST event quality")
+    majority = heldout_quality.get("majority_baseline")
+    lines.extend(
+        [
+            "",
+            "## Frozen held-out TEST quality",
+            "",
+            "| Accuracy | Balanced accuracy | AUROC | AUPRC | Precision | Recall | Specificity | "
+            "F1 | Positive predictions | Negative predictions |",
+            "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            f"| {_fmt(heldout_frame.get('accuracy'))} | "
+            f"{_fmt(heldout_frame.get('balanced_accuracy'))} | "
+            f"{_fmt(heldout_frame.get('auroc'))} | {_fmt(heldout_frame.get('auprc'))} | "
+            f"{_fmt(heldout_frame.get('precision'))} | "
+            f"{_fmt(heldout_frame.get('crossing_recall'))} | "
+            f"{_fmt(heldout_frame.get('specificity'))} | {_fmt(heldout_frame.get('f1'))} | "
+            f"{heldout_frame.get('positive_predictions')} | "
+            f"{heldout_frame.get('negative_predictions')} |",
+            "",
+            f"Events: {heldout_events.get('detected_events')}/"
+            f"{heldout_events.get('distinct_events')} detected "
+            f"(recall {_fmt(heldout_events.get('event_recall'))}), "
+            f"{heldout_events.get('false_alert_segments')} false-alert segments; nominal "
+            "30 Hz delay values are descriptive dataset timing, not measured source timestamps.",
+        ]
+    )
+    if isinstance(majority, Mapping):
+        lines.append(
+            "Always-CLEAR majority baseline: "
+            f"accuracy {_fmt(majority.get('accuracy'))}, balanced accuracy "
+            f"{_fmt(majority.get('balanced_accuracy'))}, crossing recall "
+            f"{_fmt(majority.get('crossing_recall'))}, F1 {_fmt(majority.get('f1'))}."
+        )
+    categories = _mapping(
+        heldout_quality.get("by_source_category"), "held-out TEST source categories"
+    )
+    lines.extend(
+        [
+            "",
+            "| TEST category | Frames | Precision | Recall | F1 | Events detected/total |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for category in _SOURCE_CATEGORIES:
+        category_quality = _mapping(categories.get(category), f"held-out {category}")
+        frame = _mapping(category_quality.get("frame"), f"held-out {category} frame")
+        events = _mapping(category_quality.get("events"), f"held-out {category} events")
+        lines.append(
+            f"| {category} | {frame['evaluated_frames']} | {_fmt(frame.get('precision'))} | "
+            f"{_fmt(frame.get('crossing_recall'))} | {_fmt(frame.get('f1'))} | "
+            f"{events['detected_events']}/{events['distinct_events']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Benchmark evidence integrity",
+            "",
+            "Every accepted benchmark evidence directory is content-bound by SHA-256. The report "
+            "JSON contains each required file's digest and byte size; the digest below combines "
+            "that canonical per-file inventory.",
+            "",
+            "| Split | Candidate | Directory | Evidence-set SHA-256 |",
+            "|---|---|---|---|",
+        ]
+    )
     evidence_inventory = report["evidence_inventory"]
     for split, rows in (
         ("VALIDATION", evidence_inventory["validation"]),
@@ -1775,35 +2040,38 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             f"Frozen candidate: **{validation_candidates[selection['winner_key']]['label']}** "
             f"(`{selection['winner_key']}`). This key was fixed before TEST evidence was accepted.",
             "",
-            "| Rank | Candidate | Class | Portability | decoded RGB→decision p95 ms | "
-            "decoded RGB→decision p99 ms | FPS | Size bytes | Recall | Event recall | AUPRC | F1 |",
-            "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Rank | Candidate | Status | Class | Portability | Threads | p50 ms | p95 ms | "
+            "p99 ms | FPS | Peak RSS bytes | Size bytes | Recall | F1 | Event recall | "
+            "p95 gain vs eager |",
+            "|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
-    for rank, key in enumerate(selection["ranking"], start=1):
+    rejected = sorted(
+        (candidate for candidate in report["validation_candidates"] if not candidate["valid"]),
+        key=lambda candidate: (candidate["performance"]["p95_ms"], candidate["key"]),
+    )
+    ordered_keys = [*selection["ranking"], *(candidate["key"] for candidate in rejected)]
+    rank_by_key = {key: rank for rank, key in enumerate(selection["ranking"], start=1)}
+    for key in ordered_keys:
         candidate = validation_candidates[key]
         quality = candidate["quality"]
         performance = candidate["performance"]
+        failed = [
+            check["metric"] for check in candidate["guardrails"]["checks"] if not check["passed"]
+        ]
+        status = "PASS" if candidate["valid"] else f"REJECT: {', '.join(failed)}"
+        threads = f"{candidate['runtime']['cpu_threads']}/{candidate['runtime']['interop_threads']}"
         lines.append(
-            f"| {rank} | {candidate['label']} (`{key}`) | "
+            f"| {rank_by_key.get(key, '—')} | {candidate['label']} (`{key}`) | {status} | "
             f"{candidate['optimization_class'].replace('_', '-')} | "
-            f"{candidate['portability'].replace('_', '-')} | {_fmt(performance['p95_ms'])} | "
+            f"{candidate['portability'].replace('_', '-')} | {threads} | "
+            f"{_fmt(performance['p50_ms'])} | {_fmt(performance['p95_ms'])} | "
             f"{_fmt(performance['p99_ms'])} | {_fmt(performance['throughput_fps'])} | "
-            f"{performance['model_size_bytes']} | {_fmt(quality['crossing_recall'])} | "
-            f"{_fmt(quality['event_recall'])} | {_fmt(quality['auprc'])} | {_fmt(quality['f1'])} |"
+            f"{performance['peak_rss_bytes']} | {performance['model_size_bytes']} | "
+            f"{_fmt(quality['crossing_recall'])} | {_fmt(quality['f1'])} | "
+            f"{_fmt(quality['event_recall'])} | "
+            f"{_fmt(performance['relative_p95_gain_percent'])}% |"
         )
-    rejected = [
-        candidate for candidate in report["validation_candidates"] if not candidate["valid"]
-    ]
-    if rejected:
-        lines.extend(["", "### VALIDATION guardrail rejections", ""])
-        for candidate in rejected:
-            failed = [
-                check["metric"]
-                for check in candidate["guardrails"]["checks"]
-                if not check["passed"]
-            ]
-            lines.append(f"- `{candidate['key']}`: failed {', '.join(failed)}.")
     screens = report["exploratory_validation_screens"]
     lines.extend(
         [
@@ -1852,9 +2120,9 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "frame at a time; tiny FP32 logit differences can perturb rank-based AUPRC while "
             "discrete decisions remain fixed.",
             "",
-            "| Candidate | Role | Confirmation | decoded RGB→decision p95 ms | "
-            "decoded RGB→decision p99 ms | FPS | Recall | Event recall | AUPRC | F1 |",
-            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            "| Candidate | Role | Confirmation | Threads | p50 ms | p95 ms | p99 ms | FPS | "
+            "Peak RSS bytes | Size bytes | Recall | Event recall | AUPRC | F1 | p95 gain |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for candidate in test_confirmation["candidates"]:
@@ -1867,10 +2135,14 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
         quality = candidate["quality"]
         lines.append(
             f"| {candidate['label']} (`{candidate['key']}`) | {role} | "
-            f"{'PASS' if candidate['valid'] else 'FAIL'} | {_fmt(performance['p95_ms'])} | "
+            f"{'PASS' if candidate['valid'] else 'FAIL'} | "
+            f"{candidate['runtime']['cpu_threads']}/{candidate['runtime']['interop_threads']} | "
+            f"{_fmt(performance['p50_ms'])} | {_fmt(performance['p95_ms'])} | "
             f"{_fmt(performance['p99_ms'])} | {_fmt(performance['throughput_fps'])} | "
+            f"{performance['peak_rss_bytes']} | {performance['model_size_bytes']} | "
             f"{_fmt(quality['crossing_recall'])} | {_fmt(quality['event_recall'])} | "
-            f"{_fmt(quality['auprc'])} | {_fmt(quality['f1'])} |"
+            f"{_fmt(quality['auprc'])} | {_fmt(quality['f1'])} | "
+            f"{_fmt(performance['relative_p95_gain_percent'])}% |"
         )
     status = "PASSED" if test_confirmation["frozen_candidate_guardrails_passed"] else "FAILED"
     lines.extend(
@@ -1878,6 +2150,18 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
             "",
             f"Frozen-candidate held-out confirmation: **{status}**. "
             "No TEST-driven reranking was performed.",
+            "",
+            "Held-out decoded-RGB-to-decision gain: "
+            f"**{_fmt(report['winner']['heldout_test_vs_reference']['p95']['speedup'])}x "
+            "lower p95 latency** "
+            f"({_fmt(report['winner']['heldout_test_vs_reference']['p95']['reduction_percent'])}% "
+            "reduction) and "
+            f"{_fmt(report['winner']['heldout_test_vs_reference']['throughput']['speedup'])}x "
+            "pipeline throughput.",
+            "",
+            "Peak process RSS changed by "
+            f"{_fmt(report['winner']['heldout_test_vs_reference']['peak_rss']['change_percent'])}% "
+            "for the winner versus eager; this report does not claim a memory reduction.",
         ]
     )
     final = report["plot_data"]["final_confusion_matrix"]
@@ -1912,6 +2196,7 @@ def generate_crossing_report(
     dataset_fingerprint: str | Path,
     training_summary: str | Path,
     training_config: str | Path,
+    model_freeze: str | Path,
     frozen_evaluation: str | Path,
     candidate_metadata: str | Path,
     output_json: str | Path = "reports/crossing_model_arm_optimization.json",
@@ -1950,6 +2235,7 @@ def generate_crossing_report(
         training_summary, "training summary"
     )
     training_config_path, training_config_value = _read_object(training_config, "training config")
+    model_freeze_path, model_freeze_value = _read_object(model_freeze, "model freeze")
     evaluation_identity_path, evaluation_identity, evaluation_quality_path, evaluation_quality = (
         _load_frozen_evaluation(frozen_evaluation)
     )
@@ -1961,6 +2247,13 @@ def generate_crossing_report(
         training_config=training_config_value,
         training_summary=training_summary_value,
         dataset_identity=dataset_identity,
+    )
+    validated_model_freeze = _validate_model_freeze(
+        model_freeze_value,
+        dataset_identity=dataset_identity,
+        model_identity=model_identity,
+        training_config=training_config_value,
+        training_summary=training_summary_value,
     )
     exploratory_screens, screen_evidence = _load_exploratory_screens(
         screen_evidence_root,
@@ -2056,6 +2349,7 @@ def generate_crossing_report(
             validation_by_key[key],
             candidate_definitions[key],
             validation_reference["quality"],
+            validation_reference["p95_ms"],
             limits=guardrail_limits,
         )
         for key in sorted(validation_by_key)
@@ -2092,12 +2386,23 @@ def generate_crossing_report(
             test_by_key[key],
             candidate_definitions[key],
             test_reference["quality"],
+            test_reference["p95_ms"],
             limits=guardrail_limits,
         )
         for key in declared_test_keys
     ]
     frozen_test_candidate = next(
         candidate for candidate in test_candidates if candidate["key"] == frozen_candidate_key
+    )
+    validation_winner = next(
+        candidate for candidate in validation_candidates if candidate["key"] == winner_key
+    )
+    validation_reference_candidate = next(
+        candidate for candidate in validation_candidates if candidate["key"] == reference_key
+    )
+    test_winner = next(candidate for candidate in test_candidates if candidate["key"] == winner_key)
+    test_reference_candidate = next(
+        candidate for candidate in test_candidates if candidate["key"] == reference_key
     )
     plot_data = build_plot_data(validation_candidates, winner_key, test_candidates)
     evidence_inventory = _benchmark_evidence_inventory(
@@ -2114,11 +2419,25 @@ def generate_crossing_report(
             "confirmation_split": "test",
             "timing_scope": "decoded_rgb_to_decision",
         },
+        "dataset": audit,
+        "model_training": {
+            "task": validated_model_freeze["task"],
+            "states": validated_model_freeze["states"],
+            "model": validated_model_freeze["model"],
+            "preprocessing": validated_model_freeze["preprocessing"],
+            "training": validated_model_freeze["training"],
+            "decision": validated_model_freeze["decision"],
+            "checkpoint": validated_model_freeze["checkpoint"],
+            "validation_quality": validated_model_freeze["validation_quality"],
+            "validation_majority_baseline": validated_model_freeze["validation_majority_baseline"],
+        },
+        "heldout_test_quality": evaluation_quality,
         "source_evidence": {
             "dataset_audit_sha256": _sha256_file(audit_path),
             "dataset_fingerprint_evidence_sha256": _sha256_file(fingerprint_path),
             "training_summary_sha256": _sha256_file(training_summary_path),
             "training_config_sha256": _sha256_file(training_config_path),
+            "model_freeze_sha256": _sha256_file(model_freeze_path),
             "frozen_evaluation_identity_sha256": _sha256_file(evaluation_identity_path),
             "frozen_evaluation_quality_sha256": _sha256_file(evaluation_quality_path),
             "candidate_metadata_sha256": _sha256_file(metadata_path),
@@ -2141,6 +2460,21 @@ def generate_crossing_report(
                 "valid first; lowest decoded_rgb_to_decision p95_ms, then p99_ms, then explicit "
                 "portability"
             ),
+        },
+        "winner": {
+            "key": winner_key,
+            "label": validation_winner["label"],
+            "optimization_class": validation_winner["optimization_class"],
+            "portability": validation_winner["portability"],
+            "validation_quality_guardrails_passed": validation_winner["valid"],
+            "heldout_test_quality_guardrails_passed": test_winner["valid"],
+            "validation_vs_reference": _performance_comparison(
+                validation_reference_candidate, validation_winner
+            ),
+            "heldout_test_vs_reference": _performance_comparison(
+                test_reference_candidate, test_winner
+            ),
+            "test_reranking_performed": False,
         },
         "validation_candidates": validation_candidates,
         "heldout_test_confirmation": {

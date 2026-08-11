@@ -440,6 +440,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="effective frozen training configuration JSON",
     )
     crossing_report.add_argument(
+        "--model-freeze",
+        type=Path,
+        default=Path("models/crossing-v1-baseline.json"),
+        help="pre-TEST model/checkpoint/threshold freeze record",
+    )
+    crossing_report.add_argument(
         "--frozen-evaluation",
         type=Path,
         default=Path("results/crossing/frozen-test"),
@@ -879,6 +885,7 @@ def _run_crossing_report(args: argparse.Namespace) -> int:
         dataset_fingerprint=args.dataset_fingerprint,
         training_summary=args.training_summary,
         training_config=args.training_config,
+        model_freeze=args.model_freeze,
         frozen_evaluation=args.frozen_evaluation,
         candidate_metadata=args.candidate_metadata,
         evidence_root=args.validation_evidence_root,
