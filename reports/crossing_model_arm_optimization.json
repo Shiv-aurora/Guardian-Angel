@@ -1,0 +1,4291 @@
+{
+  "attempts": [
+    {
+      "key": "eager_t2_screen",
+      "ranking_eligible": false,
+      "reason": "Two PyTorch intra-op threads regressed p95 and p99 versus the one-thread eager screen.",
+      "screen_evidence_directory": "eager-t2",
+      "status": "completed_rejected_screen"
+    },
+    {
+      "key": "eager_t4_screen",
+      "ranking_eligible": false,
+      "reason": "Four PyTorch intra-op threads severely regressed latency and deadline compliance.",
+      "screen_evidence_directory": "eager-t4",
+      "status": "completed_rejected_screen"
+    },
+    {
+      "key": "executorch_t1_controlled_screen",
+      "ranking_eligible": false,
+      "reason": "One verified XNNPACK worker isolates the runtime change from thread tuning; it was promoted to a canonical three-run validation measurement.",
+      "screen_evidence_directory": "executorch-fp32-t1-controlled",
+      "status": "completed_promoted_runtime_isolation"
+    },
+    {
+      "key": "executorch_t2_controlled_screen",
+      "ranking_eligible": false,
+      "reason": "Two verified XNNPACK workers had the lowest screen p95 and p99 and were promoted to the canonical Stage 3 validation candidate.",
+      "screen_evidence_directory": "executorch-fp32-t2-controlled",
+      "status": "completed_promoted_final_candidate"
+    },
+    {
+      "key": "executorch_t4_controlled_screen",
+      "ranking_eligible": false,
+      "reason": "Four verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers.",
+      "screen_evidence_directory": "executorch-fp32-t4-controlled",
+      "status": "completed_rejected_screen"
+    },
+    {
+      "key": "executorch_t6_controlled_screen",
+      "ranking_eligible": false,
+      "reason": "Six verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers.",
+      "screen_evidence_directory": "executorch-fp32-t6-controlled",
+      "status": "completed_rejected_screen"
+    },
+    {
+      "key": "executorch_default_thread_metadata",
+      "ranking_eligible": false,
+      "reason": "The first ExecuTorch evidence recorded os.cpu_count()=10 without querying the runtime pool. It remains preserved for audit but is excluded from all final comparisons and was replaced by explicit reset/getter-verified runs.",
+      "status": "invalidated_and_superseded"
+    },
+    {
+      "key": "executorch_main_environment",
+      "ranking_eligible": false,
+      "reason": "ExecuTorch 1.3.1 was ABI-incompatible with the main PyTorch 2.13 environment; the measured path uses an isolated PyTorch 2.12/torchvision 0.27/ExecuTorch 1.3.1 environment with the bundled flatc tool.",
+      "status": "blocked_then_resolved_in_isolated_environment"
+    },
+    {
+      "key": "onnx_dynamo_exporter",
+      "ranking_eligible": false,
+      "reason": "The modern exporter requires onnxscript, which is absent; the measured FP32 artifact uses the explicitly requested legacy exporter with numerical and identity verification rather than a silent fallback.",
+      "status": "blocked_explicit_alternative_used"
+    },
+    {
+      "key": "preprocessing_memory_flow",
+      "ranking_eligible": false,
+      "reason": "All candidates share the frozen direct contiguous NumPy FP32 CHW preprocessing path and CPU tensor wrapping. No separate preprocessing speedup is claimed because changing this shared semantic control after model freeze would confound runtime comparison.",
+      "status": "shared_control_no_isolated_speed_claim"
+    }
+  ],
+  "dataset": {
+    "by_source_category": {
+      "adverse_weather": {
+        "crossing_events": 41,
+        "frames": 58314,
+        "negative_frames": 48379,
+        "positive_frames": 9935,
+        "sequences": 81,
+        "sequences_with_positive": 41
+      },
+      "standard": {
+        "crossing_events": 89,
+        "frames": 105300,
+        "negative_frames": 83570,
+        "positive_frames": 21730,
+        "sequences": 117,
+        "sequences_with_positive": 89
+      }
+    },
+    "by_split": {
+      "test": {
+        "crossing_events": 20,
+        "frames": 24759,
+        "negative_frames": 19511,
+        "positive_frames": 5248,
+        "sequences": 30,
+        "sequences_with_positive": 20
+      },
+      "train": {
+        "crossing_events": 91,
+        "frames": 114879,
+        "negative_frames": 92754,
+        "positive_frames": 22125,
+        "sequences": 139,
+        "sequences_with_positive": 91
+      },
+      "validation": {
+        "crossing_events": 19,
+        "frames": 23976,
+        "negative_frames": 19684,
+        "positive_frames": 4292,
+        "sequences": 29,
+        "sequences_with_positive": 19
+      }
+    },
+    "by_split_and_source_category": {
+      "test": {
+        "adverse_weather": {
+          "crossing_events": 6,
+          "frames": 8559,
+          "negative_frames": 6759,
+          "positive_frames": 1800,
+          "sequences": 12,
+          "sequences_with_positive": 6
+        },
+        "standard": {
+          "crossing_events": 14,
+          "frames": 16200,
+          "negative_frames": 12752,
+          "positive_frames": 3448,
+          "sequences": 18,
+          "sequences_with_positive": 14
+        }
+      },
+      "train": {
+        "adverse_weather": {
+          "crossing_events": 29,
+          "frames": 41079,
+          "negative_frames": 34343,
+          "positive_frames": 6736,
+          "sequences": 57,
+          "sequences_with_positive": 29
+        },
+        "standard": {
+          "crossing_events": 62,
+          "frames": 73800,
+          "negative_frames": 58411,
+          "positive_frames": 15389,
+          "sequences": 82,
+          "sequences_with_positive": 62
+        }
+      },
+      "validation": {
+        "adverse_weather": {
+          "crossing_events": 6,
+          "frames": 8676,
+          "negative_frames": 7277,
+          "positive_frames": 1399,
+          "sequences": 12,
+          "sequences_with_positive": 6
+        },
+        "standard": {
+          "crossing_events": 13,
+          "frames": 15300,
+          "negative_frames": 12407,
+          "positive_frames": 2893,
+          "sequences": 17,
+          "sequences_with_positive": 13
+        }
+      }
+    },
+    "crossing_events": 130,
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "decoded_dimensions": [
+      {
+        "height": 150,
+        "width": 400
+      }
+    ],
+    "frames": 163614,
+    "negative_frames": 131949,
+    "nominal_fps": 30.0,
+    "positive_frames": 31665,
+    "schema_version": 1,
+    "sequences": 198,
+    "sequences_with_positive": 130,
+    "sequences_without_positive": 68
+  },
+  "evidence_inventory": {
+    "algorithm": "sha256",
+    "exploratory_validation_screens": [
+      {
+        "config_sha256": "8231ee5b395f6445facfe00dafb71b3e4c3c5a388ee4323e70068990d92c5652",
+        "directory_name": "eager-t2",
+        "evidence_sha256": "ed47b15f1ea7f1a153e8653d7aa14a0cf7f608cd04ebe1a3c8b964f20d9d757a",
+        "files": {
+          "config.json": {
+            "sha256": "8231ee5b395f6445facfe00dafb71b3e4c3c5a388ee4323e70068990d92c5652",
+            "size_bytes": 5253
+          },
+          "environment.json": {
+            "sha256": "7fa894d8c3065b68287f2d6f738771b8e93861fb4e725a5bcd10dea72bd65eec",
+            "size_bytes": 3432
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "8d62033a0666c00f4d380d3ff57958427cb7fddf84782b644dec0c4b52e897d4",
+            "size_bytes": 13641057
+          },
+          "summary.csv": {
+            "sha256": "28831831c34d11afa6e5b3d60068f157c72e882f803859e51ee5c08c725366a4",
+            "size_bytes": 13457
+          },
+          "summary.json": {
+            "sha256": "872e64c08a56448b4ac6f8c48e38cc992c3614042ea9339ec45f7c4a97df1c60",
+            "size_bytes": 10919
+          }
+        },
+        "key": "screen-eager-t2",
+        "summary_sha256": "872e64c08a56448b4ac6f8c48e38cc992c3614042ea9339ec45f7c4a97df1c60"
+      },
+      {
+        "config_sha256": "1bb1367e0de57310fa0820d0980ac4ba415fc03976088d8c3eeead308ef89b8f",
+        "directory_name": "eager-t4",
+        "evidence_sha256": "9bba2f90cca4d0c735e5344a312919ab922b8f993ac51f77c229ca9eab8369e2",
+        "files": {
+          "config.json": {
+            "sha256": "1bb1367e0de57310fa0820d0980ac4ba415fc03976088d8c3eeead308ef89b8f",
+            "size_bytes": 5253
+          },
+          "environment.json": {
+            "sha256": "1748d03375b06af6b3ee15e7433fbafb09dd53358c08319f120f7c46cb4cc0cf",
+            "size_bytes": 3432
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "ac693f55548b43720572ed6f81b5dbc03682e61f225d94b1d24b5c24eb6b2d3b",
+            "size_bytes": 13722958
+          },
+          "summary.csv": {
+            "sha256": "47986602f63ebb2cbded0745c23d217b3b135161c2d3202260301ac00e2caa23",
+            "size_bytes": 13458
+          },
+          "summary.json": {
+            "sha256": "e0687a00c3ba09df4f4c1df4dfad9a7aff480db975850b1b85698fb38bd5ae07",
+            "size_bytes": 10920
+          }
+        },
+        "key": "screen-eager-t4",
+        "summary_sha256": "e0687a00c3ba09df4f4c1df4dfad9a7aff480db975850b1b85698fb38bd5ae07"
+      },
+      {
+        "config_sha256": "d797066f0f067e0e52cfd62cf16d3c1483afa168fb05ea63dd5b379d0403e3e0",
+        "directory_name": "executorch-fp32-t1-controlled",
+        "evidence_sha256": "d0ebadbb5a2709da2cb383759522bfa32f6b8e2710221ed56bf377e3d632ca8a",
+        "files": {
+          "config.json": {
+            "sha256": "d797066f0f067e0e52cfd62cf16d3c1483afa168fb05ea63dd5b379d0403e3e0",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "84d75eefc48e6240998aed9437ad55ade75f80c0a9ffc95a7ce9edfef796b6c8",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "006de07949a96dcc00c548e51676a0302cffc36f83e4795c36fdb0df559ac76a",
+            "size_bytes": 13612102
+          },
+          "summary.csv": {
+            "sha256": "2e5786c1e0765eebf1b5d66cc635826248071166f5f5f8c5003c8a5a3a931cf4",
+            "size_bytes": 13886
+          },
+          "summary.json": {
+            "sha256": "b0f7111e615e291c397581a86fffa1f0775a801d350f67e4dbad1545bd392e94",
+            "size_bytes": 11351
+          }
+        },
+        "key": "screen-executorch-fp32-t1-controlled",
+        "summary_sha256": "b0f7111e615e291c397581a86fffa1f0775a801d350f67e4dbad1545bd392e94"
+      },
+      {
+        "config_sha256": "a4b0e37f6379718f91c1399a081f616eee287521699ff90b8315003e248acfb8",
+        "directory_name": "executorch-fp32-t2-controlled",
+        "evidence_sha256": "fb0179b43b06c8613162fd5c36c36200e1fd2078726ac10c0bcb0c6f0fa8ef56",
+        "files": {
+          "config.json": {
+            "sha256": "a4b0e37f6379718f91c1399a081f616eee287521699ff90b8315003e248acfb8",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "ed21b1e25fced865b1ed619f58d006ce2236be8fe02c9e19ebc98a4b23f10d0f",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "01ab75cd94e5dc494101085b587c857b3cf26287d8f905fe67ae66316bccc524",
+            "size_bytes": 13613294
+          },
+          "summary.csv": {
+            "sha256": "7135b1921e3333678ec96fb455a0793aabdd7de5fdbb88d049ec37208d1fd7b4",
+            "size_bytes": 14050
+          },
+          "summary.json": {
+            "sha256": "2026652159489a27a16550529d16c7b2bece252e2dcda2db9cf0f389e2ca32fc",
+            "size_bytes": 11515
+          }
+        },
+        "key": "screen-executorch-fp32-t2-controlled",
+        "summary_sha256": "2026652159489a27a16550529d16c7b2bece252e2dcda2db9cf0f389e2ca32fc"
+      },
+      {
+        "config_sha256": "7f7e66e12be0cd03455c9fea7cc37b204ecc91fa43a68626e9cfcd9a8c5a4855",
+        "directory_name": "executorch-fp32-t4-controlled",
+        "evidence_sha256": "bbeadc1ba28ad59b097bbeb915e16e3f9decc2a0e7167be27690cd223c1363d9",
+        "files": {
+          "config.json": {
+            "sha256": "7f7e66e12be0cd03455c9fea7cc37b204ecc91fa43a68626e9cfcd9a8c5a4855",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "64046473306a1544fcf33f8871c9cab71d71c9074c1701dad4d3325078e4972b",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "28717aaff15e081cd4b7b9d38a06ad39a6369eb11b34e7c246c660372f0cf217",
+            "size_bytes": 13613497
+          },
+          "summary.csv": {
+            "sha256": "e5c955ee0a56b5bbb5696b87ab6caec6e9f8a4ec7360c3ccb65d9648e85e05df",
+            "size_bytes": 14142
+          },
+          "summary.json": {
+            "sha256": "399d8fd20310d241a9add430b001a09c8e0da1e616bbc75bdcb4ce598df9aebb",
+            "size_bytes": 11607
+          }
+        },
+        "key": "screen-executorch-fp32-t4-controlled",
+        "summary_sha256": "399d8fd20310d241a9add430b001a09c8e0da1e616bbc75bdcb4ce598df9aebb"
+      },
+      {
+        "config_sha256": "096e2f5a1531ebf230d8b47d8fedf0a3db87304f34aaa70e734a2f37feafc170",
+        "directory_name": "executorch-fp32-t6-controlled",
+        "evidence_sha256": "7bad46a7fab2148eb6bf52cc36ab70094ea44f2d4399d5a43fff6c304a965391",
+        "files": {
+          "config.json": {
+            "sha256": "096e2f5a1531ebf230d8b47d8fedf0a3db87304f34aaa70e734a2f37feafc170",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "d456189757937a32a10d1437d30f53035d92808a3d0f75b8abdd58d51935a92e",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "320492d6a71b7c69f12a2d6337856242995d2f127c069720b51f400ec5352a1a",
+            "size_bytes": 13605016
+          },
+          "summary.csv": {
+            "sha256": "5c0e7cbca89f39f2cd65e119d19dd5f6f7d738141a7f713c09f63d51b336a0c5",
+            "size_bytes": 13875
+          },
+          "summary.json": {
+            "sha256": "75de079e80ed714c16222ecc684a9932434197876f8f90aae71af2ddf4adfb70",
+            "size_bytes": 11340
+          }
+        },
+        "key": "screen-executorch-fp32-t6-controlled",
+        "summary_sha256": "75de079e80ed714c16222ecc684a9932434197876f8f90aae71af2ddf4adfb70"
+      }
+    ],
+    "required_files": [
+      "config.json",
+      "environment.json",
+      "events.jsonl",
+      "raw_frames.jsonl",
+      "summary.csv",
+      "summary.json"
+    ],
+    "schema": "deadlineai-crossing-benchmark-evidence-v1",
+    "test": [
+      {
+        "config_sha256": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+        "directory_name": "eager_fp32",
+        "evidence_sha256": "5f8dd4c04aa50b145fc0c9f2ed9a94b627e0fe79791eb9638fc87c27b3e7d18b",
+        "files": {
+          "config.json": {
+            "sha256": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+            "size_bytes": 5720
+          },
+          "environment.json": {
+            "sha256": "932edb3475ea61c961c0b478a332ecba2b6f8df02e1b499b303cbdba89c0336b",
+            "size_bytes": 3483
+          },
+          "events.jsonl": {
+            "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+            "size_bytes": 5651
+          },
+          "raw_frames.jsonl": {
+            "sha256": "92b9ee6347c5d7a7dfb629e10fd6885e95b1afbd5ef924bcb964e50182102938",
+            "size_bytes": 41928475
+          },
+          "summary.csv": {
+            "sha256": "339f68e45502f3e1022ad269227ab5567d831f4fd050378ae8f5efda2941cf6d",
+            "size_bytes": 13461
+          },
+          "summary.json": {
+            "sha256": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057",
+            "size_bytes": 10928
+          }
+        },
+        "key": "eager_fp32",
+        "summary_sha256": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057"
+      },
+      {
+        "config_sha256": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+        "directory_name": "executorch_xnnpack_fp32_t2",
+        "evidence_sha256": "c10f3ec3940f4f2c62ff4238eecc2b024f9fa59476941678a3b5534d0266475c",
+        "files": {
+          "config.json": {
+            "sha256": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+            "size_bytes": 6324
+          },
+          "environment.json": {
+            "sha256": "e70391c13acc78e4e0e688abca1bd5831b5658b243a095337cb662844c5641f9",
+            "size_bytes": 4121
+          },
+          "events.jsonl": {
+            "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+            "size_bytes": 5651
+          },
+          "raw_frames.jsonl": {
+            "sha256": "fedcee0cb8517811198e164dfd829dce8002dd5f515ea5c051430e762ebd7b07",
+            "size_bytes": 41744951
+          },
+          "summary.csv": {
+            "sha256": "7dea75dda23282dbb38f90104a5ac950a1d2052e64a767f4a92f6905da78e3ea",
+            "size_bytes": 14016
+          },
+          "summary.json": {
+            "sha256": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575",
+            "size_bytes": 11486
+          }
+        },
+        "key": "executorch_xnnpack_fp32_t2",
+        "summary_sha256": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575"
+      }
+    ],
+    "validation": [
+      {
+        "config_sha256": "d9c58c73fb129ee6d54e6c50ff741de7f28af89c2bcf0b28b313243335f0dda9",
+        "directory_name": "eager_fp32",
+        "evidence_sha256": "68ca123afd6876644aead78d2e97165f4e28cc9039bbd6d38fefff5d066216fc",
+        "files": {
+          "config.json": {
+            "sha256": "d9c58c73fb129ee6d54e6c50ff741de7f28af89c2bcf0b28b313243335f0dda9",
+            "size_bytes": 5254
+          },
+          "environment.json": {
+            "sha256": "57c5f6e1835d846b2e2525e96cd468e3468fbb8225bd4c0a1ee28537ed49b0f4",
+            "size_bytes": 3427
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "750e916cfb1e7136c0525a6056b6f5ff7d6852ed3447ad8e0780bbd65020eeb1",
+            "size_bytes": 40966197
+          },
+          "summary.csv": {
+            "sha256": "ca387ee994409ccec91bcf7b7d03b4fb9b6af29579720806634908ce9535b1d8",
+            "size_bytes": 13469
+          },
+          "summary.json": {
+            "sha256": "497fa222bfb403b1bcaff99b2e437b527a4aa7324ab70f90aae5b58a6d914c76",
+            "size_bytes": 10931
+          }
+        },
+        "key": "eager_fp32",
+        "summary_sha256": "497fa222bfb403b1bcaff99b2e437b527a4aa7324ab70f90aae5b58a6d914c76"
+      },
+      {
+        "config_sha256": "3f58c3b1a2f6722dfe50e23c670a8ff0401dcc53bf476e23c2c025d8a5551bff",
+        "directory_name": "executorch_xnnpack_fp32_t1",
+        "evidence_sha256": "d62ed9d8018cee6b98c4ae07b6344b37b30e2526ad9c95a5b5373065d02ad21c",
+        "files": {
+          "config.json": {
+            "sha256": "3f58c3b1a2f6722dfe50e23c670a8ff0401dcc53bf476e23c2c025d8a5551bff",
+            "size_bytes": 5864
+          },
+          "environment.json": {
+            "sha256": "e30530b8302032fed5592bdaa7a15b787437a4b2dd4495714188641c226589a7",
+            "size_bytes": 4065
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "6a7a9da45edf76f45b15849eb5f88d98d4e1a3b79d931b8f083ca02a0123b823",
+            "size_bytes": 40876456
+          },
+          "summary.csv": {
+            "sha256": "c8b09703cd04e4dcc6d232fecd534fc7d95ac85b8ec4942f8e5f52c1c95555b3",
+            "size_bytes": 13965
+          },
+          "summary.json": {
+            "sha256": "5cb331b7ef6da2daeb4f43eb4c49f5c2f78efe7755f2825c0a20dbedb7abb672",
+            "size_bytes": 11430
+          }
+        },
+        "key": "executorch_xnnpack_fp32_t1",
+        "summary_sha256": "5cb331b7ef6da2daeb4f43eb4c49f5c2f78efe7755f2825c0a20dbedb7abb672"
+      },
+      {
+        "config_sha256": "fc3c03c1bc23415d2bb5da2aa15d30038715f76884035f1777d3b1ed9baa5924",
+        "directory_name": "executorch_xnnpack_fp32_t2",
+        "evidence_sha256": "53aeb106944e8788c82038928b4ef0285ec6196fadab39c08b80dd02ab84daea",
+        "files": {
+          "config.json": {
+            "sha256": "fc3c03c1bc23415d2bb5da2aa15d30038715f76884035f1777d3b1ed9baa5924",
+            "size_bytes": 5864
+          },
+          "environment.json": {
+            "sha256": "558844d26e32ae60d1b46d959699f6884603512a346ea3b442f3eb3cfb6942c3",
+            "size_bytes": 4065
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "fa911f10cb4e963a7d6018333a92f4286cbfb375b6bd9054cc9f8c496b646860",
+            "size_bytes": 40884538
+          },
+          "summary.csv": {
+            "sha256": "b7dddd816d1aeb90dcc793a5402d63457bc2b53d1430b4cc2c3fdd5a7af7f10e",
+            "size_bytes": 13917
+          },
+          "summary.json": {
+            "sha256": "04d77d27dac1b42f3a72d033093fc1a6ada26f16ab964d9fb0738635615f3345",
+            "size_bytes": 11382
+          }
+        },
+        "key": "executorch_xnnpack_fp32_t2",
+        "summary_sha256": "04d77d27dac1b42f3a72d033093fc1a6ada26f16ab964d9fb0738635615f3345"
+      },
+      {
+        "config_sha256": "7905564f6226cb9a1f4be3d6d8eb54a9aef7688dfc9509a8d5e3eac5d7136997",
+        "directory_name": "executorch_xnnpack_int8_t2",
+        "evidence_sha256": "6401b826c24a296e13cf7f5d79964080ed8083ee19db2182092127fce5183bb0",
+        "files": {
+          "config.json": {
+            "sha256": "7905564f6226cb9a1f4be3d6d8eb54a9aef7688dfc9509a8d5e3eac5d7136997",
+            "size_bytes": 6310
+          },
+          "environment.json": {
+            "sha256": "82b5c763e9ac195a2e247f031a61a9bf3b860649eee5ca31c615873dd4060a61",
+            "size_bytes": 4538
+          },
+          "events.jsonl": {
+            "sha256": "408c8d38cd4b22b105cfb9b857413271c35ebba39926d41bc13ede40891032c7",
+            "size_bytes": 5534
+          },
+          "raw_frames.jsonl": {
+            "sha256": "d7f74be2c9b180926b1380528308f9a2fd31fe74e4c47984613dc37a8b040ab5",
+            "size_bytes": 40629160
+          },
+          "summary.csv": {
+            "sha256": "2fa516306f7ca3d736a11876facd4ee0a97e92c394bf565ee5d6edca404c3736",
+            "size_bytes": 14321
+          },
+          "summary.json": {
+            "sha256": "f9c1cb756df7fa2b64330ee0c24498c4eae5239384e1e68ff3b24d4b94a8ec76",
+            "size_bytes": 11789
+          }
+        },
+        "key": "executorch_xnnpack_int8_t2",
+        "summary_sha256": "f9c1cb756df7fa2b64330ee0c24498c4eae5239384e1e68ff3b24d4b94a8ec76"
+      },
+      {
+        "config_sha256": "a90bc7bb013d97d77a9e72b0e4a22cf4d2e97b96ac76a3ba69eb5a1be0fdf44d",
+        "directory_name": "onnxruntime_fp32",
+        "evidence_sha256": "5b8432e6afd9760548d8d7f51fefa0fc932dbf64d45a8cf4c7308c161ea83ae8",
+        "files": {
+          "config.json": {
+            "sha256": "a90bc7bb013d97d77a9e72b0e4a22cf4d2e97b96ac76a3ba69eb5a1be0fdf44d",
+            "size_bytes": 5287
+          },
+          "environment.json": {
+            "sha256": "477c2890759e0dd0df73acd18b97aa9e3a2ddbf7042e4e712622ef6561c75d2b",
+            "size_bytes": 3466
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "fbacb38ee2692828e440f5b1dd3b09481b57ee9e0b454ac53fff20c62b4c0324",
+            "size_bytes": 40866771
+          },
+          "summary.csv": {
+            "sha256": "65a981c5ec70a2d433a46eb0c7e307f6ce4a7740f8f3f2db5c1828de77150c66",
+            "size_bytes": 13461
+          },
+          "summary.json": {
+            "sha256": "b53cafdec0b035a4f781834bfdf0be33c10a80d3951c1778b9bff2c573856ce1",
+            "size_bytes": 10923
+          }
+        },
+        "key": "onnxruntime_fp32",
+        "summary_sha256": "b53cafdec0b035a4f781834bfdf0be33c10a80d3951c1778b9bff2c573856ce1"
+      },
+      {
+        "config_sha256": "b6c29aec1f51d2d36fe8ef1c612532919cb4a3e423b75d10aa48332f24985787",
+        "directory_name": "onnxruntime_int8",
+        "evidence_sha256": "96287438e92a38bfb88b7627409cacff4cd2346b242549cf37a5370ccee079a8",
+        "files": {
+          "config.json": {
+            "sha256": "b6c29aec1f51d2d36fe8ef1c612532919cb4a3e423b75d10aa48332f24985787",
+            "size_bytes": 5713
+          },
+          "environment.json": {
+            "sha256": "f49f5520b1f5b1e77ee0172f48a1b99ce8779920a7384a409b9f0040aceabdca",
+            "size_bytes": 3911
+          },
+          "events.jsonl": {
+            "sha256": "063aef6d499ea7175707aa35924a984b452159917197385f5485d5c9945be9b2",
+            "size_bytes": 5489
+          },
+          "raw_frames.jsonl": {
+            "sha256": "27d9dd7c4d5fa8973e9b334985868dabfa02f37502546df70c8bb26326405a25",
+            "size_bytes": 40737197
+          },
+          "summary.csv": {
+            "sha256": "fabe572229f3b36e2d1a966ad1e69b2ac330fff1fc0cae90428df3e692fabdaf",
+            "size_bytes": 13577
+          },
+          "summary.json": {
+            "sha256": "c644716dae52944794265bddb60fe66ae233c18c9c92a6f4060ee16bc52061d7",
+            "size_bytes": 11071
+          }
+        },
+        "key": "onnxruntime_int8",
+        "summary_sha256": "c644716dae52944794265bddb60fe66ae233c18c9c92a6f4060ee16bc52061d7"
+      },
+      {
+        "config_sha256": "3301bfda16ce2c943b04a4f679ea8630cf42975d636b5d520e164ebd2178ef87",
+        "directory_name": "torchscript_fp32",
+        "evidence_sha256": "26e3bc2d24ded26f301495477e851ecc75d8741ea487148c8eb29350e284cc8d",
+        "files": {
+          "config.json": {
+            "sha256": "3301bfda16ce2c943b04a4f679ea8630cf42975d636b5d520e164ebd2178ef87",
+            "size_bytes": 5287
+          },
+          "environment.json": {
+            "sha256": "668c9749853d64c00b7d187204c3185f7519d3b9ac17ea5d79dc21b8e9e70963",
+            "size_bytes": 3460
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "1d4c67940c78699ee2ecbe317b8924f622b89d869351364bedd059ad8c7bbd99",
+            "size_bytes": 40920721
+          },
+          "summary.csv": {
+            "sha256": "17a6653316d7bf054a5751515241d73b9cd703f6588b3817eddc8737195e5df6",
+            "size_bytes": 13503
+          },
+          "summary.json": {
+            "sha256": "014af0f78ff9f583ee3bb6b48170a9f7b910184dc08e11af7c68326173d5778e",
+            "size_bytes": 10965
+          }
+        },
+        "key": "torchscript_fp32",
+        "summary_sha256": "014af0f78ff9f583ee3bb6b48170a9f7b910184dc08e11af7c68326173d5778e"
+      }
+    ]
+  },
+  "exploratory_validation_screens": {
+    "rows": [
+      {
+        "attempt_key": "eager_t2_screen",
+        "backend": "torch-cpu",
+        "config_sha256": "8231ee5b395f6445facfe00dafb71b3e4c3c5a388ee4323e70068990d92c5652",
+        "cpu_threads": 2,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "eager-t2",
+        "evidence_sha256": "ed47b15f1ea7f1a153e8653d7aa14a0cf7f608cd04ebe1a3c8b964f20d9d757a",
+        "execution_mode": "eager",
+        "files": {
+          "config.json": {
+            "sha256": "8231ee5b395f6445facfe00dafb71b3e4c3c5a388ee4323e70068990d92c5652",
+            "size_bytes": 5253
+          },
+          "environment.json": {
+            "sha256": "7fa894d8c3065b68287f2d6f738771b8e93861fb4e725a5bcd10dea72bd65eec",
+            "size_bytes": 3432
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "8d62033a0666c00f4d380d3ff57958427cb7fddf84782b644dec0c4b52e897d4",
+            "size_bytes": 13641057
+          },
+          "summary.csv": {
+            "sha256": "28831831c34d11afa6e5b3d60068f157c72e882f803859e51ee5c08c725366a4",
+            "size_bytes": 13457
+          },
+          "summary.json": {
+            "sha256": "872e64c08a56448b4ac6f8c48e38cc992c3614042ea9339ec45f7c4a97df1c60",
+            "size_bytes": 10919
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-eager-t2",
+        "model_size_bytes": 6200347,
+        "p50_ms": 34.143896,
+        "p95_ms": 42.401479,
+        "p99_ms": 99.7431145,
+        "precision": "fp32",
+        "reason": "Two PyTorch intra-op threads regressed p95 and p99 versus the one-thread eager screen.",
+        "runs": 1,
+        "status": "completed_rejected_screen",
+        "summary_sha256": "872e64c08a56448b4ac6f8c48e38cc992c3614042ea9339ec45f7c4a97df1c60",
+        "throughput_fps": 27.738711152483006,
+        "warmup": 20
+      },
+      {
+        "attempt_key": "eager_t4_screen",
+        "backend": "torch-cpu",
+        "config_sha256": "1bb1367e0de57310fa0820d0980ac4ba415fc03976088d8c3eeead308ef89b8f",
+        "cpu_threads": 4,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "eager-t4",
+        "evidence_sha256": "9bba2f90cca4d0c735e5344a312919ab922b8f993ac51f77c229ca9eab8369e2",
+        "execution_mode": "eager",
+        "files": {
+          "config.json": {
+            "sha256": "1bb1367e0de57310fa0820d0980ac4ba415fc03976088d8c3eeead308ef89b8f",
+            "size_bytes": 5253
+          },
+          "environment.json": {
+            "sha256": "1748d03375b06af6b3ee15e7433fbafb09dd53358c08319f120f7c46cb4cc0cf",
+            "size_bytes": 3432
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "ac693f55548b43720572ed6f81b5dbc03682e61f225d94b1d24b5c24eb6b2d3b",
+            "size_bytes": 13722958
+          },
+          "summary.csv": {
+            "sha256": "47986602f63ebb2cbded0745c23d217b3b135161c2d3202260301ac00e2caa23",
+            "size_bytes": 13458
+          },
+          "summary.json": {
+            "sha256": "e0687a00c3ba09df4f4c1df4dfad9a7aff480db975850b1b85698fb38bd5ae07",
+            "size_bytes": 10920
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-eager-t4",
+        "model_size_bytes": 6200347,
+        "p50_ms": 56.980500000000006,
+        "p95_ms": 90.69833299999999,
+        "p99_ms": 137.180104,
+        "precision": "fp32",
+        "reason": "Four PyTorch intra-op threads severely regressed latency and deadline compliance.",
+        "runs": 1,
+        "status": "completed_rejected_screen",
+        "summary_sha256": "e0687a00c3ba09df4f4c1df4dfad9a7aff480db975850b1b85698fb38bd5ae07",
+        "throughput_fps": 15.852274539715305,
+        "warmup": 20
+      },
+      {
+        "attempt_key": "executorch_t1_controlled_screen",
+        "backend": "executorch-xnnpack-cpu",
+        "config_sha256": "d797066f0f067e0e52cfd62cf16d3c1483afa168fb05ea63dd5b379d0403e3e0",
+        "cpu_threads": 1,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "executorch-fp32-t1-controlled",
+        "evidence_sha256": "d0ebadbb5a2709da2cb383759522bfa32f6b8e2710221ed56bf377e3d632ca8a",
+        "execution_mode": "executorch-xnnpack",
+        "files": {
+          "config.json": {
+            "sha256": "d797066f0f067e0e52cfd62cf16d3c1483afa168fb05ea63dd5b379d0403e3e0",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "84d75eefc48e6240998aed9437ad55ade75f80c0a9ffc95a7ce9edfef796b6c8",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "006de07949a96dcc00c548e51676a0302cffc36f83e4795c36fdb0df559ac76a",
+            "size_bytes": 13612102
+          },
+          "summary.csv": {
+            "sha256": "2e5786c1e0765eebf1b5d66cc635826248071166f5f5f8c5003c8a5a3a931cf4",
+            "size_bytes": 13886
+          },
+          "summary.json": {
+            "sha256": "b0f7111e615e291c397581a86fffa1f0775a801d350f67e4dbad1545bd392e94",
+            "size_bytes": 11351
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-executorch-fp32-t1-controlled",
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.75525,
+        "p95_ms": 3.0628747499999998,
+        "p99_ms": 3.17344825,
+        "precision": "fp32",
+        "reason": "One verified XNNPACK worker isolates the runtime change from thread tuning; it was promoted to a canonical three-run validation measurement.",
+        "runs": 1,
+        "status": "completed_promoted_runtime_isolation",
+        "summary_sha256": "b0f7111e615e291c397581a86fffa1f0775a801d350f67e4dbad1545bd392e94",
+        "throughput_fps": 358.5809575173947,
+        "warmup": 20
+      },
+      {
+        "attempt_key": "executorch_t2_controlled_screen",
+        "backend": "executorch-xnnpack-cpu",
+        "config_sha256": "a4b0e37f6379718f91c1399a081f616eee287521699ff90b8315003e248acfb8",
+        "cpu_threads": 2,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "executorch-fp32-t2-controlled",
+        "evidence_sha256": "fb0179b43b06c8613162fd5c36c36200e1fd2078726ac10c0bcb0c6f0fa8ef56",
+        "execution_mode": "executorch-xnnpack",
+        "files": {
+          "config.json": {
+            "sha256": "a4b0e37f6379718f91c1399a081f616eee287521699ff90b8315003e248acfb8",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "ed21b1e25fced865b1ed619f58d006ce2236be8fe02c9e19ebc98a4b23f10d0f",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "01ab75cd94e5dc494101085b587c857b3cf26287d8f905fe67ae66316bccc524",
+            "size_bytes": 13613294
+          },
+          "summary.csv": {
+            "sha256": "7135b1921e3333678ec96fb455a0793aabdd7de5fdbb88d049ec37208d1fd7b4",
+            "size_bytes": 14050
+          },
+          "summary.json": {
+            "sha256": "2026652159489a27a16550529d16c7b2bece252e2dcda2db9cf0f389e2ca32fc",
+            "size_bytes": 11515
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-executorch-fp32-t2-controlled",
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.237771,
+        "p95_ms": 2.510219,
+        "p99_ms": 2.668948,
+        "precision": "fp32",
+        "reason": "Two verified XNNPACK workers had the lowest screen p95 and p99 and were promoted to the canonical Stage 3 validation candidate.",
+        "runs": 1,
+        "status": "completed_promoted_final_candidate",
+        "summary_sha256": "2026652159489a27a16550529d16c7b2bece252e2dcda2db9cf0f389e2ca32fc",
+        "throughput_fps": 441.2863280309841,
+        "warmup": 20
+      },
+      {
+        "attempt_key": "executorch_t4_controlled_screen",
+        "backend": "executorch-xnnpack-cpu",
+        "config_sha256": "7f7e66e12be0cd03455c9fea7cc37b204ecc91fa43a68626e9cfcd9a8c5a4855",
+        "cpu_threads": 4,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "executorch-fp32-t4-controlled",
+        "evidence_sha256": "bbeadc1ba28ad59b097bbeb915e16e3f9decc2a0e7167be27690cd223c1363d9",
+        "execution_mode": "executorch-xnnpack",
+        "files": {
+          "config.json": {
+            "sha256": "7f7e66e12be0cd03455c9fea7cc37b204ecc91fa43a68626e9cfcd9a8c5a4855",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "64046473306a1544fcf33f8871c9cab71d71c9074c1701dad4d3325078e4972b",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "28717aaff15e081cd4b7b9d38a06ad39a6369eb11b34e7c246c660372f0cf217",
+            "size_bytes": 13613497
+          },
+          "summary.csv": {
+            "sha256": "e5c955ee0a56b5bbb5696b87ab6caec6e9f8a4ec7360c3ccb65d9648e85e05df",
+            "size_bytes": 14142
+          },
+          "summary.json": {
+            "sha256": "399d8fd20310d241a9add430b001a09c8e0da1e616bbc75bdcb4ce598df9aebb",
+            "size_bytes": 11607
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-executorch-fp32-t4-controlled",
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.3200624999999997,
+        "p95_ms": 2.65414575,
+        "p99_ms": 2.8156352499999997,
+        "precision": "fp32",
+        "reason": "Four verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers.",
+        "runs": 1,
+        "status": "completed_rejected_screen",
+        "summary_sha256": "399d8fd20310d241a9add430b001a09c8e0da1e616bbc75bdcb4ce598df9aebb",
+        "throughput_fps": 425.70579261566576,
+        "warmup": 20
+      },
+      {
+        "attempt_key": "executorch_t6_controlled_screen",
+        "backend": "executorch-xnnpack-cpu",
+        "config_sha256": "096e2f5a1531ebf230d8b47d8fedf0a3db87304f34aaa70e734a2f37feafc170",
+        "cpu_threads": 6,
+        "crossing_recall": 0.7257688723205965,
+        "event_recall": 1.0,
+        "evidence_directory": "executorch-fp32-t6-controlled",
+        "evidence_sha256": "7bad46a7fab2148eb6bf52cc36ab70094ea44f2d4399d5a43fff6c304a965391",
+        "execution_mode": "executorch-xnnpack",
+        "files": {
+          "config.json": {
+            "sha256": "096e2f5a1531ebf230d8b47d8fedf0a3db87304f34aaa70e734a2f37feafc170",
+            "size_bytes": 5867
+          },
+          "environment.json": {
+            "sha256": "d456189757937a32a10d1437d30f53035d92808a3d0f75b8abdd58d51935a92e",
+            "size_bytes": 4075
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "320492d6a71b7c69f12a2d6337856242995d2f127c069720b51f400ec5352a1a",
+            "size_bytes": 13605016
+          },
+          "summary.csv": {
+            "sha256": "5c0e7cbca89f39f2cd65e119d19dd5f6f7d738141a7f713c09f63d51b336a0c5",
+            "size_bytes": 13875
+          },
+          "summary.json": {
+            "sha256": "75de079e80ed714c16222ecc684a9932434197876f8f90aae71af2ddf4adfb70",
+            "size_bytes": 11340
+          }
+        },
+        "interop_threads": 1,
+        "key": "screen-executorch-fp32-t6-controlled",
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.566291,
+        "p95_ms": 2.8368855,
+        "p99_ms": 2.982646,
+        "precision": "fp32",
+        "reason": "Six verified XNNPACK workers regressed p50, p95, p99, and throughput versus two workers.",
+        "runs": 1,
+        "status": "completed_rejected_screen",
+        "summary_sha256": "75de079e80ed714c16222ecc684a9932434197876f8f90aae71af2ddf4adfb70",
+        "throughput_fps": 386.4337140284782,
+        "warmup": 20
+      }
+    ],
+    "source_split": "validation",
+    "title": "Exploratory VALIDATION screens \u2014 not used for final claims",
+    "used_for_guardrails": false,
+    "used_for_ranking": false
+  },
+  "frozen_evaluation_consistency": {
+    "auprc_absolute_difference": 1.3768452647999752e-06,
+    "auprc_absolute_tolerance": 1e-05,
+    "auprc_within_tolerance": true,
+    "confusion_and_event_counts_match_exactly": true,
+    "explanation": "The frozen evaluator scores batches of 64 while the latency benchmark scores one frame at a time. FP32 batch-shape differences can perturb logits slightly, and AUPRC is rank-based; discrete confusion and event counts remain exact requirements.",
+    "reference_key": "eager_fp32"
+  },
+  "frozen_test_quality": {
+    "auprc": 0.8772690313704483,
+    "confusion_matrix": {
+      "false_negative": 1490,
+      "false_positive": 432,
+      "true_negative": 19079,
+      "true_positive": 3758
+    },
+    "crossing_recall": 0.7160823170731707,
+    "detected_events": 19,
+    "distinct_events": 20,
+    "evaluated_frames": 24759,
+    "event_recall": 0.95,
+    "f1": 0.7963551599915236,
+    "negative_labels": 19511,
+    "positive_labels": 5248,
+    "precision": 0.8968973747016706,
+    "weather_recall": {
+      "adverse_weather": 0.3238888888888889,
+      "standard": 0.9208236658932715
+    }
+  },
+  "guardrail_policy": {
+    "auprc_max_relative_drop": 0.01,
+    "crossing_recall_max_absolute_drop": 0.01,
+    "event_recall_max_absolute_drop": 0.0,
+    "f1_max_absolute_drop": 0.01,
+    "reference_key": "eager_fp32"
+  },
+  "heldout_test_confirmation": {
+    "candidate_keys": [
+      "eager_fp32",
+      "executorch_xnnpack_fp32_t2"
+    ],
+    "candidates": [
+      {
+        "deadlines": [
+          {
+            "deadline_ms": 5.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 100.0,
+            "violation_rate": 1.0,
+            "violations": 74277
+          },
+          {
+            "deadline_ms": 10.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 100.0,
+            "violation_rate": 1.0,
+            "violations": 74277
+          },
+          {
+            "deadline_ms": 20.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0013463117788817536,
+            "violation_rate": 1.3463117788817535e-05,
+            "violations": 1
+          },
+          {
+            "deadline_ms": 30.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          },
+          {
+            "deadline_ms": 50.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          },
+          {
+            "deadline_ms": 100.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          }
+        ],
+        "evaluation_split": "test",
+        "evidence": {
+          "config_sha256": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+          "directory_name": "eager_fp32",
+          "evidence_sha256": "5f8dd4c04aa50b145fc0c9f2ed9a94b627e0fe79791eb9638fc87c27b3e7d18b",
+          "files": {
+            "config.json": {
+              "sha256": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+              "size_bytes": 5720
+            },
+            "environment.json": {
+              "sha256": "932edb3475ea61c961c0b478a332ecba2b6f8df02e1b499b303cbdba89c0336b",
+              "size_bytes": 3483
+            },
+            "events.jsonl": {
+              "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+              "size_bytes": 5651
+            },
+            "raw_frames.jsonl": {
+              "sha256": "92b9ee6347c5d7a7dfb629e10fd6885e95b1afbd5ef924bcb964e50182102938",
+              "size_bytes": 41928475
+            },
+            "summary.csv": {
+              "sha256": "339f68e45502f3e1022ad269227ab5567d831f4fd050378ae8f5efda2941cf6d",
+              "size_bytes": 13461
+            },
+            "summary.json": {
+              "sha256": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057",
+              "size_bytes": 10928
+            }
+          },
+          "summary_sha256": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057"
+        },
+        "guardrails": {
+          "checks": [
+            {
+              "candidate": 0.7160823170731707,
+              "candidate_raw_counts": {
+                "false_negative": 1490,
+                "true_positive": 3758
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "crossing_recall",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.7160823170731707,
+              "reference_raw_counts": {
+                "false_negative": 1490,
+                "true_positive": 3758
+              }
+            },
+            {
+              "candidate": 0.95,
+              "candidate_raw_counts": {
+                "detected_events": 19,
+                "distinct_events": 20
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.0,
+              "metric": "event_recall",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.95,
+              "reference_raw_counts": {
+                "detected_events": 19,
+                "distinct_events": 20
+              }
+            },
+            {
+              "candidate": 0.8772704082157131,
+              "candidate_raw_counts": {
+                "evaluated_frames": 24759,
+                "negative_labels": 19511,
+                "positive_labels": 5248
+              },
+              "comparison": "relative_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "auprc",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.8772704082157131,
+              "reference_raw_counts": {
+                "evaluated_frames": 24759,
+                "negative_labels": 19511,
+                "positive_labels": 5248
+              }
+            },
+            {
+              "candidate": 0.7963551599915236,
+              "candidate_raw_counts": {
+                "false_negative": 1490,
+                "false_positive": 432,
+                "true_positive": 3758
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "f1",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.7963551599915236,
+              "reference_raw_counts": {
+                "false_negative": 1490,
+                "false_positive": 432,
+                "true_positive": 3758
+              }
+            }
+          ],
+          "passed": true
+        },
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "metadata": {},
+        "optimization_class": "generic",
+        "optimization_stage": 0,
+        "performance": {
+          "model_size_bytes": 6200347,
+          "p50_ms": 10.9325,
+          "p95_ms": 11.6504254,
+          "p99_ms": 11.969609920000002,
+          "peak_rss_bytes": 524419072,
+          "peak_rss_delta_bytes": 21741568,
+          "post_warmup_rss_bytes": 502677504,
+          "relative_p95_gain_percent": 0.0,
+          "throughput_fps": 90.86959009367449
+        },
+        "portability": "portable",
+        "quality": {
+          "auprc": 0.8772704082157131,
+          "confusion_matrix": {
+            "false_negative": 1490,
+            "false_positive": 432,
+            "true_negative": 19079,
+            "true_positive": 3758
+          },
+          "crossing_recall": 0.7160823170731707,
+          "detected_events": 19,
+          "distinct_events": 20,
+          "evaluated_frames": 24759,
+          "event_recall": 0.95,
+          "f1": 0.7963551599915236,
+          "negative_labels": 19511,
+          "positive_labels": 5248,
+          "precision": 0.8968973747016706,
+          "weather_recall": {
+            "adverse_weather": 0.3238888888888889,
+            "standard": 0.9208236658932715
+          }
+        },
+        "runtime": {
+          "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/training-final/best.pt",
+          "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+          "artifact_size_bytes": 6200347,
+          "backend": "torch-cpu",
+          "conversion_ns": 0,
+          "cpu_threads": 1,
+          "device": "cpu",
+          "execution_mode": "eager",
+          "interop_threads": 1,
+          "model_name": "mobilenet_v3_small",
+          "precision": "fp32",
+          "startup_ns": 12283500
+        },
+        "valid": true
+      },
+      {
+        "deadlines": [
+          {
+            "deadline_ms": 5.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.006731558894408767,
+            "violation_rate": 6.731558894408767e-05,
+            "violations": 5
+          },
+          {
+            "deadline_ms": 10.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.002692623557763507,
+            "violation_rate": 2.692623557763507e-05,
+            "violations": 2
+          },
+          {
+            "deadline_ms": 20.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          },
+          {
+            "deadline_ms": 30.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          },
+          {
+            "deadline_ms": 50.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          },
+          {
+            "deadline_ms": 100.0,
+            "evaluated_frames": 74277,
+            "violation_percentage": 0.0,
+            "violation_rate": 0.0,
+            "violations": 0
+          }
+        ],
+        "evaluation_split": "test",
+        "evidence": {
+          "config_sha256": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+          "directory_name": "executorch_xnnpack_fp32_t2",
+          "evidence_sha256": "c10f3ec3940f4f2c62ff4238eecc2b024f9fa59476941678a3b5534d0266475c",
+          "files": {
+            "config.json": {
+              "sha256": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+              "size_bytes": 6324
+            },
+            "environment.json": {
+              "sha256": "e70391c13acc78e4e0e688abca1bd5831b5658b243a095337cb662844c5641f9",
+              "size_bytes": 4121
+            },
+            "events.jsonl": {
+              "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+              "size_bytes": 5651
+            },
+            "raw_frames.jsonl": {
+              "sha256": "fedcee0cb8517811198e164dfd829dce8002dd5f515ea5c051430e762ebd7b07",
+              "size_bytes": 41744951
+            },
+            "summary.csv": {
+              "sha256": "7dea75dda23282dbb38f90104a5ac950a1d2052e64a767f4a92f6905da78e3ea",
+              "size_bytes": 14016
+            },
+            "summary.json": {
+              "sha256": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575",
+              "size_bytes": 11486
+            }
+          },
+          "summary_sha256": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575"
+        },
+        "guardrails": {
+          "checks": [
+            {
+              "candidate": 0.7160823170731707,
+              "candidate_raw_counts": {
+                "false_negative": 1490,
+                "true_positive": 3758
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "crossing_recall",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.7160823170731707,
+              "reference_raw_counts": {
+                "false_negative": 1490,
+                "true_positive": 3758
+              }
+            },
+            {
+              "candidate": 0.95,
+              "candidate_raw_counts": {
+                "detected_events": 19,
+                "distinct_events": 20
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.0,
+              "metric": "event_recall",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.95,
+              "reference_raw_counts": {
+                "detected_events": 19,
+                "distinct_events": 20
+              }
+            },
+            {
+              "candidate": 0.8772705903571244,
+              "candidate_raw_counts": {
+                "evaluated_frames": 24759,
+                "negative_labels": 19511,
+                "positive_labels": 5248
+              },
+              "comparison": "relative_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "auprc",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.8772704082157131,
+              "reference_raw_counts": {
+                "evaluated_frames": 24759,
+                "negative_labels": 19511,
+                "positive_labels": 5248
+              }
+            },
+            {
+              "candidate": 0.7963551599915236,
+              "candidate_raw_counts": {
+                "false_negative": 1490,
+                "false_positive": 432,
+                "true_positive": 3758
+              },
+              "comparison": "absolute_drop",
+              "maximum_allowed_drop": 0.01,
+              "metric": "f1",
+              "observed_drop": 0.0,
+              "passed": true,
+              "reference": 0.7963551599915236,
+              "reference_raw_counts": {
+                "false_negative": 1490,
+                "false_positive": 432,
+                "true_positive": 3758
+              }
+            }
+          ],
+          "passed": true
+        },
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "metadata": {},
+        "optimization_class": "arm_relevant",
+        "optimization_stage": 3,
+        "performance": {
+          "model_size_bytes": 6108036,
+          "p50_ms": 2.07825,
+          "p95_ms": 2.239875,
+          "p99_ms": 2.35459308,
+          "peak_rss_bytes": 587415552,
+          "peak_rss_delta_bytes": 19709952,
+          "post_warmup_rss_bytes": 567705600,
+          "relative_p95_gain_percent": 80.77430717680059,
+          "throughput_fps": 481.07143328683793
+        },
+        "portability": "portable",
+        "quality": {
+          "auprc": 0.8772705903571244,
+          "confusion_matrix": {
+            "false_negative": 1490,
+            "false_positive": 432,
+            "true_negative": 19079,
+            "true_positive": 3758
+          },
+          "crossing_recall": 0.7160823170731707,
+          "detected_events": 19,
+          "distinct_events": 20,
+          "evaluated_frames": 24759,
+          "event_recall": 0.95,
+          "f1": 0.7963551599915236,
+          "negative_labels": 19511,
+          "positive_labels": 5248,
+          "precision": 0.8968973747016706,
+          "weather_recall": {
+            "adverse_weather": 0.3238888888888889,
+            "standard": 0.9208236658932715
+          }
+        },
+        "runtime": {
+          "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte",
+          "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+          "artifact_size_bytes": 6108036,
+          "backend": "executorch-xnnpack-cpu",
+          "conversion_ns": 0,
+          "cpu_threads": 2,
+          "delegation_manifest_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+          "device": "cpu",
+          "execution_mode": "executorch-xnnpack",
+          "executorch_version": "1.3.1",
+          "interop_threads": 1,
+          "model_name": "mobilenet_v3_small",
+          "precision": "fp32",
+          "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+          "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+          "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+          "startup_ns": 1304938458,
+          "xnnpack_backend_registered": true,
+          "xnnpack_delegate_call_count": 1
+        },
+        "valid": true
+      }
+    ],
+    "frozen_candidate_guardrails_passed": true,
+    "frozen_candidate_key": "executorch_xnnpack_fp32_t2",
+    "reranking_performed": false,
+    "source_split": "test"
+  },
+  "heldout_test_quality": {
+    "by_source_category": {
+      "adverse_weather": {
+        "events": {
+          "detected_events": 5,
+          "detection_delay_frames": {
+            "mean": 27.8,
+            "p50": 6.0,
+            "p95": 70.4
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 926.6666666666667,
+            "p50": 200.0,
+            "p95": 2346.6666666666665,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 6,
+          "event_recall": 0.8333333333333334,
+          "false_alert_segments": 21
+        },
+        "frame": {
+          "accuracy": 0.8533707208786073,
+          "auprc": 0.7042100292215258,
+          "auroc": 0.8363392020515855,
+          "balanced_accuracy": 0.6591333777185975,
+          "confusion_matrix": {
+            "false_negative": 1217,
+            "false_positive": 38,
+            "true_negative": 6721,
+            "true_positive": 583
+          },
+          "crossing_recall": 0.3238888888888889,
+          "evaluated_frames": 8559,
+          "f1": 0.4816191656340355,
+          "negative_labels": 6759,
+          "negative_predictions": 7938,
+          "positive_labels": 1800,
+          "positive_predictions": 621,
+          "precision": 0.9388083735909822,
+          "specificity": 0.994377866548306,
+          "threshold": 0.8422244787216187
+        }
+      },
+      "standard": {
+        "events": {
+          "detected_events": 14,
+          "detection_delay_frames": {
+            "mean": 4.0,
+            "p50": 0.0,
+            "p95": 15.049999999999999
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 133.33333333333331,
+            "p50": 0.0,
+            "p95": 501.66666666666663,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 14,
+          "event_recall": 1.0,
+          "false_alert_segments": 44
+        },
+        "frame": {
+          "accuracy": 0.9588271604938272,
+          "auprc": 0.964541670763463,
+          "auroc": 0.9865120334156218,
+          "balanced_accuracy": 0.9449632758575517,
+          "confusion_matrix": {
+            "false_negative": 273,
+            "false_positive": 394,
+            "true_negative": 12358,
+            "true_positive": 3175
+          },
+          "crossing_recall": 0.9208236658932715,
+          "evaluated_frames": 16200,
+          "f1": 0.9049451332478267,
+          "negative_labels": 12752,
+          "negative_predictions": 12631,
+          "positive_labels": 3448,
+          "positive_predictions": 3569,
+          "precision": 0.8896049313533203,
+          "specificity": 0.9691028858218319,
+          "threshold": 0.8422244787216187
+        }
+      }
+    },
+    "events": {
+      "detected_events": 19,
+      "detection_delay_frames": {
+        "mean": 10.263157894736842,
+        "p50": 0.0,
+        "p95": 61.30000000000002
+      },
+      "detection_delay_ms_nominal": {
+        "mean": 342.10526315789474,
+        "p50": 0.0,
+        "p95": 2043.333333333334,
+        "timing_source": "nominal_fps_from_dataset_descriptor"
+      },
+      "distinct_events": 20,
+      "event_recall": 0.95,
+      "false_alert_segments": 65
+    },
+    "frame": {
+      "accuracy": 0.9223716628296781,
+      "auprc": 0.8772690313704483,
+      "auroc": 0.9315378428256855,
+      "balanced_accuracy": 0.8469704804575531,
+      "confusion_matrix": {
+        "false_negative": 1490,
+        "false_positive": 432,
+        "true_negative": 19079,
+        "true_positive": 3758
+      },
+      "crossing_recall": 0.7160823170731707,
+      "evaluated_frames": 24759,
+      "f1": 0.7963551599915236,
+      "negative_labels": 19511,
+      "negative_predictions": 20569,
+      "positive_labels": 5248,
+      "positive_predictions": 4190,
+      "precision": 0.8968973747016706,
+      "specificity": 0.9778586438419353,
+      "threshold": 0.8422244787216187
+    },
+    "majority_baseline": {
+      "accuracy": 0.7880366735328568,
+      "auprc": 0.21196332646714325,
+      "auroc": 0.5,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": {
+        "false_negative": 5248,
+        "false_positive": 0,
+        "true_negative": 19511,
+        "true_positive": 0
+      },
+      "crossing_recall": 0.0,
+      "evaluated_frames": 24759,
+      "f1": 0.0,
+      "negative_labels": 19511,
+      "negative_predictions": 24759,
+      "positive_labels": 5248,
+      "positive_predictions": 0,
+      "precision": null,
+      "specificity": 1.0,
+      "threshold": 0.5
+    },
+    "quality_gate": {
+      "checks": {
+        "beats_always_clear_balanced_accuracy": true,
+        "crossing_recall_above_zero": true,
+        "event_recall_above_zero": true,
+        "predicts_both_classes": true
+      },
+      "passed": true,
+      "policy": "strictly beat the always-CLEAR balanced accuracy, predict both classes, and achieve nonzero crossing-frame and event recall"
+    }
+  },
+  "identity": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "confirmation_split": "test",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_frame_count": 163614,
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "dataset_sequence_count": 198,
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "frozen_test_evaluation_receipt_identity_sha256": "525ae7f6d2a1cee017b2b028f55e0c7c07fe076a177c056a945bfca09c77f4e0",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "model": {
+      "architecture": "mobilenet_v3_small",
+      "initialization_seed": 0,
+      "input_height": 128,
+      "input_width": 320,
+      "output_logits": 1,
+      "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+    },
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing": {
+      "height": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "pad_rgb": [
+        124,
+        116,
+        104
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "width": 320
+    },
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "quality_gate_passed": true,
+    "selection_split": "validation",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "test_frame_count": 24759,
+    "test_sequence_count": 30,
+    "timing_scope": "decoded_rgb_to_decision",
+    "validation_frame_count": 23976,
+    "validation_sequence_count": 29
+  },
+  "model_training": {
+    "checkpoint": {
+      "artifact_binding_sha256": "85a094e4d38819f1d2e1a440df1117d0687dc8e84b118545ad8b417ec41a70a8",
+      "local_path": "results/crossing/training-final/best.pt",
+      "metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+      "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+      "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+      "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+      "redistributed_by_this_repository": false,
+      "sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+      "size_bytes": 6200347
+    },
+    "decision": {
+      "alert_threshold": 0.8422244787216187,
+      "constraint_satisfied": true,
+      "threshold_candidate_count": 23387,
+      "threshold_source": "validation_only"
+    },
+    "model": {
+      "architecture": "mobilenet_v3_small",
+      "input_height": 128,
+      "input_width": 320,
+      "output_logits": 1,
+      "parameters": 1518881,
+      "precision": "fp32",
+      "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+    },
+    "preprocessing": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "mode": "letterbox_imagenet_fp32",
+      "pad_rgb": [
+        124,
+        116,
+        104
+      ],
+      "resized_height": 120,
+      "resized_width": 320,
+      "source_observed_height": 150,
+      "source_observed_width": 400,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "states": [
+      "CLEAR",
+      "CROSSING_ALERT"
+    ],
+    "task": "present_frame_binary_pedestrian_crossing_classification",
+    "training": {
+      "batch_size": 128,
+      "checkpoint_selection": "validation_auprc_then_crossing_recall",
+      "device": "mps",
+      "early_stopping_patience": 3,
+      "effective_train_frames": 19155,
+      "elapsed_seconds": 535.4291837909986,
+      "epochs_completed": 5,
+      "epochs_requested": 8,
+      "horizontal_flip_probability": 0.5,
+      "inference_device_claim": null,
+      "learning_rate": 0.0003,
+      "minimum_validation_specificity": 0.95,
+      "num_workers": 4,
+      "seed": 20260810,
+      "selected_epoch": 2,
+      "source_train_frames": 114879,
+      "stopped_early": true,
+      "threshold_selection": "maximize_validation_crossing_recall_subject_to_specificity_at_least_0.95",
+      "train_frame_stride": 6,
+      "validation_frames": 23976,
+      "weight_decay": 0.0001
+    },
+    "validation_majority_baseline": {
+      "accuracy": 0.8209876543209876,
+      "auprc": 0.17901234567901234,
+      "auroc": 0.5,
+      "balanced_accuracy": 0.5,
+      "crossing_recall": 0.0,
+      "events_detected": 0,
+      "f1": 0.0,
+      "policy": "always_CLEAR"
+    },
+    "validation_quality": {
+      "accuracy": 0.9098682015348682,
+      "auprc": 0.8593146578588912,
+      "auroc": 0.9438208029835047,
+      "balanced_accuracy": 0.8378895164285365,
+      "by_source_category": {
+        "adverse_weather": {
+          "crossing_recall": 0.5160829163688349,
+          "events_detected": 6,
+          "events_total": 6,
+          "f1": 0.5001731901627987,
+          "frames": 8676,
+          "precision": 0.4852150537634409
+        },
+        "standard": {
+          "crossing_recall": 0.8271690286899412,
+          "events_detected": 13,
+          "events_total": 13,
+          "f1": 0.8695494186046512,
+          "frames": 15300,
+          "precision": 0.9165070854078897
+        }
+      },
+      "confusion_matrix": {
+        "false_negative": 1177,
+        "false_positive": 984,
+        "true_negative": 18700,
+        "true_positive": 3115
+      },
+      "crossing_recall": 0.7257688723205965,
+      "evaluated_frames": 23976,
+      "events": {
+        "detected": 19,
+        "detection_delay_frames_mean": 16.263157894736842,
+        "detection_delay_frames_p50": 9.0,
+        "detection_delay_frames_p95": 53.900000000000055,
+        "false_alert_segments": 201,
+        "recall": 1.0,
+        "total": 19
+      },
+      "f1": 0.7424621618400667,
+      "precision": 0.7599414491339351,
+      "specificity": 0.9500101605364764
+    }
+  },
+  "plot_data": {
+    "confirmation_split": "test",
+    "deadlines": [
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 100.0,
+        "violation_rate": 1.0,
+        "violations": 71928
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 99.10744077410743,
+        "violation_rate": 0.9910744077410744,
+        "violations": 71286
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.008341675008341676,
+        "violation_rate": 8.341675008341675e-05,
+        "violations": 6
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0027805583361138917,
+        "violation_rate": 2.7805583361138918e-05,
+        "violations": 2
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.008341675008341676,
+        "violation_rate": 8.341675008341675e-05,
+        "violations": 6
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.0013902791680569459,
+        "violation_rate": 1.3902791680569459e-05,
+        "violations": 1
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.004170837504170838,
+        "violation_rate": 4.170837504170838e-05,
+        "violations": 3
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 21.910799688577466,
+        "violation_rate": 0.21910799688577468,
+        "violations": 15760
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0027805583361138917,
+        "violation_rate": 2.7805583361138918e-05,
+        "violations": 2
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0013902791680569459,
+        "violation_rate": 1.3902791680569459e-05,
+        "violations": 1
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0013902791680569459,
+        "violation_rate": 1.3902791680569459e-05,
+        "violations": 1
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "valid": false,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 5.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 100.0,
+        "violation_rate": 1.0,
+        "violations": 71928
+      },
+      {
+        "deadline_ms": 10.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 26.9116338560783,
+        "violation_rate": 0.269116338560783,
+        "violations": 19357
+      },
+      {
+        "deadline_ms": 20.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.004170837504170838,
+        "violation_rate": 4.170837504170838e-05,
+        "violations": 3
+      },
+      {
+        "deadline_ms": 30.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 50.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "deadline_ms": 100.0,
+        "evaluated_frames": 71928,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "valid": true,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      }
+    ],
+    "final_confusion_matrix": {
+      "labels": [
+        "CLEAR",
+        "CROSSING_ALERT"
+      ],
+      "matrix": [
+        [
+          19079,
+          432
+        ],
+        [
+          1490,
+          3758
+        ]
+      ],
+      "raw_counts": {
+        "false_negative": 1490,
+        "false_positive": 432,
+        "true_negative": 19079,
+        "true_positive": 3758
+      },
+      "source_candidate": "executorch_xnnpack_fp32_t2",
+      "source_split": "test"
+    },
+    "heldout_test": [
+      {
+        "auprc": 0.8772704082157131,
+        "confirmation_passed": true,
+        "crossing_recall": 0.7160823170731707,
+        "event_recall": 0.95,
+        "f1": 0.7963551599915236,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "model_size_bytes": 6200347,
+        "p95_ms": 11.6504254,
+        "p99_ms": 11.969609920000002,
+        "throughput_fps": 90.86959009367449
+      },
+      {
+        "auprc": 0.8772705903571244,
+        "confirmation_passed": true,
+        "crossing_recall": 0.7160823170731707,
+        "event_recall": 0.95,
+        "f1": 0.7963551599915236,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "model_size_bytes": 6108036,
+        "p95_ms": 2.239875,
+        "p99_ms": 2.35459308,
+        "throughput_fps": 481.07143328683793
+      }
+    ],
+    "latency": [
+      {
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "p95_ms": 11.5807626,
+        "p99_ms": 12.234103929999996,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "p95_ms": 2.90425,
+        "p99_ms": 3.0396525699999994,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "p95_ms": 2.4470539499999995,
+        "p99_ms": 2.5739662499999993,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "p95_ms": 1.798584,
+        "p99_ms": 1.9082693199999996,
+        "valid": false
+      },
+      {
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "p95_ms": 5.127167,
+        "p99_ms": 5.244641229999999,
+        "valid": true
+      },
+      {
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "p95_ms": 2.608417,
+        "p99_ms": 2.6735912499999994,
+        "valid": false
+      },
+      {
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "p95_ms": 10.377235299999999,
+        "p99_ms": 10.66175416,
+        "valid": true
+      }
+    ],
+    "model_size": [
+      {
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "model_size_bytes": 6200347,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "model_size_bytes": 6108036,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "model_size_bytes": 6108036,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "model_size_bytes": 1721732,
+        "valid": false
+      },
+      {
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "model_size_bytes": 6085133,
+        "valid": true
+      },
+      {
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "model_size_bytes": 1844576,
+        "valid": false
+      },
+      {
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "model_size_bytes": 6185577,
+        "valid": true
+      }
+    ],
+    "quality_latency": [
+      {
+        "auprc": 0.8593147901272395,
+        "crossing_recall": 0.7257688723205965,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "p95_ms": 11.5807626,
+        "valid": true
+      },
+      {
+        "auprc": 0.8593146857972307,
+        "crossing_recall": 0.7257688723205965,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "p95_ms": 2.90425,
+        "valid": true
+      },
+      {
+        "auprc": 0.8593146857972307,
+        "crossing_recall": 0.7257688723205965,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "p95_ms": 2.4470539499999995,
+        "valid": true
+      },
+      {
+        "auprc": 0.5822874064886846,
+        "crossing_recall": 0.4205498602050326,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "p95_ms": 1.798584,
+        "valid": false
+      },
+      {
+        "auprc": 0.859315060308309,
+        "crossing_recall": 0.7255358807082946,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "p95_ms": 5.127167,
+        "valid": true
+      },
+      {
+        "auprc": 0.2644438636271517,
+        "crossing_recall": 0.00023299161230195712,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "p95_ms": 2.608417,
+        "valid": false
+      },
+      {
+        "auprc": 0.8593147901272395,
+        "crossing_recall": 0.7257688723205965,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "p95_ms": 10.377235299999999,
+        "valid": true
+      }
+    ],
+    "selection_split": "validation",
+    "throughput": [
+      {
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "throughput_fps": 94.40905500046858,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "throughput_fps": 366.07222572284434,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "throughput_fps": 442.2270224334734,
+        "valid": true
+      },
+      {
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "throughput_fps": 594.2508873513982,
+        "valid": false
+      },
+      {
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "throughput_fps": 204.031065292261,
+        "valid": true
+      },
+      {
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "throughput_fps": 400.9020496210785,
+        "valid": false
+      },
+      {
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "throughput_fps": 101.44836452865576,
+        "valid": true
+      }
+    ],
+    "weather_recall": [
+      {
+        "crossing_recall": 0.8271690286899412,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "source_category": "standard",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.5160829163688349,
+        "key": "eager_fp32",
+        "label": "PyTorch eager FP32 (1 thread)",
+        "source_category": "adverse_weather",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.8271690286899412,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "source_category": "standard",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.5160829163688349,
+        "key": "executorch_xnnpack_fp32_t1",
+        "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+        "source_category": "adverse_weather",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.8271690286899412,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "source_category": "standard",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.5160829163688349,
+        "key": "executorch_xnnpack_fp32_t2",
+        "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+        "source_category": "adverse_weather",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.600069132388524,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "source_category": "standard",
+        "valid": false
+      },
+      {
+        "crossing_recall": 0.04932094353109364,
+        "key": "executorch_xnnpack_int8_t2",
+        "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+        "source_category": "adverse_weather",
+        "valid": false
+      },
+      {
+        "crossing_recall": 0.8268233667473212,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "source_category": "standard",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.5160829163688349,
+        "key": "onnxruntime_fp32",
+        "label": "ONNX Runtime FP32 (1 thread)",
+        "source_category": "adverse_weather",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.0,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "source_category": "standard",
+        "valid": false
+      },
+      {
+        "crossing_recall": 0.0007147962830593281,
+        "key": "onnxruntime_int8",
+        "label": "ONNX Runtime static INT8 (1 thread)",
+        "source_category": "adverse_weather",
+        "valid": false
+      },
+      {
+        "crossing_recall": 0.8271690286899412,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "source_category": "standard",
+        "valid": true
+      },
+      {
+        "crossing_recall": 0.5160829163688349,
+        "key": "torchscript_fp32",
+        "label": "TorchScript FP32 (1 thread)",
+        "source_category": "adverse_weather",
+        "valid": true
+      }
+    ]
+  },
+  "report_kind": "crossing_model_arm_optimization",
+  "schema_version": 2,
+  "selection": {
+    "frozen_before_test": true,
+    "frozen_candidate_key": "executorch_xnnpack_fp32_t2",
+    "ranking": [
+      "executorch_xnnpack_fp32_t2",
+      "executorch_xnnpack_fp32_t1",
+      "onnxruntime_fp32",
+      "torchscript_fp32",
+      "eager_fp32"
+    ],
+    "ranking_rule": "valid first; lowest decoded_rgb_to_decision p95_ms, then p99_ms, then explicit portability",
+    "source_split": "validation",
+    "winner_key": "executorch_xnnpack_fp32_t2"
+  },
+  "source_evidence": {
+    "candidate_metadata_sha256": "6a5411d85a9216701a9ad4eacdcfb3b3849917b1696476c6663861d579db7807",
+    "dataset_audit_sha256": "f75d7013b93b710298da58cd2f3cd921fa3c08944302c79192e7616a4a020d68",
+    "dataset_fingerprint_evidence_sha256": "718349cb50450c568d2544a6fdc950852a6769569d664a861833b50bc4f616b2",
+    "frozen_evaluation_identity_sha256": "23799294f4246f5ab0ff0a93a1ff15e8802339634abdeb5da91f416a18431b47",
+    "frozen_evaluation_quality_sha256": "cb3deba33e37fc59a7473222280fb45582b2171c3bb8558a9b331c8ab2ade7b7",
+    "model_freeze_sha256": "5ada4fb64483aa04975c7eaf98ccb461e413605733642cb317d5062518733ced",
+    "training_config_sha256": "5e913dfa5f8e6b9d3ff9d1bd502ccde5e23bb13a30af18c3c0e06fd4026c8721",
+    "training_summary_sha256": "2d176fa75c367c50b64074cc5cc546ac07c4bab917467509a856ed9a034a3db7"
+  },
+  "validation_candidates": [
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 100.0,
+          "violation_rate": 1.0,
+          "violations": 71928
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 99.10744077410743,
+          "violation_rate": 0.9910744077410744,
+          "violations": 71286
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.008341675008341676,
+          "violation_rate": 8.341675008341675e-05,
+          "violations": 6
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0027805583361138917,
+          "violation_rate": 2.7805583361138918e-05,
+          "violations": 2
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "d9c58c73fb129ee6d54e6c50ff741de7f28af89c2bcf0b28b313243335f0dda9",
+        "directory_name": "eager_fp32",
+        "evidence_sha256": "68ca123afd6876644aead78d2e97165f4e28cc9039bbd6d38fefff5d066216fc",
+        "files": {
+          "config.json": {
+            "sha256": "d9c58c73fb129ee6d54e6c50ff741de7f28af89c2bcf0b28b313243335f0dda9",
+            "size_bytes": 5254
+          },
+          "environment.json": {
+            "sha256": "57c5f6e1835d846b2e2525e96cd468e3468fbb8225bd4c0a1ee28537ed49b0f4",
+            "size_bytes": 3427
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "750e916cfb1e7136c0525a6056b6f5ff7d6852ed3447ad8e0780bbd65020eeb1",
+            "size_bytes": 40966197
+          },
+          "summary.csv": {
+            "sha256": "ca387ee994409ccec91bcf7b7d03b4fb9b6af29579720806634908ce9535b1d8",
+            "size_bytes": 13469
+          },
+          "summary.json": {
+            "sha256": "497fa222bfb403b1bcaff99b2e437b527a4aa7324ab70f90aae5b58a6d914c76",
+            "size_bytes": 10931
+          }
+        },
+        "summary_sha256": "497fa222bfb403b1bcaff99b2e437b527a4aa7324ab70f90aae5b58a6d914c76"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.7257688723205965,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 1.0,
+            "candidate_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.8593147901272395,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.7424621618400667,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": true
+      },
+      "key": "eager_fp32",
+      "label": "PyTorch eager FP32 (1 thread)",
+      "metadata": {},
+      "optimization_class": "generic",
+      "optimization_stage": 0,
+      "performance": {
+        "model_size_bytes": 6200347,
+        "p50_ms": 10.433125,
+        "p95_ms": 11.5807626,
+        "p99_ms": 12.234103929999996,
+        "peak_rss_bytes": 523501568,
+        "peak_rss_delta_bytes": 20316160,
+        "post_warmup_rss_bytes": 503185408,
+        "relative_p95_gain_percent": 0.0,
+        "throughput_fps": 94.40905500046858
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.8593147901272395,
+        "confusion_matrix": {
+          "false_negative": 1177,
+          "false_positive": 984,
+          "true_negative": 18700,
+          "true_positive": 3115
+        },
+        "crossing_recall": 0.7257688723205965,
+        "detected_events": 19,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 1.0,
+        "f1": 0.7424621618400667,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7599414491339351,
+        "weather_recall": {
+          "adverse_weather": 0.5160829163688349,
+          "standard": 0.8271690286899412
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/training-final/best.pt",
+        "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+        "artifact_size_bytes": 6200347,
+        "backend": "torch-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "eager",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "startup_ns": 12572750
+      },
+      "valid": true
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.008341675008341676,
+          "violation_rate": 8.341675008341675e-05,
+          "violations": 6
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0013902791680569459,
+          "violation_rate": 1.3902791680569459e-05,
+          "violations": 1
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "3f58c3b1a2f6722dfe50e23c670a8ff0401dcc53bf476e23c2c025d8a5551bff",
+        "directory_name": "executorch_xnnpack_fp32_t1",
+        "evidence_sha256": "d62ed9d8018cee6b98c4ae07b6344b37b30e2526ad9c95a5b5373065d02ad21c",
+        "files": {
+          "config.json": {
+            "sha256": "3f58c3b1a2f6722dfe50e23c670a8ff0401dcc53bf476e23c2c025d8a5551bff",
+            "size_bytes": 5864
+          },
+          "environment.json": {
+            "sha256": "e30530b8302032fed5592bdaa7a15b787437a4b2dd4495714188641c226589a7",
+            "size_bytes": 4065
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "6a7a9da45edf76f45b15849eb5f88d98d4e1a3b79d931b8f083ca02a0123b823",
+            "size_bytes": 40876456
+          },
+          "summary.csv": {
+            "sha256": "c8b09703cd04e4dcc6d232fecd534fc7d95ac85b8ec4942f8e5f52c1c95555b3",
+            "size_bytes": 13965
+          },
+          "summary.json": {
+            "sha256": "5cb331b7ef6da2daeb4f43eb4c49f5c2f78efe7755f2825c0a20dbedb7abb672",
+            "size_bytes": 11430
+          }
+        },
+        "summary_sha256": "5cb331b7ef6da2daeb4f43eb4c49f5c2f78efe7755f2825c0a20dbedb7abb672"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.7257688723205965,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 1.0,
+            "candidate_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.8593146857972307,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 1.2141069844602496e-07,
+            "passed": true,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.7424621618400667,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": true
+      },
+      "key": "executorch_xnnpack_fp32_t1",
+      "label": "ExecuTorch/XNNPACK FP32 (1 verified thread)",
+      "metadata": {},
+      "optimization_class": "arm_relevant",
+      "optimization_stage": 2,
+      "performance": {
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.72025,
+        "p95_ms": 2.90425,
+        "p99_ms": 3.0396525699999994,
+        "peak_rss_bytes": 586809344,
+        "peak_rss_delta_bytes": 19283968,
+        "post_warmup_rss_bytes": 567525376,
+        "relative_p95_gain_percent": 74.92177242282817,
+        "throughput_fps": 366.07222572284434
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.8593146857972307,
+        "confusion_matrix": {
+          "false_negative": 1177,
+          "false_positive": 984,
+          "true_negative": 18700,
+          "true_positive": 3115
+        },
+        "crossing_recall": 0.7257688723205965,
+        "detected_events": 19,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 1.0,
+        "f1": 0.7424621618400667,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7599414491339351,
+        "weather_recall": {
+          "adverse_weather": 0.5160829163688349,
+          "standard": 0.8271690286899412
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte",
+        "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+        "artifact_size_bytes": 6108036,
+        "backend": "executorch-xnnpack-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "delegation_manifest_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+        "device": "cpu",
+        "execution_mode": "executorch-xnnpack",
+        "executorch_version": "1.3.1",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+        "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+        "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+        "startup_ns": 1324522667,
+        "xnnpack_backend_registered": true,
+        "xnnpack_delegate_call_count": 1
+      },
+      "valid": true
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.004170837504170838,
+          "violation_rate": 4.170837504170838e-05,
+          "violations": 3
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "fc3c03c1bc23415d2bb5da2aa15d30038715f76884035f1777d3b1ed9baa5924",
+        "directory_name": "executorch_xnnpack_fp32_t2",
+        "evidence_sha256": "53aeb106944e8788c82038928b4ef0285ec6196fadab39c08b80dd02ab84daea",
+        "files": {
+          "config.json": {
+            "sha256": "fc3c03c1bc23415d2bb5da2aa15d30038715f76884035f1777d3b1ed9baa5924",
+            "size_bytes": 5864
+          },
+          "environment.json": {
+            "sha256": "558844d26e32ae60d1b46d959699f6884603512a346ea3b442f3eb3cfb6942c3",
+            "size_bytes": 4065
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "fa911f10cb4e963a7d6018333a92f4286cbfb375b6bd9054cc9f8c496b646860",
+            "size_bytes": 40884538
+          },
+          "summary.csv": {
+            "sha256": "b7dddd816d1aeb90dcc793a5402d63457bc2b53d1430b4cc2c3fdd5a7af7f10e",
+            "size_bytes": 13917
+          },
+          "summary.json": {
+            "sha256": "04d77d27dac1b42f3a72d033093fc1a6ada26f16ab964d9fb0738635615f3345",
+            "size_bytes": 11382
+          }
+        },
+        "summary_sha256": "04d77d27dac1b42f3a72d033093fc1a6ada26f16ab964d9fb0738635615f3345"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.7257688723205965,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 1.0,
+            "candidate_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.8593146857972307,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 1.2141069844602496e-07,
+            "passed": true,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.7424621618400667,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": true
+      },
+      "key": "executorch_xnnpack_fp32_t2",
+      "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+      "metadata": {},
+      "optimization_class": "arm_relevant",
+      "optimization_stage": 3,
+      "performance": {
+        "model_size_bytes": 6108036,
+        "p50_ms": 2.266979,
+        "p95_ms": 2.4470539499999995,
+        "p99_ms": 2.5739662499999993,
+        "peak_rss_bytes": 587579392,
+        "peak_rss_delta_bytes": 20889600,
+        "post_warmup_rss_bytes": 566689792,
+        "relative_p95_gain_percent": 78.86966485264107,
+        "throughput_fps": 442.2270224334734
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.8593146857972307,
+        "confusion_matrix": {
+          "false_negative": 1177,
+          "false_positive": 984,
+          "true_negative": 18700,
+          "true_positive": 3115
+        },
+        "crossing_recall": 0.7257688723205965,
+        "detected_events": 19,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 1.0,
+        "f1": 0.7424621618400667,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7599414491339351,
+        "weather_recall": {
+          "adverse_weather": 0.5160829163688349,
+          "standard": 0.8271690286899412
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte",
+        "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+        "artifact_size_bytes": 6108036,
+        "backend": "executorch-xnnpack-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 2,
+        "delegation_manifest_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+        "device": "cpu",
+        "execution_mode": "executorch-xnnpack",
+        "executorch_version": "1.3.1",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+        "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+        "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+        "startup_ns": 1289313250,
+        "xnnpack_backend_registered": true,
+        "xnnpack_delegate_call_count": 1
+      },
+      "valid": true
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "7905564f6226cb9a1f4be3d6d8eb54a9aef7688dfc9509a8d5e3eac5d7136997",
+        "directory_name": "executorch_xnnpack_int8_t2",
+        "evidence_sha256": "6401b826c24a296e13cf7f5d79964080ed8083ee19db2182092127fce5183bb0",
+        "files": {
+          "config.json": {
+            "sha256": "7905564f6226cb9a1f4be3d6d8eb54a9aef7688dfc9509a8d5e3eac5d7136997",
+            "size_bytes": 6310
+          },
+          "environment.json": {
+            "sha256": "82b5c763e9ac195a2e247f031a61a9bf3b860649eee5ca31c615873dd4060a61",
+            "size_bytes": 4538
+          },
+          "events.jsonl": {
+            "sha256": "408c8d38cd4b22b105cfb9b857413271c35ebba39926d41bc13ede40891032c7",
+            "size_bytes": 5534
+          },
+          "raw_frames.jsonl": {
+            "sha256": "d7f74be2c9b180926b1380528308f9a2fd31fe74e4c47984613dc37a8b040ab5",
+            "size_bytes": 40629160
+          },
+          "summary.csv": {
+            "sha256": "2fa516306f7ca3d736a11876facd4ee0a97e92c394bf565ee5d6edca404c3736",
+            "size_bytes": 14321
+          },
+          "summary.json": {
+            "sha256": "f9c1cb756df7fa2b64330ee0c24498c4eae5239384e1e68ff3b24d4b94a8ec76",
+            "size_bytes": 11789
+          }
+        },
+        "summary_sha256": "f9c1cb756df7fa2b64330ee0c24498c4eae5239384e1e68ff3b24d4b94a8ec76"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.4205498602050326,
+            "candidate_raw_counts": {
+              "false_negative": 2487,
+              "true_positive": 1805
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.3052190121155639,
+            "passed": false,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 0.9473684210526315,
+            "candidate_raw_counts": {
+              "detected_events": 18,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.052631578947368474,
+            "passed": false,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.5822874064886846,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 0.3223817241613347,
+            "passed": false,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.5382436260623229,
+            "candidate_raw_counts": {
+              "false_negative": 2487,
+              "false_positive": 610,
+              "true_positive": 1805
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.20421853577774385,
+            "passed": false,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": false
+      },
+      "key": "executorch_xnnpack_int8_t2",
+      "label": "ExecuTorch/XNNPACK PT2E INT8 (2 verified threads)",
+      "metadata": {},
+      "optimization_class": "arm_relevant",
+      "optimization_stage": 1,
+      "performance": {
+        "model_size_bytes": 1721732,
+        "p50_ms": 1.684083,
+        "p95_ms": 1.798584,
+        "p99_ms": 1.9082693199999996,
+        "peak_rss_bytes": 585760768,
+        "peak_rss_delta_bytes": 19185664,
+        "post_warmup_rss_bytes": 566575104,
+        "relative_p95_gain_percent": 84.4692093075114,
+        "throughput_fps": 594.2508873513982
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.5822874064886846,
+        "confusion_matrix": {
+          "false_negative": 2487,
+          "false_positive": 610,
+          "true_negative": 19074,
+          "true_positive": 1805
+        },
+        "crossing_recall": 0.4205498602050326,
+        "detected_events": 18,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 0.9473684210526315,
+        "f1": 0.5382436260623229,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7474120082815735,
+        "weather_recall": {
+          "adverse_weather": 0.04932094353109364,
+          "standard": 0.600069132388524
+        }
+      },
+      "runtime": {
+        "artifact_conversion_ns": 32296258541,
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-int8/model.int8.pte",
+        "artifact_sha256": "115bbe29441f85d745f6a156b0a33ec259ef07f5381927781d07cc755927fdd7",
+        "artifact_size_bytes": 1721732,
+        "backend": "executorch-xnnpack-int8-cpu",
+        "calibration_source_sha256": "0e11222b01cadc47a710391445dc26f5983bd6044182d2bc01a103164327b2ff",
+        "calibration_tensor_sha256": "c899d6a01c4b1ea7b89e0fb9ac8277b66633f4d74ea68d83c6a6bdaeb9905d3b",
+        "conversion_ns": 0,
+        "cpu_threads": 2,
+        "device": "cpu",
+        "execution_mode": "executorch-xnnpack-static-int8",
+        "executorch_version": "1.3.1",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "int8",
+        "quantization_config_sha256": "1a17854c7017da517fffbc28c0294cec074cf67f5d8db5b59092768dd5ac7dcb",
+        "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+        "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+        "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+        "sidecar_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/executorch-int8/model.int8.pte.int8.json",
+        "sidecar_sha256": "f5b12a18d0e0a533a52fbc785e2394778e48bd28c55b9cb3a9737b0beac2d7cf",
+        "startup_ns": 1363838958,
+        "xnnpack_backend_registered": true,
+        "xnnpack_delegate_call_count": 1
+      },
+      "valid": false
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 21.910799688577466,
+          "violation_rate": 0.21910799688577468,
+          "violations": 15760
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0027805583361138917,
+          "violation_rate": 2.7805583361138918e-05,
+          "violations": 2
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0013902791680569459,
+          "violation_rate": 1.3902791680569459e-05,
+          "violations": 1
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "a90bc7bb013d97d77a9e72b0e4a22cf4d2e97b96ac76a3ba69eb5a1be0fdf44d",
+        "directory_name": "onnxruntime_fp32",
+        "evidence_sha256": "5b8432e6afd9760548d8d7f51fefa0fc932dbf64d45a8cf4c7308c161ea83ae8",
+        "files": {
+          "config.json": {
+            "sha256": "a90bc7bb013d97d77a9e72b0e4a22cf4d2e97b96ac76a3ba69eb5a1be0fdf44d",
+            "size_bytes": 5287
+          },
+          "environment.json": {
+            "sha256": "477c2890759e0dd0df73acd18b97aa9e3a2ddbf7042e4e712622ef6561c75d2b",
+            "size_bytes": 3466
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "fbacb38ee2692828e440f5b1dd3b09481b57ee9e0b454ac53fff20c62b4c0324",
+            "size_bytes": 40866771
+          },
+          "summary.csv": {
+            "sha256": "65a981c5ec70a2d433a46eb0c7e307f6ce4a7740f8f3f2db5c1828de77150c66",
+            "size_bytes": 13461
+          },
+          "summary.json": {
+            "sha256": "b53cafdec0b035a4f781834bfdf0be33c10a80d3951c1778b9bff2c573856ce1",
+            "size_bytes": 10923
+          }
+        },
+        "summary_sha256": "b53cafdec0b035a4f781834bfdf0be33c10a80d3951c1778b9bff2c573856ce1"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.7255358807082946,
+            "candidate_raw_counts": {
+              "false_negative": 1178,
+              "true_positive": 3114
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.0002329916123019471,
+            "passed": true,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 1.0,
+            "candidate_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.859315060308309,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.7423122765196662,
+            "candidate_raw_counts": {
+              "false_negative": 1178,
+              "false_positive": 984,
+              "true_positive": 3114
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.00014988532040050018,
+            "passed": true,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": true
+      },
+      "key": "onnxruntime_fp32",
+      "label": "ONNX Runtime FP32 (1 thread)",
+      "metadata": {},
+      "optimization_class": "generic",
+      "optimization_stage": 2,
+      "performance": {
+        "model_size_bytes": 6085133,
+        "p50_ms": 4.866833,
+        "p95_ms": 5.127167,
+        "p99_ms": 5.244641229999999,
+        "peak_rss_bytes": 547307520,
+        "peak_rss_delta_bytes": 18497536,
+        "post_warmup_rss_bytes": 528809984,
+        "relative_p95_gain_percent": 55.72686206347067,
+        "throughput_fps": 204.031065292261
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.859315060308309,
+        "confusion_matrix": {
+          "false_negative": 1178,
+          "false_positive": 984,
+          "true_negative": 18700,
+          "true_positive": 3114
+        },
+        "crossing_recall": 0.7255358807082946,
+        "detected_events": 19,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 1.0,
+        "f1": 0.7423122765196662,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7598828696925329,
+        "weather_recall": {
+          "adverse_weather": 0.5160829163688349,
+          "standard": 0.8268233667473212
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/onnx-fp32/model.onnx",
+        "artifact_sha256": "c157f496859a6d672febdce9047c0fd7a958e17a97e9dfb15e217ebd030f69fe",
+        "artifact_size_bytes": 6085133,
+        "backend": "onnxruntime-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "onnxruntime",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "startup_ns": 107511542
+      },
+      "valid": true
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0013902791680569459,
+          "violation_rate": 1.3902791680569459e-05,
+          "violations": 1
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "b6c29aec1f51d2d36fe8ef1c612532919cb4a3e423b75d10aa48332f24985787",
+        "directory_name": "onnxruntime_int8",
+        "evidence_sha256": "96287438e92a38bfb88b7627409cacff4cd2346b242549cf37a5370ccee079a8",
+        "files": {
+          "config.json": {
+            "sha256": "b6c29aec1f51d2d36fe8ef1c612532919cb4a3e423b75d10aa48332f24985787",
+            "size_bytes": 5713
+          },
+          "environment.json": {
+            "sha256": "f49f5520b1f5b1e77ee0172f48a1b99ce8779920a7384a409b9f0040aceabdca",
+            "size_bytes": 3911
+          },
+          "events.jsonl": {
+            "sha256": "063aef6d499ea7175707aa35924a984b452159917197385f5485d5c9945be9b2",
+            "size_bytes": 5489
+          },
+          "raw_frames.jsonl": {
+            "sha256": "27d9dd7c4d5fa8973e9b334985868dabfa02f37502546df70c8bb26326405a25",
+            "size_bytes": 40737197
+          },
+          "summary.csv": {
+            "sha256": "fabe572229f3b36e2d1a966ad1e69b2ac330fff1fc0cae90428df3e692fabdaf",
+            "size_bytes": 13577
+          },
+          "summary.json": {
+            "sha256": "c644716dae52944794265bddb60fe66ae233c18c9c92a6f4060ee16bc52061d7",
+            "size_bytes": 11071
+          }
+        },
+        "summary_sha256": "c644716dae52944794265bddb60fe66ae233c18c9c92a6f4060ee16bc52061d7"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.00023299161230195712,
+            "candidate_raw_counts": {
+              "false_negative": 4291,
+              "true_positive": 1
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.7255358807082946,
+            "passed": false,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 0.05263157894736842,
+            "candidate_raw_counts": {
+              "detected_events": 1,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.9473684210526316,
+            "passed": false,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.2644438636271517,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 0.6922619432769272,
+            "passed": false,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.0004658746797111577,
+            "candidate_raw_counts": {
+              "false_negative": 4291,
+              "false_positive": 0,
+              "true_positive": 1
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.7419962871603556,
+            "passed": false,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": false
+      },
+      "key": "onnxruntime_int8",
+      "label": "ONNX Runtime static INT8 (1 thread)",
+      "metadata": {},
+      "optimization_class": "generic",
+      "optimization_stage": 1,
+      "performance": {
+        "model_size_bytes": 1844576,
+        "p50_ms": 2.483541,
+        "p95_ms": 2.608417,
+        "p99_ms": 2.6735912499999994,
+        "peak_rss_bytes": 558825472,
+        "peak_rss_delta_bytes": 18825216,
+        "post_warmup_rss_bytes": 540000256,
+        "relative_p95_gain_percent": 77.4762933142244,
+        "throughput_fps": 400.9020496210785
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.2644438636271517,
+        "confusion_matrix": {
+          "false_negative": 4291,
+          "false_positive": 0,
+          "true_negative": 19684,
+          "true_positive": 1
+        },
+        "crossing_recall": 0.00023299161230195712,
+        "detected_events": 1,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 0.05263157894736842,
+        "f1": 0.0004658746797111577,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 1.0,
+        "weather_recall": {
+          "adverse_weather": 0.0007147962830593281,
+          "standard": 0.0
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/ort-int8/model.int8.qdq.onnx",
+        "artifact_sha256": "4b44ad404d74567d53a13200c8852fefd6b94e32ef258e4868c73b6a4c874579",
+        "artifact_size_bytes": 1844576,
+        "backend": "onnxruntime-cpu",
+        "calibration_source_sha256": "9a36ad37101c03bb7a0305b1da7af86f98aaf8413371a7b593f71a8ee4a9771e",
+        "calibration_tensor_sha256": "4673d9834f523f1e4e1c95e98dfacbb97ff6432da1637a5cdb874aab9166fa63",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "onnxruntime-static-qdq",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "int8",
+        "quantization_config_sha256": "9d3a301345883112e036ee4a377e038666325ab52667e98438b0e40b5a7789ae",
+        "quantization_metadata_sha256": "cbbfaefe7822fe61c82a33dff183135f1e8306ad69ac1f88e418bd53ee70c87f",
+        "startup_ns": 51916708
+      },
+      "valid": false
+    },
+    {
+      "deadlines": [
+        {
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 100.0,
+          "violation_rate": 1.0,
+          "violations": 71928
+        },
+        {
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 26.9116338560783,
+          "violation_rate": 0.269116338560783,
+          "violations": 19357
+        },
+        {
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.004170837504170838,
+          "violation_rate": 4.170837504170838e-05,
+          "violations": 3
+        },
+        {
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        },
+        {
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "violation_percentage": 0.0,
+          "violation_rate": 0.0,
+          "violations": 0
+        }
+      ],
+      "evaluation_split": "validation",
+      "evidence": {
+        "config_sha256": "3301bfda16ce2c943b04a4f679ea8630cf42975d636b5d520e164ebd2178ef87",
+        "directory_name": "torchscript_fp32",
+        "evidence_sha256": "26e3bc2d24ded26f301495477e851ecc75d8741ea487148c8eb29350e284cc8d",
+        "files": {
+          "config.json": {
+            "sha256": "3301bfda16ce2c943b04a4f679ea8630cf42975d636b5d520e164ebd2178ef87",
+            "size_bytes": 5287
+          },
+          "environment.json": {
+            "sha256": "668c9749853d64c00b7d187204c3185f7519d3b9ac17ea5d79dc21b8e9e70963",
+            "size_bytes": 3460
+          },
+          "events.jsonl": {
+            "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+            "size_bytes": 5543
+          },
+          "raw_frames.jsonl": {
+            "sha256": "1d4c67940c78699ee2ecbe317b8924f622b89d869351364bedd059ad8c7bbd99",
+            "size_bytes": 40920721
+          },
+          "summary.csv": {
+            "sha256": "17a6653316d7bf054a5751515241d73b9cd703f6588b3817eddc8737195e5df6",
+            "size_bytes": 13503
+          },
+          "summary.json": {
+            "sha256": "014af0f78ff9f583ee3bb6b48170a9f7b910184dc08e11af7c68326173d5778e",
+            "size_bytes": 10965
+          }
+        },
+        "summary_sha256": "014af0f78ff9f583ee3bb6b48170a9f7b910184dc08e11af7c68326173d5778e"
+      },
+      "guardrails": {
+        "checks": [
+          {
+            "candidate": 0.7257688723205965,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "crossing_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7257688723205965,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "true_positive": 3115
+            }
+          },
+          {
+            "candidate": 1.0,
+            "candidate_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.0,
+            "metric": "event_recall",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 1.0,
+            "reference_raw_counts": {
+              "detected_events": 19,
+              "distinct_events": 19
+            }
+          },
+          {
+            "candidate": 0.8593147901272395,
+            "candidate_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            },
+            "comparison": "relative_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "auprc",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.8593147901272395,
+            "reference_raw_counts": {
+              "evaluated_frames": 23976,
+              "negative_labels": 19684,
+              "positive_labels": 4292
+            }
+          },
+          {
+            "candidate": 0.7424621618400667,
+            "candidate_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            },
+            "comparison": "absolute_drop",
+            "maximum_allowed_drop": 0.01,
+            "metric": "f1",
+            "observed_drop": 0.0,
+            "passed": true,
+            "reference": 0.7424621618400667,
+            "reference_raw_counts": {
+              "false_negative": 1177,
+              "false_positive": 984,
+              "true_positive": 3115
+            }
+          }
+        ],
+        "passed": true
+      },
+      "key": "torchscript_fp32",
+      "label": "TorchScript FP32 (1 thread)",
+      "metadata": {},
+      "optimization_class": "generic",
+      "optimization_stage": 2,
+      "performance": {
+        "model_size_bytes": 6185577,
+        "p50_ms": 9.7608955,
+        "p95_ms": 10.377235299999999,
+        "p99_ms": 10.66175416,
+        "peak_rss_bytes": 536363008,
+        "peak_rss_delta_bytes": 18300928,
+        "post_warmup_rss_bytes": 518062080,
+        "relative_p95_gain_percent": 10.392470181540558,
+        "throughput_fps": 101.44836452865576
+      },
+      "portability": "portable",
+      "quality": {
+        "auprc": 0.8593147901272395,
+        "confusion_matrix": {
+          "false_negative": 1177,
+          "false_positive": 984,
+          "true_negative": 18700,
+          "true_positive": 3115
+        },
+        "crossing_recall": 0.7257688723205965,
+        "detected_events": 19,
+        "distinct_events": 19,
+        "evaluated_frames": 23976,
+        "event_recall": 1.0,
+        "f1": 0.7424621618400667,
+        "negative_labels": 19684,
+        "positive_labels": 4292,
+        "precision": 0.7599414491339351,
+        "weather_recall": {
+          "adverse_weather": 0.5160829163688349,
+          "standard": 0.8271690286899412
+        }
+      },
+      "runtime": {
+        "artifact_path": "/Users/shivamarora/Documents/Code/arm-hackathon/results/crossing/artifacts/torchscript/model.pt",
+        "artifact_sha256": "bc45db6405cca411a886ae7b7509f3f23cf5989b7ff258549e69870cc1060095",
+        "artifact_size_bytes": 6185577,
+        "backend": "torch-cpu",
+        "conversion_ns": 27407500,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "torchscript",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "startup_ns": 39106500
+      },
+      "valid": true
+    }
+  ],
+  "winner": {
+    "heldout_test_quality_guardrails_passed": true,
+    "heldout_test_vs_reference": {
+      "artifact_size": {
+        "candidate_bytes": 6108036,
+        "change_bytes": -92311,
+        "change_percent": -1.4888037717889016,
+        "reference_bytes": 6200347
+      },
+      "deadlines": [
+        {
+          "candidate_violations": 5,
+          "deadline_ms": 5.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 74277
+        },
+        {
+          "candidate_violations": 2,
+          "deadline_ms": 10.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 74277
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 20.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 1
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 30.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 0
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 50.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 0
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 100.0,
+          "evaluated_frames": 74277,
+          "reference_violations": 0
+        }
+      ],
+      "p50": {
+        "candidate_ms": 2.07825,
+        "reduction_percent": 80.99016693345528,
+        "reference_ms": 10.9325,
+        "speedup": 5.2604354625285685
+      },
+      "p95": {
+        "candidate_ms": 2.239875,
+        "reduction_percent": 80.77430717680059,
+        "reference_ms": 11.6504254,
+        "speedup": 5.201373023048161
+      },
+      "p99": {
+        "candidate_ms": 2.35459308,
+        "reduction_percent": 80.32857297992884,
+        "reference_ms": 11.969609920000002,
+        "speedup": 5.083515288340184
+      },
+      "peak_rss": {
+        "candidate_bytes": 587415552,
+        "change_bytes": 62996480,
+        "change_percent": 12.012621844538865,
+        "reference_bytes": 524419072
+      },
+      "throughput": {
+        "candidate_fps": 481.07143328683793,
+        "increase_percent": 429.4086094048813,
+        "reference_fps": 90.86959009367449,
+        "speedup": 5.294086094048813
+      },
+      "timing_scope": "decoded_rgb_to_decision"
+    },
+    "key": "executorch_xnnpack_fp32_t2",
+    "label": "ExecuTorch/XNNPACK FP32 (2 verified threads)",
+    "optimization_class": "arm_relevant",
+    "portability": "portable",
+    "test_reranking_performed": false,
+    "validation_quality_guardrails_passed": true,
+    "validation_vs_reference": {
+      "artifact_size": {
+        "candidate_bytes": 6108036,
+        "change_bytes": -92311,
+        "change_percent": -1.4888037717889016,
+        "reference_bytes": 6200347
+      },
+      "deadlines": [
+        {
+          "candidate_violations": 3,
+          "deadline_ms": 5.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 71928
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 10.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 71286
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 20.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 6
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 30.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 2
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 50.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 0
+        },
+        {
+          "candidate_violations": 0,
+          "deadline_ms": 100.0,
+          "evaluated_frames": 71928,
+          "reference_violations": 0
+        }
+      ],
+      "p50": {
+        "candidate_ms": 2.266979,
+        "reduction_percent": 78.27133289402745,
+        "reference_ms": 10.433125,
+        "speedup": 4.602215106536056
+      },
+      "p95": {
+        "candidate_ms": 2.4470539499999995,
+        "reduction_percent": 78.86966485264107,
+        "reference_ms": 11.5807626,
+        "speedup": 4.732532603132841
+      },
+      "p99": {
+        "candidate_ms": 2.5739662499999993,
+        "reduction_percent": 78.96072924729518,
+        "reference_ms": 12.234103929999996,
+        "speedup": 4.753016450779026
+      },
+      "peak_rss": {
+        "candidate_bytes": 587579392,
+        "change_bytes": 64077824,
+        "change_percent": 12.240235353029544,
+        "reference_bytes": 523501568
+      },
+      "throughput": {
+        "candidate_fps": 442.2270224334734,
+        "increase_percent": 368.41589763956273,
+        "reference_fps": 94.40905500046858,
+        "speedup": 4.6841589763956275
+      },
+      "timing_scope": "decoded_rgb_to_decision"
+    }
+  }
+}
