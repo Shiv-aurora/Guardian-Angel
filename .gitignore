@@ -29,6 +29,25 @@ data/aeb-v1/annotations/*
 !data/aeb-v1/telemetry/
 data/aeb-v1/telemetry/*
 !data/aeb-v1/telemetry/.gitkeep
+!data/crossing-v1/
+data/crossing-v1/*
+!data/crossing-v1/README.md
+!data/crossing-v1/SOURCES.md
+!data/crossing-v1/manifest.json
+!data/crossing-v1/*audit*.json
+!data/crossing-v1/*fingerprint*.json
 
 # Downloaded source archives and extracted source imagery are local-only.
 data/source/
+
+# Frozen split metadata is lightweight; derived/bulk split artifacts are not.
+splits/*
+!splits/README.md
+!splits/*.json
+
+# Model checkpoints and exported runtime artifacts remain local evidence.
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.onnx
