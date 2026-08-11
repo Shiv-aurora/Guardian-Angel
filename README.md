@@ -274,7 +274,7 @@ deadlineai crossing benchmark \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --checkpoint results/crossing/training-final/best.pt \
-  --output results/crossing/test/eager-fp32 \
+  --output results/crossing/test/eager_fp32 \
   --evaluation-split test \
   --frozen-test-receipt splits/.deadlineai-evaluation-receipts/REPLACE_WITH_RECEIPT_SHA256.json \
   --backend torch-cpu \
@@ -392,7 +392,7 @@ Serve that replay locally after the report has confirmed the frozen candidate:
 deadlineai crossing demo \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
-  --baseline-evidence results/crossing/test/eager-fp32 \
+  --baseline-evidence results/crossing/test/eager_fp32 \
   --optimized-evidence results/crossing/test/REPLACE_WITH_FROZEN_CANDIDATE_KEY \
   --sequence-id REPLACE_WITH_HELD_OUT_TEST_SEQUENCE_ID \
   --deadline-ms 20 \
