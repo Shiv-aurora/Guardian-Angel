@@ -24,8 +24,18 @@ if [[ "$mode" != "start" ]]; then
   exit 2
 fi
 if [[ -n "${SETUP_COMMAND_ID:-}" ]]; then
-  echo "ERROR: setup has already been submitted: $SETUP_COMMAND_ID" >&2
-  exit 2
+  previous_status="$(aws ssm get-command-invocation \
+    --region "$AWS_REGION" \
+    --command-id "$SETUP_COMMAND_ID" \
+    --instance-id "$INSTANCE_ID" \
+    --query Status \
+    --output text)"
+  if [[ "$previous_status" != "Failed" && "$previous_status" != "Cancelled" && \
+    "$previous_status" != "TimedOut" ]]; then
+    echo "ERROR: setup has already been submitted: $SETUP_COMMAND_ID ($previous_status)" >&2
+    exit 2
+  fi
+  state_set SETUP_COMMAND_ID ""
 fi
 
 ssm_online="false"
@@ -47,7 +57,7 @@ if [[ "$ssm_online" != "true" ]]; then
 fi
 bootstrap="$(cat <<EOF
 set -Eeuo pipefail
-dnf install -y awscli2 git tar gzip xz curl
+dnf install -y awscli-2 git tar gzip xz curl
 dnf install -y perf || true
 if dnf list --available python3.13 >/dev/null 2>&1; then
   dnf install -y python3.13
