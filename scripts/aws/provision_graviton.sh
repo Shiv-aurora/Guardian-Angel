@@ -256,11 +256,6 @@ schedule_arn="$(aws scheduler get-schedule \
   --name "$SCHEDULE_NAME" \
   --query Arn \
   --output text)"
-aws scheduler tag-resource \
-  --region "$AWS_REGION" \
-  --resource-arn "$schedule_arn" \
-  --tags "$(tag_json)"
-
 schedule_json="$(aws scheduler get-schedule \
   --region "$AWS_REGION" \
   --name "$SCHEDULE_NAME" \
@@ -280,6 +275,40 @@ PY
 
 state_set SCHEDULE_ARN "$schedule_arn"
 state_set TERMINATE_AT_UTC "${terminate_at}Z"
+
+schedule_tagged="false"
+for _ in 1 2 3 4 5 6; do
+  if aws scheduler tag-resource \
+    --region "$AWS_REGION" \
+    --resource-arn "$schedule_arn" \
+    --tags "$(tag_json)" >/dev/null 2>&1; then
+    schedule_tagged="true"
+    break
+  fi
+  sleep 5
+done
+if [[ "$schedule_tagged" != "true" ]]; then
+  echo "ERROR: the verified schedule could not be tagged after bounded retries." >&2
+  cleanup_failed_provision 2
+fi
+schedule_tags="$(aws scheduler list-tags-for-resource \
+  --region "$AWS_REGION" \
+  --resource-arn "$schedule_arn" \
+  --output json)"
+python3 - "$schedule_tags" <<'PY'
+import json
+import sys
+
+actual = {item["Key"]: item["Value"] for item in json.loads(sys.argv[1])["Tags"]}
+expected = {
+    "Project": "DeadlineAI",
+    "Purpose": "ArmAIChallenge",
+    "ManagedBy": "Codex",
+}
+if actual != expected:
+    raise SystemExit(f"ERROR: schedule tags differ: expected {expected!r}, got {actual!r}")
+PY
+
 state_set BUDGET_ACTION_STATUS "not_attempted"
 
 aws ec2 wait instance-running --region "$AWS_REGION" --instance-ids "$instance_id"
