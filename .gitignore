@@ -1,5 +1,6 @@
 .DS_Store
 .venv/
+.venv-executorch/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -44,6 +45,7 @@ data/source/
 splits/*
 !splits/README.md
 !splits/*.json
+splits/.deadlineai-evaluation-receipts/
 
 # Model checkpoints and exported runtime artifacts remain local evidence.
 checkpoints/
@@ -51,3 +53,7 @@ checkpoints/
 *.pt
 *.pth
 *.onnx
+*.pte
+*.binding.json
+*.delegation.json
+*.int8.json

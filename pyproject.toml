@@ -5,11 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "deadlineai"
 version = "0.1.0"
-description = "Arm deadline benchmark for a simulated AEB pedestrian perception pipeline"
+description = "Reproducible Arm CPU benchmark for present-frame pedestrian-crossing perception"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { file = "LICENSE" }
 authors = [{ name = "DeadlineAI contributors" }]
+keywords = ["arm64", "benchmarking", "computer-vision", "edge-ai", "physical-ai"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: MIT License",
@@ -35,6 +36,9 @@ dev = [
 onnx = [
   "onnx>=1.20,<2",
   "onnxruntime>=1.23,<2",
+]
+report = [
+  "matplotlib>=3.9,<4",
 ]
 
 [project.scripts]

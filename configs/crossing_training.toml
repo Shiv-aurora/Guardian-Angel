@@ -1,0 +1,52 @@
+# Frozen crossing-v1 training recipe. The emitted training_config.json is the run authority.
+schema_version = 1
+
+[experiment]
+name = "crossing-model-training"
+task = "present-frame-crossing-classification"
+optimization_stage = 0
+
+[dataset]
+identifier = "crossing-v1@1.0.0"
+manifest = "data/crossing-v1/manifest.json"
+split = "splits/crossing-v1.json"
+training_partition = "train"
+selection_partition = "validation"
+test_data_used_for_selection = false
+
+[model]
+architecture = "mobilenet_v3_small"
+weights = "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+output_logits = 1
+precision = "fp32"
+input_width = 320
+input_height = 128
+initialization_seed = 0
+
+[preprocessing]
+mode = "letterbox-imagenet-fp32"
+width = 320
+height = 128
+observed_source_width = 400
+observed_source_height = 150
+resized_width = 320
+resized_height = 120
+pad_rgb = [124, 116, 104]
+mean = [0.485, 0.456, 0.406]
+std = [0.229, 0.224, 0.225]
+
+[training]
+device = "mps"
+epochs = 8
+batch_size = 128
+learning_rate = 0.0003
+weight_decay = 0.0001
+early_stopping_patience = 3
+minimum_validation_specificity = 0.95
+horizontal_flip_probability = 0.5
+seed = 20260810
+num_workers = 4
+train_frame_stride = 6
+deterministic_algorithms = true
+checkpoint_selection = "validation_auprc_then_crossing_recall"
+threshold_selection = "validation_recall_subject_to_specificity_floor"

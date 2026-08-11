@@ -15,12 +15,15 @@ from pathlib import Path
 from typing import Any
 
 from deadlineai.crossing.data import (
+    CANONICAL_CROSSING_V1_PROTOCOL,
     CrossingDataError,
     CrossingFrameRecord,
+    CrossingProtocolIdentity,
     CrossingValidationReport,
     SourceCategory,
     SplitName,
     compute_crossing_fingerprint,
+    enforce_crossing_protocol_identity,
     iter_frame_records,
 )
 from deadlineai.crossing.metrics import ScoredFrame, event_metrics, frame_metrics, quality_summary
@@ -57,6 +60,7 @@ class FrozenTestEvaluationConfig:
     num_workers: int = 0
     bug_recheck: bool = False
     bug_recheck_reason: str | None = None
+    protocol_identity: CrossingProtocolIdentity | None = CANONICAL_CROSSING_V1_PROTOCOL
 
     def __post_init__(self) -> None:
         for name in ("checkpoint", "output"):
@@ -78,6 +82,10 @@ class FrozenTestEvaluationConfig:
             raise ValueError("bug_recheck requires a nonempty bug_recheck_reason")
         if not self.bug_recheck and reason is not None:
             raise ValueError("bug_recheck_reason is valid only when bug_recheck is enabled")
+        if self.protocol_identity is not None and not isinstance(
+            self.protocol_identity, CrossingProtocolIdentity
+        ):
+            raise ValueError("protocol_identity must be a CrossingProtocolIdentity or None")
 
 
 @dataclass(frozen=True, slots=True)
@@ -135,7 +143,11 @@ def _validate_checkpoint_fingerprints(
         raise ValueError("checkpoint split fingerprint does not match supplied evidence")
 
 
-def _receipt_identity(*, checkpoint_sha256: str, dataset_sha256: str, split_sha256: str) -> str:
+def frozen_test_receipt_identity(
+    *, checkpoint_sha256: str, dataset_sha256: str, split_sha256: str
+) -> str:
+    """Return the stable identity shared by evaluation and TEST benchmark evidence."""
+
     return _canonical_sha256(
         {
             "schema": "deadlineai-frozen-test-evaluation-receipt-v1",
@@ -144,6 +156,12 @@ def _receipt_identity(*, checkpoint_sha256: str, dataset_sha256: str, split_sha2
             "split_sha256": split_sha256,
         }
     )
+
+
+def frozen_test_receipt_registry(report: CrossingValidationReport) -> Path:
+    """Anchor the one-time receipt registry to the frozen split, never an output parent."""
+
+    return report.manifest.split_path.parent / ".deadlineai-evaluation-receipts"
 
 
 def _write_exclusive_json(path: Path, value: Mapping[str, Any]) -> None:
@@ -183,16 +201,24 @@ def _replace_json(path: Path, value: Mapping[str, Any]) -> None:
 def _reserve_receipt(
     *,
     config: FrozenTestEvaluationConfig,
+    report: CrossingValidationReport,
     output: Path,
     checkpoint_sha256: str,
     fingerprint: Mapping[str, Any],
 ) -> tuple[Path, dict[str, Any]]:
-    receipt_directory = (
+    anchored_directory = frozen_test_receipt_registry(report).resolve()
+    requested_directory = (
         config.receipt_directory.expanduser().resolve()
         if config.receipt_directory is not None
-        else output.parent / ".deadlineai-evaluation-receipts"
+        else anchored_directory
     )
-    identity = _receipt_identity(
+    if config.protocol_identity is not None and requested_directory != anchored_directory:
+        raise ValueError(
+            "authoritative frozen TEST receipts are anchored beside the frozen split at "
+            f"{anchored_directory}; receipt_directory cannot redirect the registry"
+        )
+    receipt_directory = requested_directory
+    identity = frozen_test_receipt_identity(
         checkpoint_sha256=checkpoint_sha256,
         dataset_sha256=str(fingerprint["digest"]),
         split_sha256=str(fingerprint["split_sha256"]),
@@ -326,6 +352,130 @@ def _artifact_manifest(directory: Path) -> dict[str, dict[str, Any]]:
     return artifacts
 
 
+def validate_completed_frozen_test_receipt(
+    report: CrossingValidationReport,
+    fingerprint: Mapping[str, Any],
+    checkpoint_sha256: str,
+    receipt_path: str | Path,
+    *,
+    protocol_identity: CrossingProtocolIdentity | None = CANONICAL_CROSSING_V1_PROTOCOL,
+) -> dict[str, Any]:
+    """Verify a completed held-out evaluation and every artifact it attests to."""
+
+    path = Path(receipt_path).expanduser()
+    if path.is_symlink():
+        raise ValueError("frozen TEST evaluation receipt must not be a symbolic link")
+    path = path.resolve()
+    if protocol_identity is not None:
+        enforce_crossing_protocol_identity(report, fingerprint, protocol_identity)
+        expected_registry = frozen_test_receipt_registry(report).resolve()
+        if path.parent != expected_registry:
+            raise ValueError(
+                "frozen TEST evaluation receipt is outside the split-anchored registry"
+            )
+    try:
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise ValueError(f"frozen TEST evaluation receipt does not exist: {path}") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid frozen TEST evaluation receipt JSON: {path}") from exc
+    if not isinstance(receipt, dict):
+        raise ValueError("frozen TEST evaluation receipt must be a JSON object")
+
+    expected_identity = frozen_test_receipt_identity(
+        checkpoint_sha256=checkpoint_sha256,
+        dataset_sha256=str(fingerprint["digest"]),
+        split_sha256=str(fingerprint["split_sha256"]),
+    )
+    expected_fields = {
+        "schema_version": 1,
+        "receipt_identity_sha256": expected_identity,
+        "status": "complete",
+        "evaluation_kind": "frozen_held_out_test",
+        "checkpoint_sha256": checkpoint_sha256,
+        "dataset_fingerprint_sha256": fingerprint["digest"],
+        "split_sha256": fingerprint["split_sha256"],
+    }
+    mismatches = [
+        f"{name}: actual={receipt.get(name)!r}, expected={expected!r}"
+        for name, expected in expected_fields.items()
+        if receipt.get(name) != expected
+    ]
+    if mismatches:
+        raise ValueError(
+            "frozen TEST evaluation receipt identity/completion mismatch; " + "; ".join(mismatches)
+        )
+    if receipt.get("quality_gate_passed") is not True:
+        raise ValueError(
+            "TEST benchmarking requires a completed evaluation whose quality gate passed"
+        )
+
+    primary = path.parent / f"{expected_identity}.json"
+    raw_primary = receipt.get("primary_receipt")
+    if not isinstance(raw_primary, str) or Path(raw_primary).expanduser().resolve() != primary:
+        raise ValueError("frozen TEST evaluation receipt has an invalid primary_receipt")
+    bug_recheck = receipt.get("bug_recheck")
+    if not isinstance(bug_recheck, bool):
+        raise ValueError("frozen TEST evaluation receipt must record bug_recheck as a boolean")
+    if bug_recheck:
+        reason = receipt.get("bug_recheck_reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("bug-recheck receipt must include a nonempty reason")
+        if path == primary or not path.name.startswith(f"{expected_identity}.recheck-"):
+            raise ValueError("bug-recheck receipt filename is inconsistent with its identity")
+        if not primary.is_file():
+            raise ValueError("bug-recheck receipt is missing its primary receipt")
+    elif path != primary:
+        raise ValueError("primary frozen TEST evaluation receipt has a noncanonical filename")
+
+    output_value = receipt.get("output_directory")
+    if not isinstance(output_value, str) or not output_value.strip():
+        raise ValueError("completed receipt is missing output_directory")
+    output = Path(output_value).expanduser().resolve()
+    if not output.is_dir():
+        raise ValueError(f"held-out evaluation output directory does not exist: {output}")
+    artifacts = receipt.get("evidence_artifacts")
+    if not isinstance(artifacts, dict):
+        raise ValueError("completed receipt is missing evidence_artifacts")
+    required_artifacts = {
+        "environment.json",
+        "events.jsonl",
+        "identity.json",
+        "quality.json",
+        "raw_predictions.jsonl",
+        "summary.csv",
+    }
+    if not required_artifacts.issubset(artifacts):
+        missing = sorted(required_artifacts - set(artifacts))
+        raise ValueError(f"completed receipt is missing evidence artifacts: {missing}")
+    for name, evidence in artifacts.items():
+        if not isinstance(name, str) or Path(name).name != name:
+            raise ValueError("receipt evidence artifact names must not contain paths")
+        if not isinstance(evidence, dict):
+            raise ValueError(f"receipt evidence for {name!r} must be an object")
+        artifact = output / name
+        if artifact.is_symlink() or not artifact.is_file():
+            raise ValueError(f"receipt evidence artifact is missing or not a file: {artifact}")
+        expected_sha = evidence.get("sha256")
+        expected_size = evidence.get("size_bytes")
+        if sha256_file(artifact) != expected_sha or artifact.stat().st_size != expected_size:
+            raise ValueError(f"receipt evidence artifact changed after evaluation: {artifact}")
+
+    identity = json.loads((output / "identity.json").read_text(encoding="utf-8"))
+    identity_fields = {
+        "evaluation_kind": "frozen_held_out_test",
+        "receipt_identity_sha256": expected_identity,
+        "dataset_identifier": report.manifest.identifier,
+        "evaluation_split": SplitName.TEST.value,
+        "checkpoint_sha256": checkpoint_sha256,
+    }
+    if not isinstance(identity, dict) or any(
+        identity.get(name) != expected for name, expected in identity_fields.items()
+    ):
+        raise ValueError("held-out evaluation identity.json does not match its receipt")
+    return receipt
+
+
 def run_frozen_test_evaluation(
     report: CrossingValidationReport,
     dataset_fingerprint: Mapping[str, Any],
@@ -345,6 +495,11 @@ def run_frozen_test_evaluation(
     fingerprint = _validate_supplied_fingerprint(report, dataset_fingerprint)
     if report.manifest.identifier != fingerprint["dataset_identifier"]:
         raise ValueError("validated report identifier does not match fingerprint evidence")
+    pinned_protocol = (
+        enforce_crossing_protocol_identity(report, fingerprint, config.protocol_identity)
+        if config.protocol_identity is not None
+        else None
+    )
 
     checkpoint_path = config.checkpoint.expanduser().resolve()
     checkpoint_sha256 = sha256_file(checkpoint_path)
@@ -361,6 +516,7 @@ def run_frozen_test_evaluation(
 
     receipt_path, receipt = _reserve_receipt(
         config=config,
+        report=report,
         output=output,
         checkpoint_sha256=checkpoint_sha256,
         fingerprint=fingerprint,
@@ -408,6 +564,7 @@ def run_frozen_test_evaluation(
             "receipt_path": str(receipt_path),
             "dataset_identifier": report.manifest.identifier,
             "dataset_fingerprint": fingerprint,
+            "pinned_protocol_identity": pinned_protocol,
             "evaluation_split": SplitName.TEST.value,
             "evaluated_frames": len(records),
             "evaluated_sequences": sorted({record.sequence_id for record in records}),

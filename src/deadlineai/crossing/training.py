@@ -33,6 +33,8 @@ from deadlineai.crossing.preprocess import (
     preprocess_rgb_tensor,
     seeded_horizontal_flip_rgb,
 )
+from deadlineai.environment import collect_environment
+from deadlineai.evidence import write_jsonl
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,6 +108,7 @@ class TrainingResult:
     checkpoint_path: Path
     checkpoint_sha256: str
     history_path: Path
+    validation_predictions_path: Path
     history: tuple[dict[str, Any], ...]
     best_epoch: int
     best_alert_threshold: float
@@ -504,6 +507,7 @@ def train_frame_records(
     )
     history_path = output / "history.jsonl"
     checkpoint_path = output / "best.pt"
+    validation_predictions_path = output / "best_validation_predictions.jsonl"
     _write_json(
         output / "training_config.json",
         {
@@ -526,6 +530,27 @@ def train_frame_records(
             "test_data_used_for_selection": False,
         },
     )
+    environment = collect_environment(
+        repository=Path.cwd(),
+        backend="torch-training",
+        model_name=model_config.architecture,
+        weights_id=model_config.weights_id,
+        preprocess_mode="letterbox-imagenet-fp32",
+        execution_mode="training",
+        experiment="crossing-model-training",
+        optimization_stage=0,
+        device=training.device,
+        precision="fp32",
+        dataset_fingerprint_sha256=dataset_fingerprint_sha256,
+    )
+    environment["training_runtime"] = {
+        "inference_benchmark": False,
+        "device": training.device,
+        "deterministic_algorithms": True,
+        "num_workers": training.num_workers,
+        "train_frame_stride": training.train_frame_stride,
+    }
+    _write_json(output / "training_environment.json", environment)
 
     history: list[dict[str, Any]] = []
     best_rank: tuple[float, float] | None = None
@@ -598,6 +623,20 @@ def train_frame_records(
                     metadata,
                     overwrite=True,
                 )
+                write_jsonl(
+                    validation_predictions_path,
+                    (
+                        {
+                            "sequence_id": frame.sequence_id,
+                            "frame_index": frame.frame_index,
+                            "label": frame.label,
+                            "probability": frame.probability,
+                            "source_category": frame.source_category,
+                            "split": SplitName.VALIDATION.value,
+                        }
+                        for frame in validation_scores
+                    ),
+                )
             else:
                 epochs_without_improvement += 1
 
@@ -630,6 +669,7 @@ def train_frame_records(
         "best_validation_crossing_recall": best_rank[1],
         "checkpoint": str(checkpoint_path),
         "checkpoint_sha256": best_checkpoint_hash,
+        "best_validation_predictions": str(validation_predictions_path),
         "epochs_completed": len(history),
         "stopped_early": stopped_early,
         "training_elapsed_s": elapsed,
@@ -640,6 +680,7 @@ def train_frame_records(
         checkpoint_path=checkpoint_path,
         checkpoint_sha256=best_checkpoint_hash,
         history_path=history_path,
+        validation_predictions_path=validation_predictions_path,
         history=tuple(history),
         best_epoch=best_epoch,
         best_alert_threshold=best_threshold,

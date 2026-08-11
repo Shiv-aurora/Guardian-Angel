@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import sys
 from collections.abc import Sequence
 from dataclasses import replace
@@ -12,9 +14,18 @@ from pathlib import Path
 from deadlineai import __version__
 from deadlineai.benchmark import BenchmarkConfig, run_benchmark
 from deadlineai.configuration import load_benchmark_config
+from deadlineai.crossing.artifacts import (
+    CrossingINT8ArtifactBuildConfig,
+    build_crossing_int8_artifact,
+)
+from deadlineai.crossing.benchmark import (
+    CrossingBenchmarkConfig,
+    run_crossing_benchmark,
+)
 from deadlineai.crossing.data import (
     DEFAULT_SPLIT_SEED,
     CrossingDataError,
+    SplitName,
     audit_crossing_dataset,
     build_stratified_split,
     compute_crossing_fingerprint,
@@ -22,7 +33,20 @@ from deadlineai.crossing.data import (
     validate_crossing_dataset,
     write_split_definition,
 )
+from deadlineai.crossing.demo import build_demo_payload, serve_demo
+from deadlineai.crossing.evaluation import (
+    FrozenTestEvaluationConfig,
+    run_frozen_test_evaluation,
+)
+from deadlineai.crossing.model import CrossingModelConfig
 from deadlineai.crossing.prepare import prepare_crossing_v1
+from deadlineai.crossing.preprocess import PreprocessConfig
+from deadlineai.crossing.report import generate_crossing_report
+from deadlineai.crossing.runtime.factory import (
+    CrossingRuntimeFactoryConfig,
+    build_crossing_runtime_factory,
+)
+from deadlineai.crossing.training import TrainingConfig, train_crossing_model
 from deadlineai.dataset import DatasetError
 from deadlineai.dataset_tools import (
     audit_dataset,
@@ -38,7 +62,7 @@ from deadlineai.report import generate_m1_report
 
 def _positive_float(value: str) -> float:
     parsed = float(value)
-    if parsed <= 0:
+    if not math.isfinite(parsed) or parsed <= 0:
         raise argparse.ArgumentTypeError("must be greater than zero")
     return parsed
 
@@ -57,6 +81,20 @@ def _positive_int(value: str) -> int:
     return parsed
 
 
+def _tcp_port(value: str) -> int:
+    parsed = int(value)
+    if not 1 <= parsed <= 65535:
+        raise argparse.ArgumentTypeError("must be between 1 and 65535")
+    return parsed
+
+
+def _nonnegative_float(value: str) -> float:
+    parsed = float(value)
+    if not math.isfinite(parsed) or parsed < 0:
+        raise argparse.ArgumentTypeError("must be nonnegative")
+    return parsed
+
+
 def _probability(value: str) -> float:
     parsed = float(value)
     if not 0.0 <= parsed <= 1.0:
@@ -72,8 +110,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="deadlineai",
         description=(
-            "Benchmark a simulated Physical AI AEB pedestrian perception-and-decision pipeline "
-            "on Arm CPUs."
+            "Build and benchmark reproducible Physical AI perception workloads on Arm CPUs."
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -170,7 +207,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     crossing = subparsers.add_parser(
         "crossing",
-        help="prepare, split, validate, audit, or fingerprint the crossing task dataset",
+        help="prepare, train, evaluate, and benchmark the crossing task",
     )
     crossing_subparsers = crossing.add_subparsers(dest="crossing_command", required=True)
 
@@ -222,6 +259,259 @@ def build_parser() -> argparse.ArgumentParser:
                 help="decode every JPEG and validate per-sequence dimensions",
             )
         command.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+
+    crossing_train = crossing_subparsers.add_parser(
+        "train", help="train MobileNetV3 Small using only TRAIN and validation sequences"
+    )
+    crossing_train.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_train.add_argument("--split", type=Path, default=Path("splits/crossing-v1.json"))
+    crossing_train.add_argument("--output", type=Path, required=True)
+    crossing_train.add_argument("--device", choices=["cpu", "mps"], default="cpu")
+    crossing_train.add_argument("--epochs", type=_positive_int, default=20)
+    crossing_train.add_argument("--batch-size", type=_positive_int, default=64)
+    crossing_train.add_argument(
+        "--learning-rate", "--lr", dest="learning_rate", type=_positive_float, default=1e-3
+    )
+    crossing_train.add_argument(
+        "--weight-decay", "--wd", dest="weight_decay", type=_nonnegative_float, default=1e-4
+    )
+    crossing_train.add_argument("--patience", type=_positive_int, default=5)
+    crossing_train.add_argument("--specificity", type=_probability, default=0.95)
+    crossing_train.add_argument("--flip", type=_probability, default=0.5)
+    crossing_train.add_argument("--seed", type=_nonnegative_int, default=20260810)
+    crossing_train.add_argument("--workers", type=_nonnegative_int, default=0)
+    crossing_train.add_argument("--train-stride", type=_positive_int, default=1)
+    crossing_train.add_argument("--input-width", type=_positive_int, default=320)
+    crossing_train.add_argument("--input-height", type=_positive_int, default=128)
+
+    crossing_evaluate = crossing_subparsers.add_parser(
+        "evaluate", help="perform the auditable one-time frozen held-out TEST evaluation"
+    )
+    crossing_evaluate.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_evaluate.add_argument("--split", type=Path, default=Path("splits/crossing-v1.json"))
+    crossing_evaluate.add_argument("--fingerprint", type=Path, required=True)
+    crossing_evaluate.add_argument("--checkpoint", type=Path, required=True)
+    crossing_evaluate.add_argument("--output", type=Path, required=True)
+    crossing_evaluate.add_argument(
+        "--receipt-directory",
+        type=Path,
+        help=(
+            "optional receipt mirror; authoritative TEST receipts remain anchored beside the "
+            "frozen split file"
+        ),
+    )
+    crossing_evaluate.add_argument("--device", choices=["cpu"], default="cpu")
+    crossing_evaluate.add_argument("--batch-size", type=_positive_int, default=64)
+    crossing_evaluate.add_argument("--workers", type=_nonnegative_int, default=0)
+    crossing_evaluate.add_argument(
+        "--bug-recheck-reason",
+        help="explicit justification for a new evaluation after a primary receipt exists",
+    )
+
+    crossing_benchmark = crossing_subparsers.add_parser(
+        "benchmark",
+        help="benchmark crossing VALIDATION or receipt-gated frozen TEST on a CPU backend",
+    )
+    crossing_benchmark.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_benchmark.add_argument("--split", type=Path, default=Path("splits/crossing-v1.json"))
+    crossing_benchmark.add_argument("--checkpoint", type=Path, required=True)
+    crossing_benchmark.add_argument("--output", type=Path, required=True)
+    crossing_benchmark.add_argument(
+        "--evaluation-split",
+        choices=["validation", "test"],
+        default="validation",
+        help=(
+            "benchmark VALIDATION while selecting an implementation; use TEST only for "
+            "the canonical frozen baseline/final comparison"
+        ),
+    )
+    crossing_benchmark.add_argument(
+        "--frozen-test-receipt",
+        type=Path,
+        help="required completed, split-anchored evaluation receipt for TEST benchmarking",
+    )
+    crossing_benchmark.add_argument(
+        "--backend",
+        choices=[
+            "torch-cpu",
+            "onnxruntime-cpu",
+            "executorch-xnnpack",
+            "executorch-xnnpack-int8",
+            "onnxruntime-int8",
+        ],
+        default="torch-cpu",
+    )
+    crossing_benchmark.add_argument("--device", choices=["cpu"], default="cpu")
+    crossing_benchmark.add_argument("--execution-mode", choices=["eager", "torchscript"])
+    crossing_benchmark.add_argument("--cpu-threads", type=_positive_int)
+    crossing_benchmark.add_argument("--interop-threads", type=_positive_int)
+    crossing_benchmark.add_argument("--warmup", type=_nonnegative_int, default=20)
+    crossing_benchmark.add_argument("--runs", type=_positive_int, default=5)
+    crossing_benchmark.add_argument("--deadline-ms", type=_positive_float, default=20.0)
+    crossing_benchmark.add_argument(
+        "--report-deadlines-ms",
+        nargs="+",
+        type=_positive_float,
+        default=(5.0, 10.0, 20.0, 30.0, 50.0, 100.0),
+    )
+    crossing_benchmark.add_argument(
+        "--artifact",
+        type=Path,
+        help=(
+            "TorchScript/ONNX/.pte artifact path, or the verified INT8 artifact directory; "
+            "required by non-PyTorch backends"
+        ),
+    )
+    crossing_benchmark.add_argument("--exporter", choices=["dynamo", "legacy"])
+    crossing_benchmark.add_argument("--seed", type=_nonnegative_int, default=0)
+    crossing_benchmark.add_argument("--experiment", default="baseline")
+    crossing_benchmark.add_argument("--optimization-stage", type=_nonnegative_int, default=0)
+
+    crossing_artifact = crossing_subparsers.add_parser(
+        "build-artifact",
+        help="build a checkpoint-bound static INT8 artifact using TRAIN frames only",
+    )
+    crossing_artifact.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_artifact.add_argument("--split", type=Path, default=Path("splits/crossing-v1.json"))
+    crossing_artifact.add_argument("--checkpoint", type=Path, required=True)
+    crossing_artifact.add_argument("--output", type=Path, required=True)
+    crossing_artifact.add_argument(
+        "--backend",
+        choices=["onnxruntime-int8", "executorch-xnnpack-int8"],
+        required=True,
+    )
+    crossing_artifact.add_argument(
+        "--source-onnx",
+        type=Path,
+        help="required checkpoint-bound FP32 ONNX source for onnxruntime-int8",
+    )
+    crossing_artifact.add_argument("--max-calibration-samples", type=_positive_int, default=128)
+    crossing_artifact.add_argument("--calibration-stride", type=_positive_int, default=1)
+    crossing_artifact.add_argument(
+        "--per-tensor-weights",
+        action="store_true",
+        help="use per-tensor weights instead of the default per-channel static INT8 scheme",
+    )
+
+    crossing_report = crossing_subparsers.add_parser(
+        "report",
+        help="select on VALIDATION and report receipt-gated held-out TEST confirmation",
+    )
+    crossing_report.add_argument(
+        "--dataset-audit",
+        type=Path,
+        default=Path("data/crossing-v1/audit.json"),
+        help="frozen crossing dataset composition JSON",
+    )
+    crossing_report.add_argument(
+        "--dataset-fingerprint",
+        type=Path,
+        default=Path("data/crossing-v1/fingerprint.json"),
+        help="frozen combined dataset/split/frame SHA-256 JSON",
+    )
+    crossing_report.add_argument(
+        "--training-summary",
+        type=Path,
+        default=Path("results/crossing/training-final/training_summary.json"),
+        help="validation-selected training summary JSON",
+    )
+    crossing_report.add_argument(
+        "--training-config",
+        type=Path,
+        default=Path("results/crossing/training-final/training_config.json"),
+        help="effective frozen training configuration JSON",
+    )
+    crossing_report.add_argument(
+        "--frozen-evaluation",
+        type=Path,
+        default=Path("results/crossing/frozen-test"),
+        help="receipt-protected frozen TEST quality evidence directory",
+    )
+    crossing_report.add_argument(
+        "--candidate-metadata",
+        type=Path,
+        default=Path("reports/crossing_candidate_metadata.json"),
+        help="explicit candidate classification and frozen-winner metadata JSON",
+    )
+    crossing_report.add_argument(
+        "--validation-evidence-root",
+        type=Path,
+        default=Path("results/crossing/validation"),
+        help="root containing complete VALIDATION benchmark evidence directories",
+    )
+    crossing_report.add_argument(
+        "--test-evidence-root",
+        type=Path,
+        default=Path("results/crossing/test"),
+        help="root containing only the predeclared receipt-gated TEST evidence set",
+    )
+    crossing_report.add_argument(
+        "--json-output",
+        type=Path,
+        default=Path("reports/crossing_model_arm_optimization.json"),
+        help="new machine-readable report path; existing paths are refused",
+    )
+    crossing_report.add_argument(
+        "--markdown-output",
+        type=Path,
+        default=Path("reports/CROSSING_MODEL_ARM_OPTIMIZATION.md"),
+        help="new Markdown report path; existing paths are refused",
+    )
+    crossing_report.add_argument(
+        "--plots-directory",
+        type=Path,
+        help=("new SVG directory (default: reports/crossing_model_arm_optimization_plots)"),
+    )
+    crossing_report.add_argument(
+        "--no-plots",
+        action="store_true",
+        help="validate and write JSON/Markdown without importing matplotlib or creating SVGs",
+    )
+
+    crossing_demo = crossing_subparsers.add_parser(
+        "demo",
+        help="serve a read-only replay of aligned receipt-gated held-out TEST evidence",
+    )
+    crossing_demo.add_argument(
+        "--manifest", type=Path, default=Path("data/crossing-v1/manifest.json")
+    )
+    crossing_demo.add_argument("--split", type=Path, default=Path("splits/crossing-v1.json"))
+    crossing_demo.add_argument(
+        "--baseline-evidence",
+        type=Path,
+        required=True,
+        help="canonical eager FP32 receipt-gated TEST benchmark directory",
+    )
+    crossing_demo.add_argument(
+        "--optimized-evidence",
+        type=Path,
+        required=True,
+        help="report-selected frozen candidate TEST benchmark directory",
+    )
+    crossing_demo.add_argument(
+        "--sequence-id",
+        required=True,
+        help="exact sequence ID assigned to the frozen TEST split",
+    )
+    crossing_demo.add_argument(
+        "--deadline-ms",
+        type=_positive_float,
+        help="display deadline; defaults to the baseline evidence primary deadline",
+    )
+    crossing_demo.add_argument("--port", type=_tcp_port, default=8000)
+    crossing_demo.add_argument(
+        "--no-open",
+        action="store_true",
+        help="serve on loopback without opening the default browser",
+    )
 
     subparsers.add_parser("environment", help="print machine-readable environment metadata")
     report = subparsers.add_parser(
@@ -345,8 +635,299 @@ def _print_crossing_payload(payload: dict[str, object], *, json_output: bool) ->
         print(json.dumps(payload, indent=2, sort_keys=True))
 
 
+def _refuse_existing_crossing_output(path: Path, *, purpose: str) -> None:
+    destination = path.expanduser().resolve()
+    if os.path.lexists(destination):
+        raise FileExistsError(f"refusing to overwrite {purpose}: {destination}")
+
+
+def _read_json_object(path: Path, *, purpose: str) -> dict[str, object]:
+    source = path.expanduser().resolve()
+    try:
+        value = json.loads(source.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"{purpose} does not exist: {source}") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid JSON in {purpose}: {source}") from exc
+    if not isinstance(value, dict):
+        raise ValueError(f"{purpose} must contain a JSON object: {source}")
+    return value
+
+
+def _run_crossing_train(args: argparse.Namespace) -> int:
+    _refuse_existing_crossing_output(args.output, purpose="training output")
+    report = validate_crossing_dataset(args.manifest, args.split, decode_images=False)
+    fingerprint = compute_crossing_fingerprint(report)
+    model_config = CrossingModelConfig(
+        input_width=args.input_width,
+        input_height=args.input_height,
+    )
+    preprocessing = PreprocessConfig(width=args.input_width, height=args.input_height)
+    training = TrainingConfig(
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        weight_decay=args.weight_decay,
+        early_stopping_patience=args.patience,
+        minimum_validation_specificity=args.specificity,
+        horizontal_flip_probability=args.flip,
+        seed=args.seed,
+        num_workers=args.workers,
+        device=args.device,
+        train_frame_stride=args.train_stride,
+    )
+    result = train_crossing_model(
+        report,
+        model_config=model_config,
+        preprocessing=preprocessing,
+        training=training,
+        output_directory=args.output,
+        dataset_fingerprint_sha256=fingerprint["digest"],
+        split_fingerprint_sha256=fingerprint["split_sha256"],
+    )
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "output_directory": str(result.output_directory),
+                "checkpoint": str(result.checkpoint_path),
+                "checkpoint_sha256": result.checkpoint_sha256,
+                "validation_predictions": str(result.validation_predictions_path),
+                "alert_threshold": result.best_alert_threshold,
+                "best_epoch": result.best_epoch,
+                "training_elapsed_s": result.training_elapsed_s,
+                "device": args.device,
+                "dataset_fingerprint_sha256": fingerprint["digest"],
+                "split_sha256": fingerprint["split_sha256"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def _run_crossing_evaluate(args: argparse.Namespace) -> int:
+    _refuse_existing_crossing_output(args.output, purpose="held-out evaluation evidence")
+    supplied_fingerprint = _read_json_object(
+        args.fingerprint,
+        purpose="dataset fingerprint evidence",
+    )
+    if supplied_fingerprint.get("status") == "FINGERPRINT":
+        supplied_fingerprint.pop("status")
+    report = validate_crossing_dataset(args.manifest, args.split, decode_images=False)
+    reason = args.bug_recheck_reason
+    config = FrozenTestEvaluationConfig(
+        checkpoint=args.checkpoint,
+        output=args.output,
+        receipt_directory=args.receipt_directory,
+        batch_size=args.batch_size,
+        num_workers=args.workers,
+        bug_recheck=reason is not None,
+        bug_recheck_reason=reason,
+    )
+    result = run_frozen_test_evaluation(report, supplied_fingerprint, config)
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "output_directory": str(result.output_directory),
+                "receipt": str(result.receipt_path),
+                "quality_gate_passed": result.quality_gate_passed,
+                "alert_threshold": result.quality["frame"]["threshold"],
+                "threshold_source": "frozen_checkpoint_metadata",
+                "device": "cpu",
+                "summary": str(result.output_directory / "summary.csv"),
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def _run_crossing_benchmark(args: argparse.Namespace) -> int:
+    _refuse_existing_crossing_output(args.output, purpose="benchmark evidence")
+    runtime_config = CrossingRuntimeFactoryConfig(
+        backend=args.backend,
+        checkpoint_path=args.checkpoint,
+        artifact_path=args.artifact,
+        execution_mode=args.execution_mode,
+        cpu_threads=args.cpu_threads,
+        interop_threads=args.interop_threads,
+        onnx_exporter=args.exporter,
+    )
+    runtime_factory = build_crossing_runtime_factory(runtime_config)
+    config = CrossingBenchmarkConfig(
+        manifest=args.manifest,
+        split=args.split,
+        checkpoint=args.checkpoint,
+        output=args.output,
+        evaluation_split=SplitName(args.evaluation_split),
+        experiment=args.experiment,
+        optimization_stage=args.optimization_stage,
+        deadline_ms=args.deadline_ms,
+        report_deadlines_ms=tuple(args.report_deadlines_ms),
+        warmup=args.warmup,
+        runs=args.runs,
+        seed=args.seed,
+        frozen_test_receipt=args.frozen_test_receipt,
+    )
+    print(
+        "deadlineai: note: run each CPU thread configuration in a fresh CLI process so "
+        "process-global runtime thread pools cannot leak between experiments",
+        file=sys.stderr,
+    )
+    result = run_crossing_benchmark(config, runtime_factory=runtime_factory)
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "output_directory": str(result.output_directory),
+                "summary": str(result.output_directory / "summary.json"),
+                "backend": result.summary["runtime"]["backend"],
+                "device": result.summary["runtime"]["device"],
+                "precision": result.summary["runtime"]["precision"],
+                "evaluation_split": result.summary["run"]["evaluation_split"],
+                "evaluated_frames": result.summary["run"]["evaluated_frames_total"],
+                "alert_threshold": result.summary["run"]["alert_threshold"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def _run_crossing_build_artifact(args: argparse.Namespace) -> int:
+    _refuse_existing_crossing_output(args.output, purpose="INT8 artifact bundle")
+    result = build_crossing_int8_artifact(
+        CrossingINT8ArtifactBuildConfig(
+            manifest=args.manifest,
+            split=args.split,
+            checkpoint=args.checkpoint,
+            output=args.output,
+            backend=args.backend,
+            source_onnx=args.source_onnx,
+            max_calibration_samples=args.max_calibration_samples,
+            calibration_stride=args.calibration_stride,
+            per_channel=not args.per_tensor_weights,
+        )
+    )
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "backend": result.backend,
+                "precision": "int8",
+                "calibration_split": "train",
+                "output_directory": str(result.output_directory),
+                "artifact": str(result.artifact_path),
+                "artifact_sha256": result.artifact_sha256,
+                "metadata": str(result.metadata_path),
+                "build_evidence": str(result.build_evidence_path),
+                "dataset_fingerprint_sha256": result.dataset_fingerprint_sha256,
+                "checkpoint_binding_sha256": result.checkpoint_binding_sha256,
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def _run_crossing_report(args: argparse.Namespace) -> int:
+    json_output = args.json_output.expanduser().resolve()
+    markdown_output = args.markdown_output.expanduser().resolve()
+    plots_directory = (
+        args.plots_directory.expanduser().resolve()
+        if args.plots_directory is not None
+        else markdown_output.parent / "crossing_model_arm_optimization_plots"
+    )
+    destinations = [json_output, markdown_output]
+    if not args.no_plots:
+        destinations.append(plots_directory)
+    if len(set(destinations)) != len(destinations):
+        raise ValueError("crossing report output paths must be distinct")
+    for destination, purpose in (
+        (json_output, "crossing report JSON"),
+        (markdown_output, "crossing report Markdown"),
+    ):
+        _refuse_existing_crossing_output(destination, purpose=purpose)
+    if not args.no_plots:
+        _refuse_existing_crossing_output(
+            plots_directory,
+            purpose="crossing report plot directory",
+        )
+
+    result = generate_crossing_report(
+        dataset_audit=args.dataset_audit,
+        dataset_fingerprint=args.dataset_fingerprint,
+        training_summary=args.training_summary,
+        training_config=args.training_config,
+        frozen_evaluation=args.frozen_evaluation,
+        candidate_metadata=args.candidate_metadata,
+        evidence_root=args.validation_evidence_root,
+        test_evidence_root=args.test_evidence_root,
+        output_json=json_output,
+        output_markdown=markdown_output,
+        plots_directory=plots_directory,
+        render_plots=not args.no_plots,
+    )
+    selection = result.report["selection"]
+    confirmation = result.report["heldout_test_confirmation"]
+    print(
+        json.dumps(
+            {
+                "status": "complete",
+                "winner_key": selection["winner_key"],
+                "selection_split": selection["source_split"],
+                "confirmation_split": confirmation["source_split"],
+                "test_reranking_performed": confirmation["reranking_performed"],
+                "timing_scope": result.report["identity"]["timing_scope"],
+                "json_output": str(result.json_path),
+                "markdown_output": str(result.markdown_path),
+                "plots": [str(path) for path in result.plot_paths],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def _run_crossing_demo(args: argparse.Namespace) -> int:
+    payload = build_demo_payload(
+        args.manifest,
+        args.split,
+        args.baseline_evidence,
+        args.optimized_evidence,
+        args.sequence_id,
+        deadline_ms=args.deadline_ms,
+    )
+    print(
+        json.dumps(
+            {
+                "status": "ready",
+                "url": f"http://127.0.0.1:{args.port}/",
+                "dataset_identifier": payload.dataset_identifier,
+                "evaluation_split": "test",
+                "sequence_id": payload.sequence_id,
+                "frames": len(payload.frames),
+                "timing_scope": "decoded_rgb_to_decision",
+                "browser_open": not args.no_open,
+                "inference": False,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
+    serve_demo(
+        payload,
+        host="127.0.0.1",
+        port=args.port,
+        open_browser=not args.no_open,
+    )
+    return 0
+
+
 def _run_crossing_command(args: argparse.Namespace) -> int:
-    json_output = bool(args.json)
+    json_output = bool(getattr(args, "json", False))
     try:
         if args.crossing_command == "prepare":
             prepared = prepare_crossing_v1(
@@ -406,6 +987,19 @@ def _run_crossing_command(args: argparse.Namespace) -> int:
                     f"test={split_counts['test']}"
                 )
             return 0
+
+        if args.crossing_command == "train":
+            return _run_crossing_train(args)
+        if args.crossing_command == "evaluate":
+            return _run_crossing_evaluate(args)
+        if args.crossing_command == "benchmark":
+            return _run_crossing_benchmark(args)
+        if args.crossing_command == "build-artifact":
+            return _run_crossing_build_artifact(args)
+        if args.crossing_command == "report":
+            return _run_crossing_report(args)
+        if args.crossing_command == "demo":
+            return _run_crossing_demo(args)
 
         report = validate_crossing_dataset(
             args.manifest,

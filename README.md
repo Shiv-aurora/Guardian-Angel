@@ -1,133 +1,310 @@
-# DeadlineAI AEB
+# DeadlineAI
 
-DeadlineAI is a reproducible Physical AI benchmark for measuring and optimizing the
-latency-critical pedestrian perception path of a simulated Automatic Emergency Braking system on
-Arm hardware.
+DeadlineAI is a reproducible Physical AI workload for **present-frame pedestrian-crossing hazard
+detection on Arm CPUs**. Given one forward-camera RGB frame, a compact classifier emits exactly
+one deterministic state:
 
-> **Current status: `aeb-v1` FROZEN; M1 MAX CPU MILESTONE MEASURED.** Stage 0 and controlled FP32
-> runtime ablations have preserved local evidence. TorchScript is the current local winner under
-> the frozen quality guardrails; see [`reports/M1_MAX_OPTIMIZATION.md`](reports/M1_MAX_OPTIMIZATION.md).
-> The governing methodology remains [`docs/BENCHMARK_PROTOCOL.md`](docs/BENCHMARK_PROTOCOL.md).
+- `CLEAR`: no pedestrian is actively crossing in the current frame;
+- `CROSSING_ALERT`: at least one pedestrian is actively crossing in the current frame.
 
-DeadlineAI AEB is one narrow, controlled ADAS perception benchmark. It is not a full autonomous
-driving stack, does not control a real vehicle, and is not a production or certified automotive
-safety system. Camera-only input creates a reproducible benchmark; it is not presented as a
-complete modern automotive sensor suite.
+The research question is deliberately narrow:
 
-## Research question
+> How much can we reduce decoded-RGB-to-decision latency and deadline violations on Arm CPU
+> runtimes without materially reducing held-out crossing quality?
 
-> How much can the AEB perception-and-decision path be accelerated on Arm hardware without
-> materially reducing pedestrian detection or braking-decision quality?
+DeadlineAI is a benchmark and evidence pipeline, not a vehicle controller. It does not estimate
+collision risk, predict trajectories, command braking, provide sensor fusion, or claim production
+safety or certification.
 
-DeadlineAI preserves quality evidence alongside stage latency and deadline violations. A fast
-answer is not useful if the detector misses a pedestrian or the deterministic policy fails to emit
-the expected braking action.
-
-## Stage 0 pipeline
+## Current competition workload
 
 ```text
-decoded forward-camera RGB frame
-      ↓
-torchvision SSDLite320 MobileNetV3 pedestrian detector
-      ↓
-deterministic normalized AEB risk-region policy
-      ↓
-CLEAR / WARN / BRAKE
-      ↓
-raw latency, deadline, detection, and braking-quality evidence
+official DVS-PedX CARLA RGB archive
+        ↓ verify bytes and selectively extract RGB only
+crossing-v1 manifest + sequence-level train/validation/test split
+        ↓
+400×150 decoded RGB current frame
+        ↓ 320×120 aspect-preserving resize + 4 px vertical padding per side
+320×128 ImageNet-normalized FP32 tensor
+        ↓
+torchvision MobileNetV3 Small, one crossing logit
+        ↓ deterministic sigmoid + validation-selected threshold
+CLEAR / CROSSING_ALERT
+        ↓
+raw quality, latency, deadline, memory, identity, and environment evidence
 ```
 
-- `CLEAR`: no detected pedestrian currently creates meaningful collision risk.
-- `WARN`: a detected pedestrian is inside the outer warning region but outside the critical region.
-- `BRAKE`: a detected pedestrian is inside the inner critical collision-risk region.
+The model is `torchvision.models.mobilenet_v3_small` initialized from the official
+`MobileNet_V3_Small_Weights.IMAGENET1K_V1` parameters. DeadlineAI replaces the final classifier
+with one logit and fine-tunes it; it does not train an architecture from scratch. Training may use
+Apple MPS, but frozen evaluation and every competition latency benchmark use an explicit CPU
+runtime. MPS training time is not presented as Arm CPU inference performance.
 
-The policy uses the centroid of each qualifying COCO `person` bounding box. The inner critical
-region takes precedence over the outer warning region, and the most conservative qualifying action
-wins when several people are detected. Regions and confidence are configurable. Optional simulated
-vehicle telemetry is joined to each frame but does not change the deliberately simple Stage 0
-policy. DeadlineAI does not model vehicle dynamics, predict trajectories, or perform sensor fusion.
+The implementation keeps dataset preparation, preprocessing, training, evaluation, runtime
+adapters, measurement, reporting, and replay separate:
 
-## Frozen baseline
+```text
+src/deadlineai/crossing/
+├── prepare.py             verified source acquisition and RGB-only extraction
+├── data.py                manifest, split, audit, validation, and fingerprint contracts
+├── preprocess.py          shared 320×128 letterbox and normalization
+├── model.py               MobileNetV3 Small and auditable checkpoints
+├── training.py            TRAIN/validation-only optimization and threshold selection
+├── evaluation.py          receipt-protected frozen TEST quality evaluation
+├── runtime/               explicit CPU runtime adapters
+├── benchmark.py           raw synchronous latency and deadline evidence
+├── metrics.py             frame, event, and weather quality metrics
+├── report.py              identity checks, guardrails, ranking, and evidence-only plots
+└── demo.py                read-only aligned evidence replay
+```
 
-The backend-neutral detector interface has explicit preprocessing, inference, synchronization, and
-cleanup hooks. Stage 0 uses:
+The full governing methodology is [docs/CROSSING_PROTOCOL.md](docs/CROSSING_PROTOCOL.md).
 
-- `torchvision.models.detection.ssdlite320_mobilenet_v3_large`;
-- official `SSDLite320_MobileNet_V3_Large_Weights.COCO_V1` weights;
-- COCO `person` class ID 1;
-- PyTorch on CPU only;
-- FP32;
-- no MPS, quantization, ONNX, ExecuTorch, Core ML, custom NEON kernels, concurrency, or pipelining.
+## Historical AEB prototype
 
-The CPU device is explicit; the implementation does not silently use or fall back to MPS/GPU.
-Configuration is frozen in [`configs/baseline.toml`](configs/baseline.toml). No values have been
-tuned for speed.
+DeadlineAI originally evaluated an SSDLite detector plus a handcrafted `CLEAR / WARN / BRAKE`
+mapping on the small DVS-PedX sample. That AEB mapping is now **historical and superseded** for the
+competition workload: upstream crossing labels do not establish braking intent, collision risk,
+or a future warning window.
+
+The original implementation, evidence, and
+[AEB protocol](docs/BENCHMARK_PROTOCOL.md) remain preserved for auditability, including
+[the historical M1 report](reports/M1_MAX_OPTIMIZATION.md). Those measurements answer a different
+question and must not be merged with or relabeled as `crossing-v1` results.
+
+## Dataset truth and provenance
+
+`crossing-v1@1.0.0` consumes the full synthetic CARLA RGB component of
+[DVS-PedX](https://doi.org/10.5281/zenodo.18226882). Source frames stay local and Git-ignored under
+the upstream CC BY 4.0 license. DeadlineAI tracks the lightweight manifest, split, audit, source
+identity, and combined SHA-256 fingerprint.
+
+The verified archive contains:
+
+- 198 RGB sequences: 117 `standard` and 81 `adverse_weather`;
+- 163,614 contiguous JPEG frames that decode at 400×150;
+- labels encoded by strict filenames `<frame-index>-<0|1>.jpg`; and
+- a published nominal RGB rate of 30 Hz, corresponding to about 33.333 ms per frame.
+
+The data descriptor summarizes 178,200 frames, which is 14,586 more than the verified archive.
+DeadlineAI records that discrepancy; it does not synthesize, duplicate, interpolate, or silently
+repair frames. The nominal 30 Hz value is a published timebase, not proof of per-frame timestamps.
+Exact source and checksum details are in
+[data/crossing-v1/SOURCES.md](data/crossing-v1/SOURCES.md), while measured composition and the
+combined byte identity are in
+[audit.json](data/crossing-v1/audit.json) and
+[fingerprint.json](data/crossing-v1/fingerprint.json).
+
+Every source sequence belongs wholly to `train`, `validation`, or `test`; adjacent video frames
+are never randomly split. Assignment is deterministic and stratified by source category and
+whether the sequence contains any positive current-frame label. The split does not infer exact
+weather, pair simulated scenarios, inspect model predictions, or use future labels. See
+[splits/README.md](splits/README.md).
 
 ## Install on Apple Silicon macOS
 
-Python 3.11–3.13 is supported. PyTorch/torchvision wheel availability is why Python 3.14 is not yet
-accepted.
+DeadlineAI supports Python 3.11–3.13. Start in a native Apple Silicon shell and verify the reported
+architecture instead of assuming it:
 
 ```bash
-uname -m                         # must print arm64 on Apple Silicon
-python3.13 -m venv .venv        # Python 3.11 or 3.12 also works
+uname -m                         # expected: arm64 on Apple Silicon
+python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 pytest
 deadlineai --help
-deadlineai environment          # verify machine.architecture; do not assume Arm
+deadlineai environment
 ```
 
-Official weights are downloaded by torchvision only on the first real model run. Normal tests mock
-detector outputs and never download or execute the model.
-
-## Frozen dataset
-
-`aeb-v1@1.0.0` uses all six RGB image sequences in the official DVS-PedX CARLA sample: 4,083
-400×150 JPEG frames and three upstream crossing events. Source imagery remains outside Git under
-CC BY 4.0; the repository versions only provenance, deterministic annotations, and the manifest.
-No bounding boxes, timestamps, FPS, or vehicle telemetry are invented.
-
-Reconstruct the metadata from the verified local archive, then run the read-only gates:
+Optional components are installed only when needed:
 
 ```bash
-deadlineai dataset prepare-aeb-v1 \
-  --archive data/source/dvs-pedx/downloads/DVS_PedX_CARLA_SAMPLE.tar.xz \
-  --extraction-root data/source/dvs-pedx/extracted \
-  --output data/aeb-v1
+pip install -e ".[dev,report]"       # matplotlib SVG evidence plots
+pip install -e ".[dev,onnx]"         # ONNX export and ONNX Runtime experiments
 ```
 
-```bash
-deadlineai dataset validate --manifest data/aeb-v1/manifest.json
-deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
-deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
-```
+ExecuTorch has platform- and version-specific installation requirements, so DeadlineAI does not
+pretend that the base environment silently provides it. A missing optional runtime produces a
+targeted error rather than falling back to a different backend.
 
-The frozen fingerprint is
-`fce0c8e1875655cc824017c06b5b60cdf4b5e65d8e364ab252a418d911478344`.
-Fingerprinting covers the manifest, annotations, and every referenced source-frame byte.
-Sparse frame labels are permitted: performance is measured on every decoded frame, while quality
-denominators include only frames or events with the required ground truth. Missing denominators are
-serialized as `null`, never invented.
+The verified compatibility setup for the current ExecuTorch work is an isolated environment with
+PyTorch 2.12, torchvision 0.27, ExecuTorch 1.3, and ExecuTorch's bundled `flatc` on `PATH`. Real
+checkpoint FP32 and PT2E INT8 XNNPACK smoke tests both passed there. Loading ExecuTorch 1.3
+in the main PyTorch 2.13 environment instead failed with a `libc10` ABI symbol error, so the
+isolation requirement is explicit. These are compatibility-smoke facts, not latency results,
+delegation proof, or a claim that either runtime is the selected candidate.
 
-## Run the Stage-0 baseline
+## Prepare and freeze `crossing-v1`
 
-```bash
-deadlineai benchmark \
-  --manifest data/aeb-v1/manifest.json \
-  --config configs/baseline.toml \
-  --output results/baseline
-```
-
-The output directory must be new or empty; evidence is never overwritten. If the manifest is
-missing, DeadlineAI explains which inputs are required and exits before model initialization or
-result creation.
-
-Each completed run writes:
+DeadlineAI does not download or generate benchmark data. Obtain the official full archive under
+its source terms and place the exact file here:
 
 ```text
-results/<run-id>/
+data/source/dvs-pedx/downloads/DVS_PedX_CARLA_FULL.tar.xz
+```
+
+Then run the read-only/controlled lifecycle:
+
+```bash
+deadlineai crossing prepare --json
+deadlineai crossing split --json
+deadlineai crossing validate --decode-images --json
+deadlineai crossing audit --json
+deadlineai crossing fingerprint --json
+```
+
+Preparation verifies the frozen official size, SHA-256, and MD5 before extracting only regular
+RGB JPEG members. It rejects archive traversal and refuses to replace differing files by default.
+Validation runs no model and never repairs malformed inputs. Fingerprinting hashes the manifest,
+split, and every frame byte into a deterministic combined identity.
+
+The integrity validation has already decoded every JPEG across TRAIN, validation, and TEST to
+verify decodability, the observed 400×150 resolution, and the acquired counts. That operation ran
+no model, emitted no predictions or quality feedback, and was not used for model, threshold, or
+runtime selection. The TEST holdout therefore means sealed from selection feedback—not that its
+bytes were never read for source-integrity checks.
+
+## Frozen training recipe
+
+[configs/crossing_training.toml](configs/crossing_training.toml) is the reviewable training
+recipe. The current CLI records effective controls directly in `training_config.json`, so the
+canonical equivalent invocation is explicit:
+
+```bash
+deadlineai crossing train \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --output results/crossing/training-final \
+  --device mps \
+  --epochs 8 \
+  --batch-size 128 \
+  --lr 0.0003 \
+  --wd 0.0001 \
+  --patience 3 \
+  --specificity 0.95 \
+  --flip 0.5 \
+  --seed 20260810 \
+  --workers 4 \
+  --train-stride 6 \
+  --input-width 320 \
+  --input-height 128
+```
+
+Only TRAIN frames update weights. Validation selects the checkpoint and alert threshold; TEST is
+not used to choose architecture, preprocessing, weights, epochs, or threshold. The stride applies
+only to TRAIN sampling. Validation and TEST retain every frame in stable sequence/frame order.
+
+Training output directories must be new. They contain the effective configuration, per-epoch
+history, selected checkpoint, checkpoint metadata, and hashes. Those emitted artifacts—not this
+README—are authoritative about what actually ran.
+
+## VALIDATION-only runtime selection
+
+Runtime and implementation candidates are first measured on the validation split. For example,
+the eager reference uses the frozen benchmark controls with only the declared selection split
+changed:
+
+```bash
+deadlineai crossing benchmark \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --checkpoint results/crossing/training-final/best.pt \
+  --output results/crossing/validation/eager-fp32 \
+  --evaluation-split validation \
+  --backend torch-cpu \
+  --device cpu \
+  --execution-mode eager \
+  --cpu-threads 1 \
+  --interop-threads 1 \
+  --warmup 50 \
+  --runs 3 \
+  --deadline-ms 20 \
+  --report-deadlines-ms 5 10 20 30 50 100 \
+  --seed 0 \
+  --experiment baseline \
+  --optimization-stage 0
+```
+
+Every candidate receives the same validation frames and controls; only its declared implementation
+variable changes. Quality guardrails and p95/p99/portability ranking use these VALIDATION runs.
+The resulting `frozen_candidate_key` and any optional finalists permitted to reach TEST must be
+written into candidate metadata before canonical TEST benchmark evidence is accepted.
+
+## One-time frozen TEST quality
+
+After the model, preprocessing, checkpoint, and validation-selected threshold are frozen, perform
+the held-out quality evaluation once:
+
+```bash
+deadlineai crossing evaluate \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --fingerprint data/crossing-v1/fingerprint.json \
+  --checkpoint results/crossing/training-final/best.pt \
+  --output results/crossing/frozen-test \
+  --device cpu
+```
+
+The evaluator reserves a receipt keyed by checkpoint, dataset, and split before the first TEST
+model inference and quality scoring. The earlier model-free full-JPEG integrity decode is source
+validation, not model evaluation. A second primary evaluation is refused. A recheck is permitted
+only for a documented bug, uses a new destination and receipt, and must not become an undeclared
+model-selection loop.
+
+TEST does not choose a runtime candidate. After validation selection is frozen, only the eager
+reference, the frozen winner, and any explicitly predeclared finalist may receive canonical TEST
+benchmark confirmation. A TEST guardrail failure invalidates the frozen candidate's final claim;
+it does not trigger selection of a runner-up.
+
+## CPU FP32 baseline benchmark
+
+[configs/crossing_baseline.toml](configs/crossing_baseline.toml) freezes the Stage-0 reference as
+PyTorch eager, CPU, FP32, one intra-op thread, and one inter-op thread. The TOML is a tracked
+protocol recipe; the current benchmark CLI takes the same controls explicitly:
+
+```bash
+deadlineai crossing benchmark \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --checkpoint results/crossing/training-final/best.pt \
+  --output results/crossing/test/eager-fp32 \
+  --evaluation-split test \
+  --frozen-test-receipt splits/.deadlineai-evaluation-receipts/REPLACE_WITH_RECEIPT_SHA256.json \
+  --backend torch-cpu \
+  --device cpu \
+  --execution-mode eager \
+  --cpu-threads 1 \
+  --interop-threads 1 \
+  --warmup 50 \
+  --runs 3 \
+  --deadline-ms 20 \
+  --report-deadlines-ms 5 10 20 30 50 100 \
+  --seed 0 \
+  --experiment baseline \
+  --optimization-stage 0
+```
+
+Replace `REPLACE_WITH_RECEIPT_SHA256` with the exact split-anchored receipt identity printed by the completed
+`crossing evaluate` command. TEST benchmarking refuses a missing, incomplete, mismatched, or
+quality-gate-failing receipt before decoding a TEST frame. Store every other predeclared TEST
+candidate under `results/crossing/test/<candidate-key>` using that same receipt identity.
+
+Run each thread/runtime configuration in a fresh process. Evidence destinations cannot already
+exist. Model loading, conversion, and warmup are outside frame timing. Canonical
+`decoded_rgb_to_decision` latency starts with decoded RGB and includes shared preprocessing,
+synchronous inference, and the deterministic sigmoid/threshold decision. JPEG I/O and decode
+remain separately labeled informational measurements. Raw evidence uses
+`decoded_rgb_to_decision_ns`; aggregate evidence uses
+`decoded_rgb_to_decision_latency`. Crossing reports and replay reject the older ambiguous timing
+keys instead of silently aliasing them. The effective OpenCV thread count is recorded rather than
+claiming a requested setting that this macOS build may not apply, and comparison evidence must
+match that effective count.
+
+Each completed benchmark retains:
+
+```text
+results/<evidence-id>/
 ├── config.json
 ├── environment.json
 ├── raw_frames.jsonl
@@ -136,71 +313,104 @@ results/<run-id>/
 └── summary.csv
 ```
 
-Raw evidence retains informational JPEG decode time plus canonical preprocessing, inference,
-deterministic decision, and decoded-RGB-to-decision nanosecond timings. Decode is outside canonical
-pipeline latency. Because DVS-PedX provides neither bounding boxes nor authoritative source time,
-pedestrian precision/recall and event delay in source milliseconds are `null`; frame-based event
-delay remains valid.
+The summary alone is not sufficient evidence: raw per-frame timings, runtime and artifact hashes,
+dataset/split/model/preprocessing identities, quality counts, environment metadata, and deadline
+counts must remain together.
 
-## Measured M1 Max result
+## Evidence-driven comparison and demo
 
-The frozen five-run Stage-0 result measured 52.682 ms p50, 59.027 ms p95, 68.669 ms p99, and
-18.686 canonical FPS. The strongest valid local candidate uses TorchScript with the same CPU,
-FP32 model, weights, inputs, thresholds, and actions: 50.069 ms p50, 53.610 ms p95, 59.150 ms p99,
-and 19.827 FPS. This is a 9.177% p95 reduction and 6.105% throughput increase, accompanied by a
-12.952% increase in sampled peak RSS. These are measurements on this Apple M1 Max, not universal
-performance claims.
+The crossing report generator rejects mixed dataset, split, checkpoint, model, preprocessing, or
+threshold identities. It ranks candidates using only VALIDATION quality and latency, verifies that
+the explicit `frozen_candidate_key` equals that evidence-derived winner, and then reports the
+predeclared held-out TEST comparison without reranking. TEST values can confirm or fail the frozen
+choice but cannot select another implementation. Tables and SVG plots are generated only from
+evidence. The canonical targets are:
 
-All candidates retained 100% action and detection-count agreement with Stage 0. That is behavioral
-consistency, not ground-truth detection accuracy. The fixed baseline detected zero of three distinct
-BRAKE events and missed every expected-BRAKE frame, so its absolute AEB behavior is not adequate;
-runtime optimization does not repair that limitation.
-
-Regenerate the lightweight reports from ignored local evidence:
-
-```bash
-deadlineai report-m1
+```text
+reports/crossing_model_arm_optimization.json
+reports/CROSSING_MODEL_ARM_OPTIMIZATION.md
+reports/crossing_model_arm_optimization_plots/*.svg
 ```
 
-Thread tuning was measured on the M1 Max and is Arm-relevant evidence, but two and four threads
-regressed. Direct-tensor preprocessing and TorchScript are generic software optimizations measured
-on arm64; neither is claimed as Arm-specific kernel work. ONNX Runtime arm64 CPU worked faithfully
-but its one-run screen regressed. Quantization and ExecuTorch were not presented as results because
-a faithful full-detector path was not established. AWS and Graviton validation have not started.
+No crossing latency or winner is hardcoded in this README. Those fields remain intentionally
+unpopulated until the complete canonical evidence set passes the protocol.
 
-The canonical `--deadline-ms` remains the primary experimental latency budget. It defaults to
-100 ms, which is a benchmark control—not a universal automotive safety standard. The baseline also
-reports compliance at configurable 50, 100, 150, and 200 ms thresholds, including overall,
-hazard-frame, and expected-BRAKE-frame violation counts.
+Once candidate metadata explicitly freezes the VALIDATION-derived winner and the predeclared TEST
+set is complete, generate the authoritative report with explicit evidence paths:
 
-## Reproducibility controls
+```bash
+deadlineai crossing report \
+  --dataset-audit data/crossing-v1/audit.json \
+  --dataset-fingerprint data/crossing-v1/fingerprint.json \
+  --training-summary results/crossing/training-final/training_summary.json \
+  --training-config results/crossing/training-final/training_config.json \
+  --frozen-evaluation results/crossing/frozen-test \
+  --candidate-metadata reports/crossing_candidate_metadata.json \
+  --validation-evidence-root results/crossing/validation \
+  --test-evidence-root results/crossing/test \
+  --json-output reports/crossing_model_arm_optimization.json \
+  --markdown-output reports/CROSSING_MODEL_ARM_OPTIMIZATION.md \
+  --plots-directory reports/crossing_model_arm_optimization_plots
+```
 
-- Model construction and official-weight loading occur outside timed inference.
-- Configurable warmups run before measured frames.
-- Stage boundaries use `time.perf_counter_ns()`; future asynchronous backends must synchronize.
-- Runs repeat the complete clip sequence and retain every measured frame.
-- Aggregates are calculated only after raw measurements are collected.
-- Environment evidence records UTC time, Git commit/dirty state, Python, macOS, architecture, CPU,
-  dependency versions, backend, model, weights, and thread count.
-- Configuration records dataset identity and canonical fingerprint, seed, thresholds, regions,
-  primary and reported deadlines, warmup, repetitions, and timing scope.
-- Canonical throughput is derived from decoded-RGB-to-decision timings. Observed wall throughput and
-  JPEG decode latency are separately labeled informational measurements.
-- RSS is labeled as sampled process RSS rather than a precise allocator measurement.
+The command refuses to replace any JSON, Markdown, or plot destination. Install `.[report]` for
+SVG plots, or add `--no-plots` to validate and write only JSON and Markdown. The metadata file is
+not generated from guesses: it must enumerate actual VALIDATION candidates, their explicit
+generic/Arm-relevant and portability classifications, the eager reference, the evidence-derived
+`frozen_candidate_key`, and the TEST candidates declared before confirmation.
+
+The local replay is likewise evidence-only: it aligns the same held-out sequence between a
+baseline and selected candidate and serves recorded source frames, probabilities, decisions,
+stage timings, and deadline status. It performs no live inference. Submission demo assets remain
+explicit placeholders until final evidence exists:
+
+| Demo input/artifact | Population rule |
+|---|---|
+| Baseline evidence directory | canonical Stage-0 run only |
+| Optimized evidence directory | report-selected valid candidate only |
+| Held-out sequence | declared TEST sequence; never TRAIN/validation |
+| Deadline toggle | recorded deadline thresholds only |
+| Screenshot/video | capture from the verified replay; do not mock values |
+
+Serve that replay locally after the report has confirmed the frozen candidate:
+
+```bash
+deadlineai crossing demo \
+  --manifest data/crossing-v1/manifest.json \
+  --split splits/crossing-v1.json \
+  --baseline-evidence results/crossing/test/eager-fp32 \
+  --optimized-evidence results/crossing/test/REPLACE_WITH_FROZEN_CANDIDATE_KEY \
+  --sequence-id REPLACE_WITH_HELD_OUT_TEST_SEQUENCE_ID \
+  --deadline-ms 20 \
+  --port 8000
+```
+
+The demo binds only to `127.0.0.1`, validates aligned receipt-gated TEST evidence with canonical
+`decoded_rgb_to_decision` timings, and performs no live inference. Add `--no-open` when a browser
+must not be launched. Placeholder values above must be replaced with identities already present
+in the frozen report and split; they are not fabricated examples.
+
+## Arm relevance without marketing shortcuts
+
+- Apple M1 Max is an Arm64 development platform, but an experiment is not “Arm-specific” merely
+  because `machine.architecture` says `arm64`.
+- MPS is used only to accelerate training. It is Apple GPU execution, not Arm CPU inference.
+- Preprocessing cleanup, graph export, TorchScript, and ordinary quantization are generic software
+  optimizations unless evidence identifies an Arm-specific mechanism.
+- Thread/core experiments on Arm and verified XNNPACK/ExecuTorch delegation are Arm-relevant, but
+  portability and backend coverage must be recorded explicitly.
+- Apple-specific runtimes are not automatically portable to Linux Arm64.
+- DeadlineAI currently claims no custom NEON kernel, CPU frequency control, safety certification,
+  or universal speedup.
+
+The next external milestone is reproducing the selected valid CPU candidate on Linux Arm64/AWS
+Graviton with the same dataset fingerprint, split, checkpoint, preprocessing, threshold, quality
+calculations, warmup, repetitions, and deadlines. No Graviton result is claimed yet.
 
 ## Licensing
 
-DeadlineAI source is MIT licensed. This does not relicense PyTorch, torchvision, OpenCV, NumPy,
-psutil, their dependencies, COCO, model weights, or any future external dataset. Review each
-component's terms, dataset provenance, labeling method, and redistribution rights separately.
-
-## Optimization milestone boundaries
-
-- reproduce the strongest portable candidate on Linux arm64 / AWS Graviton;
-- revisit quantization and alternate Arm-friendly runtimes only when technically valid;
-- asynchronous/pipelined execution or adaptive scheduling;
-- Arm performance profiling;
-- future radar or sensor-fusion research;
-- validation on a second Arm64 platform.
-
-MPS, the Apple Neural Engine, CUDA, remote inference, and AWS remain outside the local CPU milestone.
+DeadlineAI code is MIT licensed. That license does not relicense DVS-PedX, source JPEGs, PyTorch,
+torchvision, OpenCV, NumPy, psutil, optional runtimes, ImageNet-derived pretrained parameters, or
+their transitive dependencies. See
+[docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) and the upstream terms before use or
+redistribution.

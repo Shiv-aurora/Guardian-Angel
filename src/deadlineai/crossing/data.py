@@ -25,6 +25,13 @@ DEFAULT_SPLIT_RATIOS: dict[str, float] = {
 }
 SPLIT_STRATEGY = "sequence_stratified_by_category_and_has_positive_v1"
 _FRAME_NAME = re.compile(r"^(\d+)-([01])\.jpg$")
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+CROSSING_V1_DATASET_IDENTIFIER = "crossing-v1@1.0.0"
+CROSSING_V1_DATASET_FINGERPRINT_SHA256 = (
+    "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359"
+)
+CROSSING_V1_SPLIT_SHA256 = "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
 
 
 class CrossingDataError(ValueError):
@@ -40,6 +47,60 @@ class SplitName(StrEnum):
     TRAIN = "train"
     VALIDATION = "validation"
     TEST = "test"
+
+
+@dataclass(frozen=True, slots=True)
+class CrossingProtocolIdentity:
+    """Pinned dataset and split controls for an authoritative crossing experiment."""
+
+    dataset_identifier: str
+    dataset_fingerprint_sha256: str
+    split_sha256: str
+    split_seed: int
+    split_strategy: str
+    split_ratios: tuple[tuple[SplitName, float], ...]
+
+    def __post_init__(self) -> None:
+        if not self.dataset_identifier.strip():
+            raise ValueError("dataset_identifier must be nonempty")
+        for name in ("dataset_fingerprint_sha256", "split_sha256"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or _SHA256.fullmatch(value) is None:
+                raise ValueError(f"{name} must be a lowercase SHA-256 digest")
+        if (
+            isinstance(self.split_seed, bool)
+            or not isinstance(self.split_seed, int)
+            or self.split_seed < 0
+        ):
+            raise ValueError("split_seed must be a nonnegative integer")
+        if not isinstance(self.split_strategy, str) or not self.split_strategy.strip():
+            raise ValueError("split_strategy must be nonempty")
+        if {split for split, _ in self.split_ratios} != set(SplitName):
+            raise ValueError("split_ratios must define train, validation, and test")
+        if not math.isclose(sum(value for _, value in self.split_ratios), 1.0, abs_tol=1e-9):
+            raise ValueError("split_ratios must sum to 1")
+        if any(not math.isfinite(value) or value < 0.0 for _, value in self.split_ratios):
+            raise ValueError("split_ratios must contain nonnegative finite values")
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "dataset_identifier": self.dataset_identifier,
+            "dataset_fingerprint_sha256": self.dataset_fingerprint_sha256,
+            "split_sha256": self.split_sha256,
+            "split_seed": self.split_seed,
+            "split_strategy": self.split_strategy,
+            "split_ratios": {split.value: ratio for split, ratio in sorted(self.split_ratios)},
+        }
+
+
+CANONICAL_CROSSING_V1_PROTOCOL = CrossingProtocolIdentity(
+    dataset_identifier=CROSSING_V1_DATASET_IDENTIFIER,
+    dataset_fingerprint_sha256=CROSSING_V1_DATASET_FINGERPRINT_SHA256,
+    split_sha256=CROSSING_V1_SPLIT_SHA256,
+    split_seed=DEFAULT_SPLIT_SEED,
+    split_strategy=SPLIT_STRATEGY,
+    split_ratios=tuple((split, DEFAULT_SPLIT_RATIOS[split.value]) for split in SplitName),
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,6 +202,45 @@ class SequenceInventory:
 class CrossingValidationReport:
     manifest: CrossingManifest
     inventories: tuple[SequenceInventory, ...]
+
+
+def enforce_crossing_protocol_identity(
+    report: CrossingValidationReport,
+    fingerprint: Mapping[str, Any],
+    protocol: CrossingProtocolIdentity = CANONICAL_CROSSING_V1_PROTOCOL,
+) -> dict[str, Any]:
+    """Fail closed unless validated data matches every pinned protocol identity field."""
+
+    split = report.manifest.split_definition
+    actual_ratios = {name.value: value for name, value in split.ratios}
+    expected_ratios = {name.value: value for name, value in protocol.split_ratios}
+    checks = {
+        "dataset_identifier": (
+            report.manifest.identifier,
+            protocol.dataset_identifier,
+        ),
+        "dataset_fingerprint_sha256": (
+            fingerprint.get("digest"),
+            protocol.dataset_fingerprint_sha256,
+        ),
+        "split_sha256": (
+            fingerprint.get("split_sha256"),
+            protocol.split_sha256,
+        ),
+        "split_seed": (split.seed, protocol.split_seed),
+        "split_strategy": (split.strategy, protocol.split_strategy),
+        "split_ratios": (actual_ratios, expected_ratios),
+    }
+    mismatches = [
+        f"{name}: actual={actual!r}, expected={expected!r}"
+        for name, (actual, expected) in checks.items()
+        if actual != expected
+    ]
+    if mismatches:
+        raise CrossingDataError(
+            "dataset does not match the pinned crossing protocol identity; " + "; ".join(mismatches)
+        )
+    return protocol.to_dict()
 
 
 @dataclass(frozen=True, slots=True)
@@ -569,11 +669,21 @@ def audit_crossing_dataset(report: CrossingValidationReport) -> dict[str, Any]:
     overall = _empty_group()
     by_split = {split.value: _empty_group() for split in SplitName}
     by_category = {category.value: _empty_group() for category in SourceCategory}
+    by_split_and_category = {
+        split.value: {category.value: _empty_group() for category in SourceCategory}
+        for split in SplitName
+    }
     dimensions: set[tuple[int, int]] = set()
     for inventory in report.inventories:
         _add_inventory(overall, inventory)
         _add_inventory(by_split[inventory.sequence.split.value], inventory)
         _add_inventory(by_category[inventory.sequence.source_category.value], inventory)
+        _add_inventory(
+            by_split_and_category[inventory.sequence.split.value][
+                inventory.sequence.source_category.value
+            ],
+            inventory,
+        )
         if inventory.width is not None and inventory.height is not None:
             dimensions.add((inventory.width, inventory.height))
     return {
@@ -584,6 +694,7 @@ def audit_crossing_dataset(report: CrossingValidationReport) -> dict[str, Any]:
         "sequences_without_positive": overall["sequences"] - overall["sequences_with_positive"],
         "by_split": by_split,
         "by_source_category": by_category,
+        "by_split_and_source_category": by_split_and_category,
         "decoded_dimensions": [
             {"width": width, "height": height} for width, height in sorted(dimensions)
         ],

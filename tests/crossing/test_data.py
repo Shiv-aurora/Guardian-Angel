@@ -1,19 +1,23 @@
 import json
+from dataclasses import replace
 
 import cv2
 import numpy as np
 import pytest
 
 from deadlineai.crossing.data import (
+    CANONICAL_CROSSING_V1_PROTOCOL,
     DEFAULT_SPLIT_RATIOS,
     SPLIT_STRATEGY,
     CrossingDataError,
+    CrossingProtocolIdentity,
     CrossingSequenceSource,
     SourceCategory,
     SplitName,
     audit_crossing_dataset,
     build_stratified_split,
     compute_crossing_fingerprint,
+    enforce_crossing_protocol_identity,
     iter_frame_records,
     parse_frame_filename,
     validate_crossing_dataset,
@@ -138,6 +142,8 @@ def test_validation_audit_and_model_records_are_sequence_safe(tmp_path):
     assert audit["sequences_with_positive"] == 2
     assert audit["by_split"]["train"]["sequences"] == 2
     assert audit["by_source_category"]["adverse_weather"]["frames"] == 3
+    assert audit["by_split_and_source_category"]["train"]["standard"]["sequences"] == 2
+    assert audit["by_split_and_source_category"]["validation"]["adverse_weather"]["sequences"] == 1
     assert {record.sequence_id for record in train_records} == {
         "std-negative",
         "std-positive",
@@ -146,6 +152,44 @@ def test_validation_audit_and_model_records_are_sequence_safe(tmp_path):
     assert [(record.sequence_id, record.frame_index) for record in train_records] == sorted(
         (record.sequence_id, record.frame_index) for record in train_records
     )
+
+
+def test_protocol_identity_pins_dataset_digest_and_split_generation_controls(tmp_path):
+    manifest, split = _four_sequence_dataset(tmp_path)
+    report = validate_crossing_dataset(manifest, split)
+    fingerprint = compute_crossing_fingerprint(report)
+    fixture_protocol = CrossingProtocolIdentity(
+        dataset_identifier=report.manifest.identifier,
+        dataset_fingerprint_sha256=fingerprint["digest"],
+        split_sha256=fingerprint["split_sha256"],
+        split_seed=17,
+        split_strategy=SPLIT_STRATEGY,
+        split_ratios=tuple((name, DEFAULT_SPLIT_RATIOS[name.value]) for name in SplitName),
+    )
+
+    assert enforce_crossing_protocol_identity(report, fingerprint, fixture_protocol) == (
+        fixture_protocol.to_dict()
+    )
+    for changed in (
+        replace(fixture_protocol, dataset_fingerprint_sha256="0" * 64),
+        replace(fixture_protocol, split_sha256="1" * 64),
+        replace(fixture_protocol, split_seed=18),
+        replace(fixture_protocol, split_strategy="different-strategy"),
+        replace(
+            fixture_protocol,
+            split_ratios=(
+                (SplitName.TRAIN, 0.6),
+                (SplitName.VALIDATION, 0.2),
+                (SplitName.TEST, 0.2),
+            ),
+        ),
+    ):
+        with pytest.raises(CrossingDataError, match="pinned crossing protocol identity"):
+            enforce_crossing_protocol_identity(report, fingerprint, changed)
+
+    assert CANONICAL_CROSSING_V1_PROTOCOL.dataset_identifier == "crossing-v1@1.0.0"
+    assert CANONICAL_CROSSING_V1_PROTOCOL.split_seed == 20260810
+    assert CANONICAL_CROSSING_V1_PROTOCOL.split_strategy == SPLIT_STRATEGY
 
 
 def test_validation_rejects_gaps_duplicate_indices_and_malformed_jpegs(tmp_path):

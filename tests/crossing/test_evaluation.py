@@ -176,6 +176,7 @@ def test_frozen_evaluation_scores_only_test_and_writes_complete_evidence(tmp_pat
             output=output,
             receipt_directory=receipts,
             batch_size=2,
+            protocol_identity=None,
         ),
         repository=tmp_path,
     )
@@ -233,12 +234,29 @@ def test_fingerprint_preflight_failure_creates_no_output_or_receipt(tmp_path, mo
         run_frozen_test_evaluation(
             report,
             supplied,
-            FrozenTestEvaluationConfig(checkpoint, output, receipts),
+            FrozenTestEvaluationConfig(checkpoint, output, receipts, protocol_identity=None),
         )
 
     assert not output.exists()
     assert not receipts.exists()
     assert not list(tmp_path.glob(".must-not-exist.staging-*"))
+
+
+def test_authoritative_evaluation_rejects_noncanonical_protocol_identity(tmp_path, monkeypatch):
+    report, fingerprint, checkpoint = _prepare(tmp_path)
+
+    def forbidden_loader(*_args, **_kwargs):
+        raise AssertionError("checkpoint must not load after protocol identity failure")
+
+    monkeypatch.setattr(evaluation, "load_crossing_checkpoint", forbidden_loader)
+    with pytest.raises(ValueError, match="pinned crossing protocol identity"):
+        run_frozen_test_evaluation(
+            report,
+            fingerprint,
+            FrozenTestEvaluationConfig(checkpoint, tmp_path / "output"),
+        )
+
+    assert not (tmp_path / ".deadlineai-evaluation-receipts").exists()
 
 
 def test_checkpoint_fingerprint_preflight_failure_does_not_score_or_write(tmp_path, monkeypatch):
@@ -260,7 +278,7 @@ def test_checkpoint_fingerprint_preflight_failure_does_not_score_or_write(tmp_pa
         run_frozen_test_evaluation(
             report,
             fingerprint,
-            FrozenTestEvaluationConfig(checkpoint, output, receipts),
+            FrozenTestEvaluationConfig(checkpoint, output, receipts, protocol_identity=None),
         )
 
     assert not output.exists()
@@ -281,7 +299,9 @@ def test_receipt_blocks_duplicate_evidence_and_documented_recheck_uses_new_desti
     run_frozen_test_evaluation(
         report,
         fingerprint,
-        FrozenTestEvaluationConfig(checkpoint, first, receipts, batch_size=2),
+        FrozenTestEvaluationConfig(
+            checkpoint, first, receipts, batch_size=2, protocol_identity=None
+        ),
         repository=tmp_path,
     )
 
@@ -290,7 +310,13 @@ def test_receipt_blocks_duplicate_evidence_and_documented_recheck_uses_new_desti
         run_frozen_test_evaluation(
             report,
             fingerprint,
-            FrozenTestEvaluationConfig(checkpoint, duplicate, receipts, batch_size=2),
+            FrozenTestEvaluationConfig(
+                checkpoint,
+                duplicate,
+                receipts,
+                batch_size=2,
+                protocol_identity=None,
+            ),
         )
     assert not duplicate.exists()
 
@@ -300,6 +326,7 @@ def test_receipt_blocks_duplicate_evidence_and_documented_recheck_uses_new_desti
             tmp_path / "bad-recheck",
             receipts,
             bug_recheck=True,
+            protocol_identity=None,
         )
 
     recheck = tmp_path / "documented-recheck"
@@ -313,6 +340,7 @@ def test_receipt_blocks_duplicate_evidence_and_documented_recheck_uses_new_desti
             batch_size=2,
             bug_recheck=True,
             bug_recheck_reason="corrected an evaluation serializer defect",
+            protocol_identity=None,
         ),
         repository=tmp_path,
     )
@@ -320,6 +348,43 @@ def test_receipt_blocks_duplicate_evidence_and_documented_recheck_uses_new_desti
     assert receipt["bug_recheck"] is True
     assert receipt["bug_recheck_reason"] == "corrected an evaluation serializer defect"
     assert len(list(receipts.glob("*.json"))) == 2
+
+
+def test_default_receipt_registry_is_split_anchored_across_output_parents(tmp_path, monkeypatch):
+    report, fingerprint, checkpoint = _prepare(tmp_path)
+    monkeypatch.setattr(
+        evaluation,
+        "load_crossing_checkpoint",
+        _checkpoint_loader(checkpoint, fingerprint),
+    )
+    first_output = tmp_path / "first-parent" / "evidence"
+    first = run_frozen_test_evaluation(
+        report,
+        fingerprint,
+        FrozenTestEvaluationConfig(
+            checkpoint,
+            first_output,
+            batch_size=2,
+            protocol_identity=None,
+        ),
+        repository=tmp_path,
+    )
+    assert first.receipt_path.parent == (
+        split_registry := tmp_path / ".deadlineai-evaluation-receipts"
+    )
+
+    with pytest.raises(FileExistsError, match="already exists"):
+        run_frozen_test_evaluation(
+            report,
+            fingerprint,
+            FrozenTestEvaluationConfig(
+                checkpoint,
+                tmp_path / "second-parent" / "evidence",
+                batch_size=2,
+                protocol_identity=None,
+            ),
+        )
+    assert len(list(split_registry.glob("*.json"))) == 1
 
 
 def test_existing_destination_is_never_overwritten_even_for_bug_recheck(tmp_path, monkeypatch):
@@ -337,7 +402,12 @@ def test_existing_destination_is_never_overwritten_even_for_bug_recheck(tmp_path
         run_frozen_test_evaluation(
             report,
             fingerprint,
-            FrozenTestEvaluationConfig(checkpoint, output, tmp_path / "receipts"),
+            FrozenTestEvaluationConfig(
+                checkpoint,
+                output,
+                tmp_path / "receipts",
+                protocol_identity=None,
+            ),
         )
     assert sentinel.read_text(encoding="utf-8") == "preserve me"
 
@@ -358,6 +428,7 @@ def test_quality_gate_records_failure_instead_of_fabricating_a_pass(tmp_path, mo
             tmp_path / "evidence",
             tmp_path / "receipts",
             batch_size=2,
+            protocol_identity=None,
         ),
         repository=tmp_path,
     )

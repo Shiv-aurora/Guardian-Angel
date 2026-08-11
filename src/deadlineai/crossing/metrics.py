@@ -296,23 +296,49 @@ def select_threshold(
     values = list(frames)
     if not values or not {frame.label for frame in values}.issuperset({0, 1}):
         raise ValueError("threshold selection requires positive and negative validation frames")
-    candidates = sorted({0.0, 1.0, *(frame.probability for frame in values)})
-    scored = [(threshold, frame_metrics(values, threshold)) for threshold in candidates]
-    feasible = [
-        item
-        for item in scored
-        if item[1]["specificity"] is not None and item[1]["specificity"] >= minimum_specificity
-    ]
+    positives = sum(frame.label == 1 for frame in values)
+    negatives = len(values) - positives
+    by_probability: dict[float, list[int]] = defaultdict(lambda: [0, 0])
+    for frame in values:
+        by_probability[frame.probability][frame.label] += 1
+
+    candidates = sorted({0.0, 1.0, *by_probability}, reverse=True)
+    true_positive = false_positive = 0
+    scored: list[tuple[float, dict[str, float]]] = []
+    for threshold in candidates:
+        negative_count, positive_count = by_probability.get(threshold, (0, 0))
+        true_positive += positive_count
+        false_positive += negative_count
+        false_negative = positives - true_positive
+        true_negative = negatives - false_positive
+        recall = true_positive / positives
+        specificity = true_negative / negatives
+        f1_denominator = 2 * true_positive + false_positive + false_negative
+        f1 = 2 * true_positive / f1_denominator if f1_denominator else 0.0
+        scored.append(
+            (
+                threshold,
+                {
+                    "crossing_recall": recall,
+                    "specificity": specificity,
+                    "f1": f1,
+                    "balanced_accuracy": (recall + specificity) / 2.0,
+                },
+            )
+        )
+    feasible = [item for item in scored if item[1]["specificity"] >= minimum_specificity]
     pool = feasible or scored
-    selected_threshold, selected_metrics = max(
+    selected_threshold, _ = max(
         pool,
         key=lambda item: (
-            item[1]["crossing_recall"] or 0.0,
-            item[1]["f1"] or 0.0,
-            item[1]["balanced_accuracy"] or 0.0,
+            item[1]["crossing_recall"],
+            item[1]["f1"],
+            item[1]["balanced_accuracy"],
             item[0],
         ),
     )
+    # Rank metrics are threshold-invariant, so calculate the full metric set exactly once.
+    selected_metrics = frame_metrics(values, selected_threshold)
     return {
         "method": "maximize validation crossing recall subject to minimum specificity",
         "minimum_specificity": minimum_specificity,

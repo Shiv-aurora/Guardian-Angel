@@ -70,6 +70,27 @@ def test_threshold_selection_uses_specificity_constraint():
     assert selection["validation_metrics"]["crossing_recall"] == 1.0
 
 
+def test_threshold_selection_handles_many_unique_scores_without_repeated_rank_metrics(
+    monkeypatch,
+):
+    frames = [_frame(index, index % 2, (index + 1) / 1002) for index in range(1000)]
+    from deadlineai.crossing import metrics as metrics_module
+
+    calls = 0
+    original = metrics_module.frame_metrics
+
+    def counted(values, threshold):
+        nonlocal calls
+        calls += 1
+        return original(values, threshold)
+
+    monkeypatch.setattr(metrics_module, "frame_metrics", counted)
+    selection = metrics_module.select_threshold(frames, minimum_specificity=0.9)
+
+    assert selection["candidate_count"] == 1002
+    assert calls == 1
+
+
 def test_quality_summary_separates_weather_groups_and_majority_reference():
     frames = [
         _frame(0, 0, 0.1, "standard", "s1"),

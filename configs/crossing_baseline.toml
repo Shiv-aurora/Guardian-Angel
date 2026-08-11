@@ -1,0 +1,52 @@
+# Frozen Stage-0 crossing benchmark. This is the eager CPU FP32 reference, not an optimization.
+schema_version = 1
+
+[experiment]
+name = "baseline"
+task = "present-frame-crossing-classification"
+optimization_stage = 0
+
+[dataset]
+identifier = "crossing-v1@1.0.0"
+manifest = "data/crossing-v1/manifest.json"
+split = "splits/crossing-v1.json"
+evaluation_split = "test"
+
+[model]
+architecture = "mobilenet_v3_small"
+weights = "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+output_logits = 1
+input_width = 320
+input_height = 128
+
+[preprocessing]
+mode = "letterbox-imagenet-fp32"
+width = 320
+height = 128
+observed_source_width = 400
+observed_source_height = 150
+resized_width = 320
+resized_height = 120
+pad_rgb = [124, 116, 104]
+mean = [0.485, 0.456, 0.406]
+std = [0.229, 0.224, 0.225]
+
+[benchmark]
+backend = "torch-cpu"
+execution_mode = "eager"
+device = "cpu"
+precision = "fp32"
+cpu_threads = 1
+interop_threads = 1
+warmup = 50
+runs = 3
+seed = 0
+deadline_ms = 20.0
+report_deadlines_ms = [5.0, 10.0, 20.0, 30.0, 50.0, 100.0]
+timing_scope = "decoded_rgb_to_decision"
+jpeg_decode_in_decoded_rgb_to_decision_timing = false
+
+[decision]
+states = ["CLEAR", "CROSSING_ALERT"]
+alert_threshold_source = "frozen_checkpoint_validation_metadata"
+future_labels_used = false
