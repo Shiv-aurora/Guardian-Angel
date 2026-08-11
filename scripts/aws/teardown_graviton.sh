@@ -43,7 +43,13 @@ fi
 
 aws scheduler delete-schedule \
   --region "$AWS_REGION" \
+  --group-name "${SCHEDULE_GROUP:-default}" \
   --name "$SCHEDULE_NAME" >/dev/null 2>&1
+if [[ -n "${SCHEDULE_GROUP:-}" ]]; then
+  aws scheduler delete-schedule-group \
+    --region "$AWS_REGION" \
+    --name "$SCHEDULE_GROUP" >/dev/null 2>&1
+fi
 aws iam delete-role-policy \
   --role-name "$SCHEDULER_ROLE" \
   --policy-name TerminateExactDeadlineAIInstance >/dev/null 2>&1
@@ -94,4 +100,3 @@ state_set TERMINATED_AT_UTC "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 state_set TEARDOWN_COMPLETE "true"
 echo "Normal teardown completed for exact run $RUN_ID."
 echo "The existing budget $BUDGET_NAME was preserved."
-

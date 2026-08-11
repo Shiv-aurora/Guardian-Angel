@@ -7,6 +7,7 @@ load_state
 
 schedule="$(aws scheduler get-schedule \
   --region "$AWS_REGION" \
+  --group-name "$SCHEDULE_GROUP" \
   --name "$SCHEDULE_NAME" \
   --output json)"
 python3 - "$schedule" "$INSTANCE_ID" "$TERMINATE_AT_UTC" <<'PY'
@@ -31,4 +32,3 @@ print(json.dumps({
     "action_after_completion": schedule.get("ActionAfterCompletion"),
 }, indent=2, sort_keys=True))
 PY
-

@@ -19,6 +19,7 @@ readonly INSTANCE_ROLE="${RUN_ID}-instance"
 readonly INSTANCE_PROFILE="${RUN_ID}-profile"
 readonly SCHEDULER_ROLE="${RUN_ID}-scheduler"
 readonly SCHEDULE_NAME="${RUN_ID}-ttl"
+readonly SCHEDULE_GROUP="${RUN_ID}-group"
 readonly SECURITY_GROUP_NAME="${RUN_ID}-ssm"
 readonly PAYLOAD_DIR="$STATE_DIR/payload"
 readonly PAYLOAD_ARCHIVE="$STATE_DIR/deadlineai-transfer.tar.gz"
@@ -39,7 +40,10 @@ cleanup_failed_provision() {
       --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1
   fi
   aws scheduler delete-schedule \
-    --region "$AWS_REGION" --name "$SCHEDULE_NAME" >/dev/null 2>&1
+    --region "$AWS_REGION" --group-name "$SCHEDULE_GROUP" \
+    --name "$SCHEDULE_NAME" >/dev/null 2>&1
+  aws scheduler delete-schedule-group \
+    --region "$AWS_REGION" --name "$SCHEDULE_GROUP" >/dev/null 2>&1
   aws iam delete-role-policy \
     --role-name "$SCHEDULER_ROLE" \
     --policy-name TerminateExactDeadlineAIInstance >/dev/null 2>&1
@@ -186,6 +190,7 @@ state_set INSTANCE_ROLE "$INSTANCE_ROLE"
 state_set INSTANCE_PROFILE "$INSTANCE_PROFILE"
 state_set SCHEDULER_ROLE "$SCHEDULER_ROLE"
 state_set SCHEDULE_NAME "$SCHEDULE_NAME"
+state_set SCHEDULE_GROUP "$SCHEDULE_GROUP"
 state_set SECURITY_GROUP_ID "$security_group_id"
 state_set VPC_ID "$vpc_id"
 state_set SUBNET_ID "$subnet_id"
@@ -231,10 +236,18 @@ print(json.dumps({
 }))
 PY
 )"
+schedule_group_arn="$(aws scheduler create-schedule-group \
+  --region "$AWS_REGION" \
+  --name "$SCHEDULE_GROUP" \
+  --tags "$(tag_json)" \
+  --query ScheduleGroupArn \
+  --output text)"
+state_set SCHEDULE_GROUP_ARN "$schedule_group_arn"
 schedule_created="false"
 for _ in 1 2 3 4 5 6; do
   if aws scheduler create-schedule \
     --region "$AWS_REGION" \
+    --group-name "$SCHEDULE_GROUP" \
     --name "$SCHEDULE_NAME" \
     --description "Terminate exact DeadlineAI instance $instance_id after 12 hours" \
     --schedule-expression "at($terminate_at)" \
@@ -253,11 +266,13 @@ if [[ "$schedule_created" != "true" ]]; then
 fi
 schedule_arn="$(aws scheduler get-schedule \
   --region "$AWS_REGION" \
+  --group-name "$SCHEDULE_GROUP" \
   --name "$SCHEDULE_NAME" \
   --query Arn \
   --output text)"
 schedule_json="$(aws scheduler get-schedule \
   --region "$AWS_REGION" \
+  --group-name "$SCHEDULE_GROUP" \
   --name "$SCHEDULE_NAME" \
   --output json)"
 python3 - "$schedule_json" "$instance_id" "$terminate_at" <<'PY'
@@ -276,26 +291,11 @@ PY
 state_set SCHEDULE_ARN "$schedule_arn"
 state_set TERMINATE_AT_UTC "${terminate_at}Z"
 
-schedule_tagged="false"
-for _ in 1 2 3 4 5 6; do
-  if aws scheduler tag-resource \
-    --region "$AWS_REGION" \
-    --resource-arn "$schedule_arn" \
-    --tags "$(tag_json)" >/dev/null 2>&1; then
-    schedule_tagged="true"
-    break
-  fi
-  sleep 5
-done
-if [[ "$schedule_tagged" != "true" ]]; then
-  echo "ERROR: the verified schedule could not be tagged after bounded retries." >&2
-  cleanup_failed_provision 2
-fi
-schedule_tags="$(aws scheduler list-tags-for-resource \
+schedule_group_tags="$(aws scheduler list-tags-for-resource \
   --region "$AWS_REGION" \
-  --resource-arn "$schedule_arn" \
+  --resource-arn "$schedule_group_arn" \
   --output json)"
-python3 - "$schedule_tags" <<'PY'
+python3 - "$schedule_group_tags" <<'PY'
 import json
 import sys
 
@@ -306,7 +306,7 @@ expected = {
     "ManagedBy": "Codex",
 }
 if actual != expected:
-    raise SystemExit(f"ERROR: schedule tags differ: expected {expected!r}, got {actual!r}")
+    raise SystemExit(f"ERROR: schedule-group tags differ: expected {expected!r}, got {actual!r}")
 PY
 
 state_set BUDGET_ACTION_STATUS "not_attempted"

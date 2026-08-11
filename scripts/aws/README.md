@@ -6,7 +6,8 @@ credential chain.
 
 The fixed safety envelope is one On-Demand `c8g.xlarge`, one encrypted 40 GiB gp3 root volume,
 SSM-only administration, no inbound security-group rules, and a verified one-time EventBridge
-Scheduler termination action 12 hours after launch. Every supported resource receives
+Scheduler termination action in a dedicated tagged group 12 hours after launch. Every supported
+resource receives
 `Project=DeadlineAI`, `Purpose=ArmAIChallenge`, and `ManagedBy=Codex` tags. A temporary encrypted,
 public-blocked S3 bucket transfers only the clean repository bundle and frozen model artifacts; it
 is deleted during normal teardown.
@@ -29,4 +30,3 @@ Runtime state is stored in ignored `scripts/aws/.state/run.env`. It contains res
 not credentials. `teardown_graviton.sh` terminates rather than stops the instance and deletes only
 resources whose exact identifiers were recorded by this run. `verify_teardown.sh` is a read-only
 postcondition check. The existing manual AWS budget is intentionally never deleted or weakened.
-

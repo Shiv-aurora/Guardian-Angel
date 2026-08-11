@@ -33,6 +33,11 @@ schedule_count="$(aws scheduler list-schedules \
   --name-prefix deadlineai-graviton- \
   --query 'length(Schedules)' \
   --output text)"
+schedule_group_count="$(aws scheduler list-schedule-groups \
+  --region "$AWS_REGION" \
+  --name-prefix deadlineai-graviton- \
+  --query 'length(ScheduleGroups)' \
+  --output text)"
 role_count="$(aws iam list-roles \
   --query 'length(Roles[?starts_with(RoleName, `deadlineai-graviton-`)])' \
   --output text)"
@@ -43,7 +48,8 @@ bucket_count="$(aws s3api list-buckets \
   --query 'length(Buckets[?starts_with(Name, `deadlineai-graviton-`)])' \
   --output text)"
 managed_resource_count=$((
-  volume_count + security_group_count + schedule_count + role_count + profile_count + bucket_count
+  volume_count + security_group_count + schedule_count + schedule_group_count +
+    role_count + profile_count + bucket_count
 ))
 if [[ "$managed_resource_count" != "0" ]]; then
   echo "ERROR: existing DeadlineAI managed resources require manual inspection; refusing launch." >&2

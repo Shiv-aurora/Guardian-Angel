@@ -16,6 +16,11 @@ schedule_count="$(aws scheduler list-schedules \
   --name-prefix "$RUN_ID" \
   --query 'length(Schedules)' \
   --output text)"
+schedule_group_count="$(aws scheduler list-schedule-groups \
+  --region "$AWS_REGION" \
+  --name-prefix "$RUN_ID" \
+  --query 'length(ScheduleGroups)' \
+  --output text)"
 security_group_count="$(aws ec2 describe-security-groups \
   --region "$AWS_REGION" \
   --filters Name=group-id,Values="$SECURITY_GROUP_ID" \
@@ -54,23 +59,22 @@ budget_limit="$(aws budgets describe-budget \
 python3 - \
   "$active_instances" "$active_volumes" "$schedule_count" "$security_group_count" \
   "$bucket_count" "$role_count" "$profile_count" "$topic_count" "$budget_action_count" \
-  "$BUDGET_NAME" "$budget_limit" <<'PY'
+  "$schedule_group_count" "$BUDGET_NAME" "$budget_limit" <<'PY'
 import json
 import sys
 
 names = (
     "active_instances", "active_volumes", "schedules", "security_groups", "buckets",
-    "iam_roles", "instance_profiles", "sns_topics", "temporary_budget_actions",
+    "iam_roles", "instance_profiles", "sns_topics", "temporary_budget_actions", "schedule_groups",
 )
-counts = {name: int(value) for name, value in zip(names, sys.argv[1:10], strict=True)}
+counts = {name: int(value) for name, value in zip(names, sys.argv[1:11], strict=True)}
 if any(counts.values()):
     raise SystemExit("INVALID teardown: " + json.dumps(counts, sort_keys=True))
 print(json.dumps({
     "status": "VALID",
     "region": "us-east-1",
     "remaining_temporary_resources": counts,
-    "existing_manual_budget": {"name": sys.argv[10], "limit_usd": sys.argv[11], "preserved": True},
+    "existing_manual_budget": {"name": sys.argv[11], "limit_usd": sys.argv[12], "preserved": True},
     "benchmark_compute_running": False,
 }, indent=2, sort_keys=True))
 PY
-
