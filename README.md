@@ -199,6 +199,12 @@ Training output directories must be new. They contain the effective configuratio
 history, selected checkpoint, checkpoint metadata, and hashes. Those emitted artifacts—not this
 README—are authoritative about what actually ran.
 
+The canonical run's pre-TEST freeze record is tracked at
+[models/crossing-v1-baseline.json](models/crossing-v1-baseline.json). It binds the selected
+checkpoint digest, model state, preprocessing, validation-selected threshold, dataset/split
+fingerprints, training environment, and validation quality. The binary checkpoint remains a
+local Git-ignored artifact and is not relicensed by DeadlineAI's MIT license.
+
 ## VALIDATION-only runtime selection
 
 Runtime and implementation candidates are first measured on the validation split. For example,

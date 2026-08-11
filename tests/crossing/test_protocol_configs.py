@@ -1,3 +1,4 @@
+import json
 import tomllib
 from pathlib import Path
 
@@ -69,3 +70,27 @@ def test_crossing_baseline_recipe_is_cpu_fp32_eager_test_reference():
         "alert_threshold_source": "frozen_checkpoint_validation_metadata",
         "future_labels_used": False,
     }
+
+
+def test_tracked_model_freeze_is_validation_selected_and_precedes_test_scoring():
+    identity = json.loads(
+        (REPOSITORY / "models/crossing-v1-baseline.json").read_text(encoding="utf-8")
+    )
+
+    assert identity["status"] == "frozen_before_held_out_test_model_scoring"
+    assert identity["dataset"]["selection_split"] == "validation"
+    assert identity["dataset"]["test_used_for_selection"] is False
+    assert identity["model"]["architecture"] == "mobilenet_v3_small"
+    assert identity["decision"]["threshold_source"] == "validation_only"
+    assert identity["checkpoint"]["redistributed_by_this_repository"] is False
+    assert len(identity["checkpoint"]["sha256"]) == 64
+    assert identity["validation_quality"]["events"] == {
+        "detected": 19,
+        "total": 19,
+        "recall": 1.0,
+        "false_alert_segments": 201,
+        "detection_delay_frames_mean": 16.263157894736842,
+        "detection_delay_frames_p50": 9.0,
+        "detection_delay_frames_p95": 53.900000000000055,
+    }
+    assert identity["held_out_test_protocol"]["status"] == "not_yet_scored_at_freeze"
