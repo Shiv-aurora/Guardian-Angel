@@ -34,8 +34,13 @@ cleanup_failed_provision() {
   set +e
   echo "Provisioning failed; removing only resources named for $RUN_ID." >&2
   if [[ -n "$instance_id" ]]; then
-    aws ec2 terminate-instances \
-      --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1
+    for _ in 1 2 3 4 5 6; do
+      if aws ec2 terminate-instances \
+        --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1; then
+        break
+      fi
+      sleep 2
+    done
     aws ec2 wait instance-terminated \
       --region "$AWS_REGION" --instance-ids "$instance_id" >/dev/null 2>&1
   fi
@@ -196,12 +201,6 @@ state_set VPC_ID "$vpc_id"
 state_set SUBNET_ID "$subnet_id"
 state_set INSTANCE_ID "$instance_id"
 state_set LAUNCHED_AT_UTC "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-volume_id="$(aws ec2 describe-instances \
-  --region "$AWS_REGION" \
-  --instance-ids "$instance_id" \
-  --query 'Reservations[0].Instances[0].BlockDeviceMappings[0].Ebs.VolumeId' \
-  --output text)"
-state_set VOLUME_ID "$volume_id"
 
 cat >"$STATE_DIR/scheduler-trust.json" <<'JSON'
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"scheduler.amazonaws.com"},"Action":"sts:AssumeRole"}]}
@@ -312,6 +311,12 @@ PY
 state_set BUDGET_ACTION_STATUS "not_attempted"
 
 aws ec2 wait instance-running --region "$AWS_REGION" --instance-ids "$instance_id"
+volume_id="$(aws ec2 describe-instances \
+  --region "$AWS_REGION" \
+  --instance-ids "$instance_id" \
+  --query 'Reservations[0].Instances[0].BlockDeviceMappings[0].Ebs.VolumeId' \
+  --output text)"
+state_set VOLUME_ID "$volume_id"
 aws ec2 create-tags \
   --region "$AWS_REGION" \
   --resources "$instance_id" \
