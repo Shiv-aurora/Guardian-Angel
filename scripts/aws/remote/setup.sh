@@ -32,11 +32,15 @@ if [[ -z "$python_bin" ]]; then
 fi
 
 mkdir -p /home/ec2-user/.venvs
+rm -rf "$MAIN_VENV" "$ET_VENV"
 "$python_bin" -m venv "$MAIN_VENV"
 "$MAIN_VENV/bin/python" -m pip install --upgrade pip
+"$MAIN_VENV/bin/python" -m pip install \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --only-binary=:all: \
+  torch==2.13.0+cpu \
+  torchvision==0.28.0+cpu
 "$MAIN_VENV/bin/python" -m pip install --only-binary=:all: \
-  torch==2.13.0 \
-  torchvision==0.28.0 \
   numpy==2.5.1 \
   opencv-python-headless==4.14.0.94 \
   psutil==7.2.2
@@ -44,18 +48,39 @@ mkdir -p /home/ec2-user/.venvs
 
 "$python_bin" -m venv "$ET_VENV"
 "$ET_VENV/bin/python" -m pip install --upgrade pip
+"$ET_VENV/bin/python" -m pip install \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --only-binary=:all: \
+  torch==2.12.0+cpu \
+  torchvision==0.27.0+cpu
 "$ET_VENV/bin/python" -m pip install --only-binary=:all: \
-  torch==2.12.0 \
-  torchvision==0.27.0 \
-  executorch==1.3.1 \
   numpy==2.5.2 \
   opencv-python-headless==4.14.0.94 \
-  psutil==7.2.2
+  psutil==7.2.2 \
+  flatbuffers==25.12.19 \
+  packaging \
+  pyyaml
+"$ET_VENV/bin/python" -m pip install --no-deps --only-binary=:all: executorch==1.3.1
 "$ET_VENV/bin/python" -m pip install --no-deps -e .
 if [[ ! -x "$ET_VENV/bin/flatc" ]]; then
   echo "ERROR: the ExecuTorch wheel did not provide the required flatc executable." >&2
   exit 2
 fi
+"$MAIN_VENV/bin/python" - <<'PY'
+import torch
+
+if torch.version.cuda is not None or torch.cuda.is_available():
+    raise SystemExit("ERROR: main environment is not a CPU-only PyTorch build")
+PY
+"$ET_VENV/bin/python" - <<'PY'
+import torch
+from executorch.runtime import backend_registry
+
+if torch.version.cuda is not None or torch.cuda.is_available():
+    raise SystemExit("ERROR: ExecuTorch environment is not a CPU-only PyTorch build")
+if not backend_registry.is_available("XnnpackBackend"):
+    raise SystemExit("ERROR: ExecuTorch XnnpackBackend is unavailable")
+PY
 
 mkdir -p "$(dirname "$ARCHIVE_PATH")" "$SETUP_EVIDENCE"
 curl --fail --location --retry 5 --retry-all-errors --continue-at - \
