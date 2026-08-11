@@ -1621,7 +1621,7 @@ def render_report_plots(
             xlabel="decoded RGB to decision p95 (ms)",
             ylabel="AUPRC",
         )
-        axis.legend(loc="lower right", fontsize=8)
+        axis.legend(loc="lower center", ncols=2, fontsize=7)
         path = output / "validation_quality_latency.svg"
         _save_figure(figure, path)
         plt.close(figure)
