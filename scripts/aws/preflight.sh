@@ -18,6 +18,16 @@ if [[ "$(deadlineai_active_ec2_count)" != "0" ]]; then
   exit 2
 fi
 
+tagged_resource_count="$(aws resourcegroupstaggingapi get-resources \
+  --region "$AWS_REGION" \
+  --tag-filters Key=Project,Values="$PROJECT_TAG" \
+  --query 'length(ResourceTagMappingList)' \
+  --output text)"
+if [[ "$tagged_resource_count" != "0" ]]; then
+  echo "ERROR: existing DeadlineAI-tagged resources require manual inspection; refusing launch." >&2
+  exit 2
+fi
+
 account_id="$(aws sts get-caller-identity --query Account --output text)"
 budget="$(aws budgets describe-budget \
   --account-id "$account_id" \
@@ -85,4 +95,3 @@ print(json.dumps({
     "ami_id": sys.argv[3],
 }, indent=2, sort_keys=True))
 PY
-

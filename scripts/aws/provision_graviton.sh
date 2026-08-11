@@ -154,7 +154,7 @@ security_group_id="$(aws ec2 create-security-group \
   --group-name "$SECURITY_GROUP_NAME" \
   --description 'DeadlineAI SSM-only Graviton benchmark; no ingress' \
   --vpc-id "$vpc_id" \
-  --tag-specifications "ResourceType=security-group,Tags=$(tag_json)" \
+  --tag-specifications "[{\"ResourceType\":\"security-group\",\"Tags\":$(tag_json)}]" \
   --query GroupId \
   --output text)"
 
@@ -173,8 +173,7 @@ instance_id="$(aws ec2 run-instances \
   --instance-initiated-shutdown-behavior terminate \
   --block-device-mappings 'DeviceName=/dev/xvda,Ebs={DeleteOnTermination=true,Encrypted=true,VolumeSize=40,VolumeType=gp3}' \
   --tag-specifications \
-    "ResourceType=instance,Tags=$(tag_json)" \
-    "ResourceType=volume,Tags=$(tag_json)" \
+    "[{\"ResourceType\":\"instance\",\"Tags\":$(tag_json)},{\"ResourceType\":\"volume\",\"Tags\":$(tag_json)}]" \
   --query 'Instances[0].InstanceId' \
   --output text)"
 
