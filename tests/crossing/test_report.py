@@ -810,6 +810,10 @@ def test_plot_candidate_label_marks_quality_rejection():
         report_module._plot_candidate_label({"key": "executorch_xnnpack_fp32_t2", "valid": True})
         == "ET/XNNPACK FP32 t2"
     )
+    assert (
+        report_module._plot_tick_label({"key": "executorch_xnnpack_int8_t2", "valid": False})
+        == "ET/XNNPACK\nINT8 t2\nREJECT"
+    )
 
 
 def test_test_guardrail_failure_cannot_promote_a_runner_up(tmp_path):

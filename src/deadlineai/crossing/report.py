@@ -1487,6 +1487,16 @@ def _plot_candidate_label(row: Mapping[str, Any]) -> str:
     return f"{label} — REJECT" if accepted is False else label
 
 
+def _plot_tick_label(row: Mapping[str, Any]) -> str:
+    """Wrap compact candidate labels for crowded categorical axes."""
+    return (
+        _plot_candidate_label(row)
+        .replace("ET/XNNPACK ", "ET/XNNPACK\n")
+        .replace("TorchScript ", "TorchScript\n")
+        .replace(" — REJECT", "\nREJECT")
+    )
+
+
 def render_report_plots(
     plot_data: Mapping[str, Any], output_directory: str | Path
 ) -> tuple[Path, ...]:
@@ -1505,7 +1515,7 @@ def render_report_plots(
         }
     ):
         latency = list(plot_data["latency"])
-        labels = [_plot_candidate_label(row) for row in latency]
+        labels = [_plot_tick_label(row) for row in latency]
         positions = list(range(len(labels)))
         figure, axis = plt.subplots()
         axis.bar(
@@ -1526,7 +1536,7 @@ def render_report_plots(
             xticks=positions,
             xticklabels=labels,
         )
-        axis.tick_params(axis="x", rotation=20)
+        axis.tick_params(axis="x", labelsize=8)
         axis.legend()
         path = output / "validation_latency_p95_p99.svg"
         _save_figure(figure, path)
@@ -1534,7 +1544,7 @@ def render_report_plots(
         paths.append(path)
 
         heldout = list(plot_data["heldout_test"])
-        labels = [_plot_candidate_label(row) for row in heldout]
+        labels = [_plot_tick_label(row) for row in heldout]
         positions = list(range(len(labels)))
         figure, axis = plt.subplots()
         axis.bar(
@@ -1555,7 +1565,7 @@ def render_report_plots(
             xticks=positions,
             xticklabels=labels,
         )
-        axis.tick_params(axis="x", rotation=20)
+        axis.tick_params(axis="x", labelsize=8)
         axis.legend()
         path = output / "heldout_test_latency_p95_p99.svg"
         _save_figure(figure, path)
@@ -1586,9 +1596,9 @@ def render_report_plots(
                 title=title,
                 ylabel=ylabel,
                 xticks=list(range(len(rows))),
-                xticklabels=[_plot_candidate_label(row) for row in rows],
+                xticklabels=[_plot_tick_label(row) for row in rows],
             )
-            axis.tick_params(axis="x", rotation=20)
+            axis.tick_params(axis="x", labelsize=8)
             path = output / filename
             _save_figure(figure, path)
             plt.close(figure)
@@ -1611,14 +1621,14 @@ def render_report_plots(
             xlabel="decoded RGB to decision p95 (ms)",
             ylabel="AUPRC",
         )
-        axis.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8)
+        axis.legend(loc="lower right", fontsize=8)
         path = output / "validation_quality_latency.svg"
         _save_figure(figure, path)
         plt.close(figure)
         paths.append(path)
 
         rows = list(plot_data["weather_recall"])
-        candidate_labels = list(dict.fromkeys(_plot_candidate_label(row) for row in rows))
+        candidate_labels = list(dict.fromkeys(_plot_tick_label(row) for row in rows))
         figure, axis = plt.subplots()
         width = 0.38
         for category_index, category in enumerate(_SOURCE_CATEGORIES):
@@ -1636,7 +1646,7 @@ def render_report_plots(
             xticks=list(range(len(candidate_labels))),
             xticklabels=candidate_labels,
         )
-        axis.tick_params(axis="x", rotation=20)
+        axis.tick_params(axis="x", labelsize=8)
         axis.legend()
         path = output / "validation_weather_recall.svg"
         _save_figure(figure, path)
