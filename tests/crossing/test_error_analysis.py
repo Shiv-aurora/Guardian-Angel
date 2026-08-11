@@ -452,6 +452,7 @@ def test_error_analysis_rejects_protected_outputs_and_broken_symlink(tmp_path, m
 
     for protected in (
         paths["evaluation"] / "audit",
+        paths["evaluation"].parent / "other-benchmark-evidence" / "audit",
         paths["manifest"].parent / "frames" / "train" / "audit",
         paths["receipt"].parent / "audit",
     ):
@@ -494,6 +495,17 @@ def test_error_analysis_rejects_duplicate_json_keys(tmp_path, monkeypatch):
         _generate(paths, tmp_path)
 
 
+def test_error_analysis_rejects_duplicate_receipt_keys(tmp_path, monkeypatch):
+    paths = _frozen_evidence(tmp_path, monkeypatch)
+    receipt = paths["receipt"]
+    value = receipt.read_text(encoding="utf-8")
+    value = value.replace('"status": "complete"', '"status": "complete", "status": "complete"')
+    receipt.write_text(value, encoding="utf-8")
+
+    with pytest.raises(CrossingErrorAnalysisError, match="duplicate JSON object key"):
+        _generate(paths, tmp_path)
+
+
 def test_error_analysis_staging_failure_leaves_no_visible_bundle(tmp_path, monkeypatch):
     paths = _frozen_evidence(tmp_path, monkeypatch)
     original = error_analysis_module._write_text_fsync
@@ -519,10 +531,12 @@ def test_error_analysis_staging_failure_leaves_no_visible_bundle(tmp_path, monke
 def test_error_analysis_atomic_publish_never_replaces_racing_destination(tmp_path, monkeypatch):
     paths = _frozen_evidence(tmp_path, monkeypatch)
     original = error_analysis_module._rename_directory_noreplace
+    racing_inode = None
 
     def create_racing_destination(source, destination):
+        nonlocal racing_inode
         destination.mkdir()
-        (destination / "preserve.txt").write_text("external owner", encoding="utf-8")
+        racing_inode = destination.stat().st_ino
         original(source, destination)
 
     monkeypatch.setattr(
@@ -533,8 +547,8 @@ def test_error_analysis_atomic_publish_never_replaces_racing_destination(tmp_pat
         _generate(paths, tmp_path)
 
     output = tmp_path / "outputs" / "audit"
-    assert (output / "preserve.txt").read_text(encoding="utf-8") == "external owner"
-    assert not (output / "report.json").exists()
+    assert output.stat().st_ino == racing_inode
+    assert not list(output.iterdir())
     assert not list(output.parent.glob(".audit.*.staging"))
 
 
@@ -583,6 +597,33 @@ def test_error_analysis_revalidates_receipt_after_rendering(tmp_path, monkeypatc
     monkeypatch.setattr(error_analysis_module, "_markdown", mutate_after_render)
 
     with pytest.raises(CrossingErrorAnalysisError, match="changed during error analysis"):
+        _generate(paths, tmp_path)
+
+    assert not (tmp_path / "outputs" / "audit").exists()
+
+
+def test_error_analysis_binds_model_freeze_before_dataset_hashing(tmp_path, monkeypatch):
+    paths = _frozen_evidence(tmp_path, monkeypatch)
+    original = error_analysis_module.compute_crossing_fingerprint
+    calls = 0
+
+    def mutate_freeze_after_first_dataset_hash(report):
+        nonlocal calls
+        result = original(report)
+        calls += 1
+        if calls == 1:
+            freeze = json.loads(paths["model_freeze"].read_text(encoding="utf-8"))
+            freeze["model"]["parameters"] += 1
+            paths["model_freeze"].write_text(json.dumps(freeze), encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(
+        error_analysis_module,
+        "compute_crossing_fingerprint",
+        mutate_freeze_after_first_dataset_hash,
+    )
+
+    with pytest.raises(CrossingErrorAnalysisError, match="model freeze changed"):
         _generate(paths, tmp_path)
 
     assert not (tmp_path / "outputs" / "audit").exists()

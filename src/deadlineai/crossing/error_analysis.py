@@ -80,12 +80,15 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return value
 
 
-def _read_json_object(path: Path, *, purpose: str) -> dict[str, Any]:
+def _read_json_object_snapshot(
+    path: Path, *, purpose: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
     if path.is_symlink() or not path.is_file():
         raise CrossingErrorAnalysisError(f"{purpose} must be a regular file: {path}")
     try:
+        payload = path.read_bytes()
         value = json.loads(
-            path.read_text(encoding="utf-8"),
+            payload.decode("utf-8"),
             parse_constant=_reject_constant,
             object_pairs_hook=_reject_duplicate_keys,
         )
@@ -93,7 +96,15 @@ def _read_json_object(path: Path, *, purpose: str) -> dict[str, Any]:
         raise CrossingErrorAnalysisError(f"invalid {purpose}: {path}: {exc}") from exc
     if not isinstance(value, dict):
         raise CrossingErrorAnalysisError(f"{purpose} must contain one JSON object: {path}")
-    return value
+    return value, {
+        "filename": path.name,
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "size_bytes": len(payload),
+    }
+
+
+def _read_json_object(path: Path, *, purpose: str) -> dict[str, Any]:
+    return _read_json_object_snapshot(path, purpose=purpose)[0]
 
 
 def _read_jsonl(path: Path, *, purpose: str) -> list[dict[str, Any]]:
@@ -1052,13 +1063,17 @@ def generate_crossing_error_analysis(
     _reject_protected_output(
         output,
         {
-            "frozen evaluation": evaluation,
+            "crossing evidence root": evaluation.parent,
             "dataset metadata": manifest_path.parent,
             "split and receipt registry": split_path.parent,
             "fingerprint evidence": fingerprint_path.parent,
             "model freeze": model_freeze_path.parent,
         },
     )
+    # Strict parsing is a preflight for the shared dataset loaders, which perform their own
+    # semantic validation but intentionally use the standard JSON decoder.
+    _read_json_object(manifest_path, purpose="crossing manifest")
+    _read_json_object(split_path, purpose="crossing split")
     report = validate_crossing_dataset(manifest_path, split_path, decode_images=False)
     all_records = tuple(iter_frame_records(report))
     records = tuple(record for record in all_records if record.split is SplitName.TEST)
@@ -1079,8 +1094,12 @@ def generate_crossing_error_analysis(
     events_path = evaluation / "events.jsonl"
     environment_path = evaluation / "environment.json"
     summary_path = evaluation / "summary.csv"
-    supplied_fingerprint = _read_json_object(fingerprint_path, purpose="dataset fingerprint")
-    model_freeze_value = _read_json_object(model_freeze_path, purpose="model freeze")
+    supplied_fingerprint, supplied_fingerprint_snapshot = _read_json_object_snapshot(
+        fingerprint_path, purpose="dataset fingerprint"
+    )
+    model_freeze_value, model_freeze_snapshot = _read_json_object_snapshot(
+        model_freeze_path, purpose="model freeze"
+    )
     identity = _read_json_object(identity_path, purpose="frozen evaluation identity")
     quality = _read_json_object(quality_path, purpose="frozen evaluation quality")
     threshold, checkpoint_sha, receipt_path = _validate_identity(
@@ -1090,6 +1109,7 @@ def generate_crossing_error_analysis(
         records=records,
         protocol_identity=protocol_identity,
     )
+    _read_json_object(receipt_path, purpose="frozen TEST receipt")
     try:
         receipt = validate_completed_frozen_test_receipt(
             report,
@@ -1179,6 +1199,10 @@ def generate_crossing_error_analysis(
         "receipt": receipt_path.expanduser().resolve(),
     }
     source_hashes = _source_hashes(sources)
+    if source_hashes["fingerprint"] != supplied_fingerprint_snapshot:
+        raise CrossingErrorAnalysisError("supplied fingerprint changed during error analysis")
+    if source_hashes["model_freeze"] != model_freeze_snapshot:
+        raise CrossingErrorAnalysisError("model freeze changed during error analysis")
     result: dict[str, Any] = {
         "schema_version": 1,
         "analysis_kind": "crossing_frozen_test_error_confidence_audit",
@@ -1264,7 +1288,22 @@ def generate_crossing_error_analysis(
         final_fingerprint = compute_crossing_fingerprint(report)
         if final_fingerprint != actual_fingerprint:
             raise CrossingErrorAnalysisError("dataset changed during error analysis")
+        final_supplied_fingerprint = _read_json_object(
+            fingerprint_path, purpose="dataset fingerprint"
+        )
+        if final_supplied_fingerprint != final_fingerprint:
+            raise CrossingErrorAnalysisError("supplied fingerprint changed during error analysis")
+        final_model_freeze = _read_json_object(model_freeze_path, purpose="model freeze")
+        _validate_model_freeze(
+            final_model_freeze,
+            identity=identity,
+            fingerprint=final_fingerprint,
+            dataset_identifier=report.manifest.identifier,
+            threshold=threshold,
+            checkpoint_sha=checkpoint_sha,
+        )
         try:
+            _read_json_object(receipt_path, purpose="frozen TEST receipt")
             final_receipt = validate_completed_frozen_test_receipt(
                 report,
                 actual_fingerprint,
