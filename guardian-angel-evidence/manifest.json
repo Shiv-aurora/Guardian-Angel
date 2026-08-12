@@ -1,0 +1,62 @@
+{
+  "archive": "guardian-angel-competition-evidence.tar.gz",
+  "artifacts": {
+    "README.md": {
+      "sha256": "1ce35bb43647d09435dd33f5f8c3be0d229a348eb6f830600f970c007b734106",
+      "size_bytes": 1560
+    },
+    "TECHNICAL_ATTESTATION.md": {
+      "sha256": "40df6005e5f78947646c543fe11bb2ed6017a69de2cccf76b03c6c82296f6582",
+      "size_bytes": 1898
+    },
+    "VERIFYING.md": {
+      "sha256": "4e7ccddf3b59a914f72d297cbc6aa7450d9e51e8e5c15160bca360d12d4a4ffa",
+      "size_bytes": 662
+    },
+    "site/index.html": {
+      "sha256": "eb8c15f390b26355ec0ee0b877fc7208512245f2ec1b422cb5380c22421146e2",
+      "size_bytes": 2282
+    }
+  },
+  "benchmark_identity": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "runtime_artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "timing_scope": "decoded_rgb_to_decision"
+  },
+  "claims": {
+    "graviton": {
+      "eager_p95_ms": 8.134052,
+      "p95_speedup": 3.7841512348191797,
+      "xnnpack_p95_ms": 2.149505
+    },
+    "m1": {
+      "eager_p95_ms": 11.6504254,
+      "p95_speedup": 5.201373023048161,
+      "xnnpack_p95_ms": 2.239875
+    }
+  },
+  "competition": "Arm AI Optimization Challenge \u2014 Physical AI",
+  "description": "Low-latency pedestrian-crossing perception for intelligent vehicles, optimized for Arm CPUs with ExecuTorch/XNNPACK and validated on M1 Max and Graviton4.",
+  "historical_benchmark": {
+    "archive_path": "dist/deadlineai-competition-evidence.tar.gz",
+    "archive_sha256": "bcaaef903a86596661704471f38e2ccbc1d295a3382f0e29e6fb4680d0f04bfc",
+    "evidence_path": "../evidence",
+    "git_commit": "7c8c8e3a564c02a2fca65870895aa87a289afcb9",
+    "git_tag": "competition-benchmark-final",
+    "manifest_sha256": "017280e361f872c902ec193a46e18e1a1a8f5c449213472eb8424c3be8102bd4",
+    "project": "DeadlineAI",
+    "python_namespace": "deadlineai",
+    "sha256sums_sha256": "3486b8b5838a93e250cec40c48f9d6ebb2cdc3272671a4e77edd3201ea92495e"
+  },
+  "project": "Guardian Angel",
+  "schema": "guardian-angel-public-evidence-v1",
+  "schema_version": 1,
+  "tagline": "Millisecond pedestrian awareness for EVs"
+}

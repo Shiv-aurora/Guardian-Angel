@@ -804,7 +804,7 @@ def _markdown(report: Mapping[str, Any]) -> str:
     shortcut = report["shortcut_diagnostic"]
     boundary = report["boundary_distance"]
     lines = [
-        "# DeadlineAI frozen TEST error and confidence audit",
+        "# Guardian Angel — Frozen TEST Error and Confidence Audit",
         "",
         "> Post-freeze descriptive evidence only. This report performed no inference, "
         "threshold tuning, relabeling, model selection, or runtime selection.",
@@ -989,7 +989,7 @@ def _fsync_directory(path: Path) -> None:
 def _rename_directory_noreplace(source: Path, destination: Path) -> None:
     """Atomically publish a directory without replacing an existing path.
 
-    DeadlineAI's supported evidence hosts are macOS and Linux. Both expose a kernel-level
+    Guardian Angel's supported evidence hosts are macOS and Linux. Both expose a kernel-level
     no-replace rename operation; failing closed on any other platform is safer than emulating it
     with a check-then-rename race.
     """

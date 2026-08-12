@@ -1,4 +1,4 @@
-"""DeadlineAI command-line interface."""
+"""Guardian Angel command-line interface over the stable ``deadlineai`` namespace."""
 
 from __future__ import annotations
 
@@ -112,11 +112,17 @@ def _region(values: Sequence[float]) -> NormalizedRegion:
     return NormalizedRegion(*values)
 
 
-def build_parser() -> argparse.ArgumentParser:
+def _invoked_program_name() -> str:
+    """Return the public executable name while preserving module/test compatibility."""
+    return "guardian-angel" if Path(sys.argv[0]).name == "guardian-angel" else "deadlineai"
+
+
+def build_parser(*, prog: str = "deadlineai") -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="deadlineai",
+        prog=prog,
         description=(
-            "Build and benchmark reproducible Physical AI perception workloads on Arm CPUs."
+            "Guardian Angel — Millisecond pedestrian awareness for EVs. "
+            "Arm-optimized pedestrian-crossing perception for the Physical AI track."
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -586,7 +592,18 @@ def build_parser() -> argparse.ArgumentParser:
     evidence_verify = evidence_commands.add_parser(
         "verify", help="recompute hashes, metrics, quality, and Arm platform claims"
     )
-    evidence_verify.add_argument("--evidence-root", type=Path, default=Path("evidence"))
+    default_evidence_root = (
+        Path("guardian-angel-evidence") if prog == "guardian-angel" else Path("evidence")
+    )
+    evidence_verify.add_argument(
+        "--evidence-root",
+        type=Path,
+        default=default_evidence_root,
+        help=(
+            "public evidence layer (default: guardian-angel-evidence for guardian-angel; "
+            "historical evidence for deadlineai)"
+        ),
+    )
     evidence_verify.add_argument(
         "--quick",
         action="store_true",
@@ -609,7 +626,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _helpful_missing_manifest(path: Path) -> str:
     return (
         f"Dataset manifest not found: {path.resolve()}\n"
-        "DeadlineAI does not include or generate benchmark data. Create the manifest, videos, "
+        "Guardian Angel does not include or generate benchmark data. Create the manifest, videos, "
         "annotations, and optional telemetry described in data/README.md, then pass "
         "--manifest PATH. No benchmark results were produced."
     )
@@ -853,7 +870,7 @@ def _run_crossing_benchmark(args: argparse.Namespace) -> int:
         frozen_test_receipt=args.frozen_test_receipt,
     )
     print(
-        "deadlineai: note: run each CPU thread configuration in a fresh CLI process so "
+        "guardian-angel: note: run each CPU thread configuration in a fresh CLI process so "
         "process-global runtime thread pools cannot leak between experiments",
         file=sys.stderr,
     )
@@ -1161,8 +1178,8 @@ def _run_crossing_command(args: argparse.Namespace) -> int:
     raise ValueError(f"unknown crossing command: {args.crossing_command}")
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = build_parser()
+def main(argv: Sequence[str] | None = None, *, prog: str | None = None) -> int:
+    parser = build_parser(prog=prog or _invoked_program_name())
     args = parser.parse_args(argv)
 
     try:
@@ -1223,7 +1240,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         RuntimeError,
         ValueError,
     ) as exc:
-        print(f"deadlineai: error: {exc}", file=sys.stderr)
+        print(f"{parser.prog}: error: {exc}", file=sys.stderr)
         return 2
     parser.error(f"unknown command: {args.command}")
     return 2

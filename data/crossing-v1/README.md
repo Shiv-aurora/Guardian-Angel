@@ -1,6 +1,6 @@
 # crossing-v1
 
-`crossing-v1` is DeadlineAI's task-aligned manifest for the full synthetic CARLA RGB
+`crossing-v1` is Guardian Angel's task-aligned manifest for the full synthetic CARLA RGB
 component of DVS-PedX. It supports present-frame pedestrian-crossing classification:
 
 - source label `0` → `CLEAR` / not crossing in the current frame;
@@ -8,7 +8,7 @@ component of DVS-PedX. It supports present-frame pedestrian-crossing classificat
   current frame.
 
 The dataset does **not** label emergency braking, collision risk, or a production vehicle
-control action. DeadlineAI does not construct `WARN` frames or use future labels for this task.
+control action. Guardian Angel does not construct `WARN` frames or use future labels for this task.
 
 ## Local layout
 
@@ -32,7 +32,7 @@ The acquired JPEG files decode at **400×150**. This is the measured stored reso
 full archive, distinct from upstream descriptions of the simulator camera configuration.
 The verified local inventory contains 198 sequences (117 standard and 81 adverse-weather) and
 163,614 frames. The sequence/category counts match the descriptor, while the frame count is
-14,586 below its published 178,200-frame summary. DeadlineAI preserves and reports this source
+14,586 below its published 178,200-frame summary. Guardian Angel preserves and reports this source
 discrepancy; it does not synthesize or duplicate frames to make the totals agree.
 
 Only the lightweight files below are eligible for source control:
@@ -50,11 +50,11 @@ This repository deliberately contains no placeholder or fabricated manifest. Run
 only after acquiring the official archive:
 
 ```bash
-deadlineai crossing prepare
-deadlineai crossing split
-deadlineai crossing validate --decode-images
-deadlineai crossing audit --json
-deadlineai crossing fingerprint --json
+guardian-angel crossing prepare
+guardian-angel crossing split
+guardian-angel crossing validate --decode-images
+guardian-angel crossing audit --json
+guardian-angel crossing fingerprint --json
 ```
 
 `prepare` verifies both the frozen size and digests, extracts only RGB JPEG frame bytes, and
@@ -64,7 +64,7 @@ individual frames—to train, validation, and test.
 ## Timing
 
 The DVS-PedX data descriptor states that the CARLA RGB camera recorded at a nominal 30 Hz.
-DeadlineAI therefore records `nominal_fps = 30.0`, corresponding to approximately
+Guardian Angel therefore records `nominal_fps = 30.0`, corresponding to approximately
 33.333 ms per RGB frame. This is a derived nominal timebase, not a fabricated per-frame sensor
 timestamp. The paper's rounded 33 ms DVS accumulation window is not substituted for the RGB
 frame period.

@@ -25,7 +25,7 @@ retains the acquisition-time inventory; `SOURCES.md` records attribution and int
 Rebuild the final metadata without transcoding or inference:
 
 ```bash
-deadlineai dataset prepare-aeb-v1 \
+guardian-angel dataset prepare-aeb-v1 \
   --archive data/source/dvs-pedx/downloads/DVS_PedX_CARLA_SAMPLE.tar.xz \
   --extraction-root data/source/dvs-pedx/extracted \
   --output data/aeb-v1
@@ -35,9 +35,9 @@ The manifest and detailed annotation/telemetry schemas are documented in `data/R
 files are supplied, run all read-only gates before constructing the detector:
 
 ```bash
-deadlineai dataset validate --manifest data/aeb-v1/manifest.json
-deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
-deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset validate --manifest data/aeb-v1/manifest.json
+guardian-angel dataset audit --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
 Validation and audit do not run inference. Fingerprinting never modifies source files. This

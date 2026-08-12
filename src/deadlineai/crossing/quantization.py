@@ -478,7 +478,7 @@ def _require_onnx_dependency() -> Any:
     except (ImportError, ModuleNotFoundError) as exc:
         raise RuntimeError(
             "ONNX INT8 verification requires the optional ONNX dependencies; "
-            "install DeadlineAI with the 'onnx' extra"
+            "install Guardian Angel's stable 'deadlineai' package with the 'onnx' extra"
         ) from exc
     return onnx
 
@@ -495,7 +495,7 @@ def _require_quantization_dependencies() -> tuple[Any, Any, Any, Any, Any]:
     except (ImportError, ModuleNotFoundError) as exc:
         raise RuntimeError(
             "ONNX Runtime static INT8 quantization requires the optional ONNX dependencies; "
-            "install DeadlineAI with the 'onnx' extra"
+            "install Guardian Angel's stable 'deadlineai' package with the 'onnx' extra"
         ) from exc
     return onnx, quantize_static, QuantFormat, QuantType, CalibrationMethod
 
@@ -837,7 +837,7 @@ class ONNXStaticINT8CrossingRuntime(ONNXCrossingRuntime):
         except (ImportError, ModuleNotFoundError) as exc:
             raise RuntimeError(
                 "ONNX INT8 inference requires the optional ONNX dependencies; "
-                "install DeadlineAI with the 'onnx' extra"
+                "install Guardian Angel's stable 'deadlineai' package with the 'onnx' extra"
             ) from exc
         base = self._metadata
         calibration = metadata.get("calibration")

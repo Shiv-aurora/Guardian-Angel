@@ -7,7 +7,7 @@ from enum import StrEnum
 
 
 class CrossingState(StrEnum):
-    """Present-frame crossing state exposed by DeadlineAI."""
+    """Present-frame crossing state exposed by Guardian Angel."""
 
     CLEAR = "CLEAR"
     CROSSING_ALERT = "CROSSING_ALERT"

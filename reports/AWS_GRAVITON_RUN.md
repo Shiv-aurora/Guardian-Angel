@@ -1,6 +1,6 @@
-# DeadlineAI AWS Graviton run and teardown
+# Guardian Angel — AWS Graviton Run and Teardown
 
-DeadlineAI reproduced its frozen Arm CPU workload on one On-Demand `c8g.xlarge` in `us-east-1a`:
+Guardian Angel reproduced its frozen Arm CPU workload on one On-Demand `c8g.xlarge` in `us-east-1a`:
 AWS Graviton4, four arm64 vCPUs, 8 GiB RAM, Amazon Linux 2023, and one encrypted 40 GiB gp3 root
 volume. The instance used SSM with a dedicated zero-ingress security group; no SSH key or public
 management port was created.

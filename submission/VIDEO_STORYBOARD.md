@@ -1,4 +1,6 @@
-# DeadlineAI video storyboard — target 2:45
+# Guardian Angel video storyboard — target 2:45
+
+**Public tagline:** Millisecond pedestrian awareness for EVs
 
 The Devpost video must remain under three minutes. Use original narration and screen captures only;
 do not add unlicensed music, logos, or third-party footage. Every number below comes from the frozen
@@ -14,7 +16,7 @@ certification**.
 **Narration:**
 
 > Physical AI does not only need the right answer. It needs that answer before the system's
-> deadline. DeadlineAI measures and optimizes that sensor-to-decision software path on Arm CPUs.
+> deadline. Guardian Angel measures and optimizes that sensor-to-decision software path on Arm CPUs.
 
 ## 0:15–0:35 — The frozen task
 
@@ -96,11 +98,11 @@ artifact SHA-256 bound to frozen checkpoint
 
 ## 2:28–2:40 — Verify it, do not trust it
 
-**Visual:** Run `deadlineai evidence verify --quick` and let the final `RESULT: VERIFIED` remain
+**Visual:** Run `guardian-angel evidence verify --quick` and let the final `RESULT: VERIFIED` remain
 visible beside this compact card:
 
 ```text
-                DEADLINEAI — TWO ARM PLATFORMS
+                GUARDIAN ANGEL — TWO ARM PLATFORMS
 
 APPLE M1 MAX                         AWS GRAVITON4
 arm64                                aarch64 / c8g.xlarge
@@ -130,11 +132,11 @@ card.
 
 ## 2:48–2:58 — Close
 
-**Visual:** DeadlineAI wordmark/title plus both Arm platform silhouettes and the repository URL.
+**Visual:** Guardian Angel wordmark/title plus both Arm platform silhouettes and the repository URL.
 
 **Narration:**
 
-> DeadlineAI shows that a rigorous Physical AI optimization can be fast, portable, reproducible,
+> Guardian Angel shows that a rigorous Physical AI optimization can be fast, portable, reproducible,
 > and honest about what it does not solve. Correct answers matter. On-time correct answers matter
 > more.
 

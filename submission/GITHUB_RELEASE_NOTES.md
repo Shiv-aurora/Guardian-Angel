@@ -1,4 +1,6 @@
-# DeadlineAI competition evidence release
+# Guardian Angel competition evidence release
+
+**Millisecond pedestrian awareness for EVs**
 
 This release packages the frozen `competition-benchmark-final` evidence for independent review.
 
@@ -9,6 +11,8 @@ This release packages the frozen `competition-benchmark-final` evidence for inde
 - Within-platform eager/XNNPACK decisions are identical.
 - Two faster INT8 candidates are preserved and rejected by frozen quality guardrails.
 
-Attach `deadlineai-competition-evidence.tar.gz` and its `.sha256` file to the GitHub release. Judges can run
-`deadlineai evidence verify --quick` with no AWS access or source dataset. The archive excludes
+Attach `guardian-angel-competition-evidence.tar.gz` and its `.sha256` file to the GitHub release.
+This public layer includes and authenticates the unchanged frozen DeadlineAI-era evidence tree;
+the historical archive remains byte-for-byte unchanged. Judges can run
+`guardian-angel evidence verify --quick` with no AWS access or source dataset. The archive excludes
 source imagery, model weights, credentials, private keys, account/user identity, and local paths.

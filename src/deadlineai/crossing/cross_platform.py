@@ -473,9 +473,10 @@ def render_cross_platform_markdown(report: dict[str, Any]) -> str:
     graviton = report["graviton"]
     selected = graviton["selected"]
     lines = [
-        "# DeadlineAI Arm cross-platform validation",
+        "# Guardian Angel — Arm Cross-Platform Validation",
         "",
-        "DeadlineAI froze the dataset, split, checkpoint, preprocessing, threshold, and held-out "
+        "Guardian Angel froze the dataset, split, checkpoint, preprocessing, threshold, and "
+        "held-out "
         "TEST protocol before this comparison. Absolute M1 and Graviton speed is **not** treated "
         "as a controlled comparison; the defensible result is the within-platform runtime gain.",
         "",

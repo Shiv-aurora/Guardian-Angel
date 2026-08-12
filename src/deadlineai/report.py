@@ -266,7 +266,7 @@ def _markdown(report: dict[str, Any]) -> str:
     baseline_quality = baseline["quality"]
     by_key = {item["key"]: item for item in report["experiments"] + report["screens"]}
     lines = [
-        "# DeadlineAI M1 Max optimization report",
+        "# Guardian Angel — M1 Max Optimization Report",
         "",
         "Status: **measured local Arm CPU milestone; no AWS validation**",
         "",

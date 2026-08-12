@@ -1,4 +1,4 @@
-# DeadlineAI AEB dataset contract
+# Guardian Angel AEB dataset contract
 
 Bulk benchmark imagery is not committed. The frozen `aeb-v1` manifest and derived annotations are
 versioned because they can be deterministically reconstructed from the verified upstream archive.
@@ -107,9 +107,9 @@ imply radar, sensor fusion, collision physics, or production vehicle control.
 ## Read-only dataset controls
 
 ```bash
-deadlineai dataset validate --manifest data/aeb-v1/manifest.json
-deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
-deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset validate --manifest data/aeb-v1/manifest.json
+guardian-angel dataset audit --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
 `validate-dataset` remains a compatibility alias. Validation checks referenced files, every image

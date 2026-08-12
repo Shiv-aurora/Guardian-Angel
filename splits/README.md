@@ -3,7 +3,7 @@
 `crossing-v1.json` is generated from the real `crossing-v1` manifest with:
 
 ```bash
-deadlineai crossing split
+guardian-angel crossing split
 ```
 
 The split is deterministic for its recorded seed and operates at the **source-sequence level**.

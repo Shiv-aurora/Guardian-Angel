@@ -1,4 +1,4 @@
-# DeadlineAI crossing-v1 frozen protocol
+# Guardian Angel crossing-v1 frozen protocol
 
 Status: **governing protocol for the completed local present-frame crossing milestone**
 
@@ -11,7 +11,7 @@ Performance and model-quality values come from generated evidence, not invented 
 
 ## 1. Scope and semantic contract
 
-DeadlineAI consumes one decoded forward-camera RGB frame and returns one binary state:
+Guardian Angel consumes one decoded forward-camera RGB frame and returns one binary state:
 
 ```text
 source filename label 0  →  CLEAR
@@ -32,7 +32,7 @@ The following are prohibited in `crossing-v1`:
 - selecting a threshold, checkpoint, architecture, or preprocessing from TEST; and
 - presenting test fixtures, mocks, pilot runs, or historical AEB outputs as final evidence.
 
-`CROSSING_ALERT` is a benchmark perception state. DeadlineAI is not a controller, collision-risk
+`CROSSING_ALERT` is a benchmark perception state. Guardian Angel is not a controller, collision-risk
 model, autonomous-driving stack, or production/certified safety system.
 
 ## 2. Source dataset and immutable identity
@@ -61,7 +61,7 @@ The verified local source contains 198 sequences and 163,614 contiguous RGB fram
 | `dataset_weather_rgb` | `adverse_weather` | 81 |
 
 The descriptor summarizes 178,200 frames. The acquired archive therefore contains 14,586 fewer
-frames than that summary. DeadlineAI retains this discrepancy in source and audit documentation.
+frames than that summary. Guardian Angel retains this discrepancy in source and audit documentation.
 It must never create or duplicate frames to match a published total.
 
 Every file must satisfy `<index>-<0|1>.jpg`, and every sequence must contain exactly one frame for
@@ -74,7 +74,7 @@ and the component manifest, split, and frame hashes.
 
 ## 3. Published nominal timebase
 
-The DVS-PedX descriptor states that CARLA RGB was recorded at a nominal 30 Hz. DeadlineAI records:
+The DVS-PedX descriptor states that CARLA RGB was recorded at a nominal 30 Hz. Guardian Angel records:
 
 ```text
 nominal_fps = 30.0
@@ -113,7 +113,7 @@ runtime selection.
 
 ## 5. Frozen input representation
 
-The acquired JPEGs were decoded and verified at 400×150, an 8:3 aspect ratio. DeadlineAI records
+The acquired JPEGs were decoded and verified at 400×150, an 8:3 aspect ratio. Guardian Angel records
 the observed stored resolution rather than substituting an upstream simulator-camera setting.
 
 The model input is frozen at 320×128 because it preserves the wide field of view and remains
@@ -151,7 +151,7 @@ SHA-256 identities separately.
 
 Torchvision code is BSD-3-Clause licensed, but torchvision explicitly warns that pretrained models
 may inherit separate terms from their training data. The official weight documentation identifies
-this enum as ImageNet-1K V1. DeadlineAI's MIT license does not relicense the pretrained parameters
+this enum as ImageNet-1K V1. Guardian Angel's MIT license does not relicense the pretrained parameters
 or ImageNet-derived rights. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 7. Frozen training controls
@@ -259,7 +259,7 @@ or thread configuration must execute in a fresh process so process-global thread
 between candidates.
 
 ExecuTorch/XNNPACK runs must pass an explicit CPU-thread count. In the isolated ExecuTorch 1.3.1
-Python environment, DeadlineAI applies that value through the wheel's experimental process-global
+Python environment, Guardian Angel applies that value through the wheel's experimental process-global
 `_unsafe_reset_threadpool` binding before loading the PTE, immediately verifies the effective
 count through `_threadpool_get_thread_count`, and fails closed on any mismatch. This follows
 ExecuTorch's [official performance-troubleshooting guidance](https://docs.pytorch.org/executorch/stable/using-executorch-faqs.html),
@@ -268,9 +268,9 @@ experimental, and deprecated in the bundled C++ header, so its exact name, lifec
 verified effective count remain evidence metadata; it is not presented as a stable application
 API. `os.cpu_count()` is not an ExecuTorch thread-count measurement.
 
-PyTorch intra-op and inter-op counts are explicit protocol controls. DeadlineAI calls the OpenCV
+PyTorch intra-op and inter-op counts are explicit protocol controls. Guardian Angel calls the OpenCV
 disable-threading convention `cv2.setNumThreads(0)`, then queries and records the effective getter
-count. The canonical macOS evidence reports an effective count of one. DeadlineAI does not infer
+count. The canonical macOS evidence reports an effective count of one. Guardian Angel does not infer
 the applied value from the request; like-for-like report validation requires the recorded effective
 count and control string to match across candidates.
 

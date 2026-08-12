@@ -10,11 +10,15 @@ import pytest
 
 from deadlineai.competition_evidence import (
     EvidenceVerificationError,
+    _read_json,
+    _resolve_historical_evidence,
+    render_verification,
     verify_evidence_package,
 )
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 CANONICAL_EVIDENCE = REPOSITORY / "evidence"
+PUBLIC_EVIDENCE = REPOSITORY / "guardian-angel-evidence"
 
 
 def _sha256(path: Path) -> str:
@@ -90,6 +94,18 @@ def test_canonical_quick_evidence_verifies() -> None:
     result = verify_evidence_package(CANONICAL_EVIDENCE, quick=True)
     assert result["status"] == "VERIFIED"
     assert result["cross_hardware_eager_state_mismatches"] == 87
+    assert render_verification(result).startswith("Guardian Angel Evidence Verification")
+
+
+def test_guardian_angel_public_layer_authenticates_frozen_historical_evidence() -> None:
+    manifest = _read_json(PUBLIC_EVIDENCE / "manifest.json")
+
+    historical_root, public_files = _resolve_historical_evidence(PUBLIC_EVIDENCE, manifest)
+    assert historical_root == CANONICAL_EVIDENCE
+    assert public_files == 5
+    assert manifest["project"] == "Guardian Angel"
+    assert manifest["historical_benchmark"]["project"] == "DeadlineAI"
+    assert manifest["historical_benchmark"]["python_namespace"] == "deadlineai"
 
 
 @pytest.mark.parametrize("prediction", [False, True], ids=["latency", "prediction"])

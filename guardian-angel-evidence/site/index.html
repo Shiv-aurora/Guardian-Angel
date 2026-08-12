@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardian Angel — verified Arm evidence</title><style>
+:root{--bg:#08111f;--panel:#101d30;--text:#eef6ff;--muted:#a8b7cb;--accent:#5eead4;--pass:#86efac}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07101d,#10233b);color:var(--text);font:16px system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:48px 24px}h1{font-size:48px;margin:0}.tag{color:var(--accent);font-weight:700;margin:8px 0 4px}.sub{color:var(--muted);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.card{background:var(--panel);border:1px solid #29405e;border-radius:14px;padding:22px}h2{margin-top:0}.metric{font-size:26px;font-weight:800;color:var(--accent)}table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #24364d}td:last-child{text-align:right;color:var(--pass);font-weight:700}code{color:#c4b5fd}a{color:var(--accent)}
+</style></head><body><main>
+<h1>Guardian Angel</h1><div class="tag">Millisecond pedestrian awareness for EVs</div>
+<div class="sub">Verified Arm performance evidence</div>
+<div class="grid">
+<section class="card"><h2>Apple M1 Max</h2><p><code>arm64</code></p><p>PyTorch eager: <strong>11.650 ms p95</strong><br>ExecuTorch/XNNPACK: <strong>2.240 ms p95</strong></p><div class="metric">5.201× faster</div></section>
+<section class="card"><h2>AWS Graviton4</h2><p><code>aarch64</code></p><p>PyTorch eager: <strong>8.134 ms p95</strong><br>ExecuTorch/XNNPACK: <strong>2.150 ms p95</strong></p><div class="metric">3.784× faster</div></section>
+</div>
+<section class="card" style="margin-top:18px"><h2>Frozen identity</h2><table>
+<tr><td>Dataset hash</td><td>VERIFIED</td></tr><tr><td>Split hash</td><td>VERIFIED</td></tr>
+<tr><td>Model hash</td><td>VERIFIED</td></tr><tr><td>Runtime artifact</td><td>VERIFIED</td></tr>
+<tr><td>Decisions</td><td>PRESERVED WITHIN PLATFORM</td></tr></table>
+<p><code>guardian-angel evidence verify --quick</code> → <strong>RESULT: VERIFIED</strong></p>
+<p><a href="../../evidence/reports/ARM_CROSS_PLATFORM_VALIDATION.md">Open frozen cross-platform evidence</a></p></section>
+</main></body></html>

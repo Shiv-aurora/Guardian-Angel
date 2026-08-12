@@ -1938,7 +1938,7 @@ def _markdown(report: Mapping[str, Any], plot_paths: Sequence[Path], markdown_pa
     }
     test_confirmation = report["heldout_test_confirmation"]
     lines = [
-        "# Crossing Model Arm Optimization Report",
+        "# Guardian Angel — Crossing Model Arm Optimization",
         "",
         "> Generated only from recorded evidence. Runtime candidates were selected on VALIDATION; "
         "the predeclared frozen candidate was then confirmed on held-out TEST without reranking. "

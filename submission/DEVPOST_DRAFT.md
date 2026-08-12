@@ -1,20 +1,22 @@
-# DeadlineAI — Devpost submission draft
+# Guardian Angel — Devpost submission draft
 
 ## Submission metadata
 
-- **Project:** DeadlineAI
+- **Project:** Guardian Angel
 - **Track:** Physical AI
-- **Tagline:** Correct perception is not enough if the answer arrives after the deadline.
+- **Tagline:** Millisecond pedestrian awareness for EVs
 - **Repository:** `<PUBLIC_REPOSITORY_URL>`
 - **Demo video:** `<PUBLIC_YOUTUBE_OR_VIMEO_URL>`
-- **License:** MIT for original DeadlineAI code; third-party data, models, and runtimes retain their
+- **Thumbnail:** `<UPLOAD_GUARDIAN_ANGEL_PROJECT_ARTWORK>` (no licensed local artwork is committed)
+- **License:** MIT for original Guardian Angel code; third-party data, models, and runtimes retain their
   own terms.
 - **Challenge deadline:** August 14, 2026 at 4:00 PM PDT / 7:00 PM EDT.
 
 ## Project overview
 
-DeadlineAI asks a simple Physical AI question: **what good is a correct perception result if it
-arrives too late?**
+Guardian Angel watches forward-facing road scenes and produces a low-latency alert when a pedestrian
+is actively crossing the vehicle path. It asks a simple Physical AI question: **what good is a
+correct perception result if it arrives too late?**
 
 We built a reproducible pedestrian-crossing perception workload from the full synthetic CARLA RGB
 component of DVS-PedX. A compact MobileNetV3 Small classifier observes one forward-camera frame and
@@ -48,12 +50,13 @@ and warmup are excluded. Observed wall throughput is reported separately.
 The repository includes a cryptographically hashed, public-safe evidence package with M1
 Max/arm64 and Graviton4/aarch64 platform proof, all four complete held-out raw timing/prediction
 streams, Linux `perf` counters, sanitized AWS lifecycle provenance, and the frozen
-dataset/split/checkpoint/runtime identities. `deadlineai evidence verify --quick` independently
+dataset/split/checkpoint/runtime identities. `guardian-angel evidence verify --quick` independently
 recomputes the headline percentiles, throughput, deadline counts, frame/event quality, exact
 within-platform decision agreement, the disclosed 87 cross-hardware eager differences, and the
 rejection of faster INT8 candidates. It works offline after EC2 teardown. Start at
-[`evidence/README.md`](../evidence/README.md) or the
-[offline evidence page](../evidence/site/index.html).
+[`guardian-angel-evidence/README.md`](../guardian-angel-evidence/README.md) or the branded
+[offline evidence page](../guardian-angel-evidence/site/index.html). The wrapper references the
+unchanged benchmark evidence produced under the historical DeadlineAI name.
 
 ## Quality was a hard constraint
 
@@ -70,13 +73,13 @@ guardrails. They were not revived on AWS just because quantization would make th
 better.
 
 The quality limitations are equally visible: standard-scenario recall was 0.920244, but
-adverse-weather recall was only 0.327778. DeadlineAI is a simulated present-frame crossing-alert
+adverse-weather recall was only 0.327778. Guardian Angel is a simulated present-frame crossing-alert
 benchmark—not a complete AEB controller, trajectory predictor, physical-vehicle test, or safety
 certification.
 
 ## What it does
 
-DeadlineAI provides a complete evidence pipeline rather than a one-off timing script:
+Guardian Angel provides a complete evidence pipeline rather than a one-off timing script:
 
 1. verifies the official DVS-PedX archive before selective RGB extraction;
 2. validates a sequence-level train/validation/test split with no adjacent-frame leakage;
@@ -94,7 +97,7 @@ DeadlineAI provides a complete evidence pipeline rather than a one-off timing sc
 
 Physical AI workloads often execute near sensors, where latency, power, deployment portability,
 and predictable CPU execution matter. XNNPACK is portable, but it is highly optimized for mobile
-and Arm CPU deployment. DeadlineAI verifies that the `.pte` graph contains an XNNPACK delegate call,
+and Arm CPU deployment. Guardian Angel verifies that the `.pte` graph contains an XNNPACK delegate call,
 checks that the backend is registered, binds the artifact SHA-256 to the exact frozen checkpoint,
 and fails closed instead of falling back to eager execution.
 
@@ -148,7 +151,7 @@ hidden behind a fallback.
 
 ## Potential impact — 20 points
 
-DeadlineAI is reusable beyond this classifier. Its core contribution is a template for optimizing
+Guardian Angel is reusable beyond this classifier. Its core contribution is a template for optimizing
 latency-sensitive Physical AI without allowing benchmark leakage or quality erosion: freeze
 semantics first, benchmark raw system stages, reject quality failures, verify runtime delegation,
 and reproduce the relative gain on a second Arm platform.
@@ -197,10 +200,10 @@ study.
 
 ## Evidence links
 
-- [`evidence/README.md`](../evidence/README.md)
+- [`guardian-angel-evidence/README.md`](../guardian-angel-evidence/README.md)
+- [`guardian-angel-evidence/site/index.html`](../guardian-angel-evidence/site/index.html)
 - [`evidence/TECHNICAL_ATTESTATION.md`](../evidence/TECHNICAL_ATTESTATION.md)
 - [`evidence/manifest.json`](../evidence/manifest.json)
-- [`evidence/site/index.html`](../evidence/site/index.html)
 - [`README.md`](../README.md)
 - [`reports/ARM_CROSS_PLATFORM_VALIDATION.md`](../reports/ARM_CROSS_PLATFORM_VALIDATION.md)
 - [`reports/arm_cross_platform_validation.json`](../reports/arm_cross_platform_validation.json)

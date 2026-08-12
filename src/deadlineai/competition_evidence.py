@@ -1,4 +1,4 @@
-"""Self-contained verification of the public DeadlineAI competition evidence package."""
+"""Verify Guardian Angel public evidence and the frozen DeadlineAI-era benchmark beneath it."""
 
 from __future__ import annotations
 
@@ -6,15 +6,17 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
 from deadlineai.crossing.data import (
-    compute_crossing_fingerprint,
-    validate_crossing_dataset,
+    load_crossing_manifest,
+    parse_frame_filename,
 )
 from deadlineai.crossing.metrics import ScoredFrame, quality_summary
 from deadlineai.crossing.report import GuardrailLimits, apply_quality_guardrails
@@ -35,6 +37,11 @@ class VerifiedRun:
     deadlines: dict[str, int]
     quality: dict[str, Any]
     states: tuple[tuple[tuple[Any, ...], str], ...]
+
+
+PUBLIC_PROJECT = "Guardian Angel"
+HISTORICAL_PROJECT = "DeadlineAI"
+HISTORICAL_NAMESPACE = "deadlineai"
 
 
 def _reject_duplicate_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -124,6 +131,49 @@ def _verify_checksums(root: Path, manifest: dict[str, Any]) -> int:
             f"manifest size mismatch: {relative}",
         )
     return len(expected)
+
+
+def _resolve_historical_evidence(
+    public_root: Path, public_manifest: dict[str, Any]
+) -> tuple[Path, int]:
+    """Authenticate the public branding layer, then resolve its immutable benchmark tree."""
+    _require(
+        public_manifest.get("schema") == "guardian-angel-public-evidence-v1",
+        "unexpected Guardian Angel public evidence schema",
+    )
+    public_file_count = _verify_checksums(public_root, public_manifest)
+    historical = public_manifest.get("historical_benchmark")
+    _require(isinstance(historical, dict), "historical_benchmark must be an object")
+    _require(
+        historical.get("project") == HISTORICAL_PROJECT,
+        "unexpected historical benchmark project",
+    )
+    _require(
+        historical.get("python_namespace") == HISTORICAL_NAMESPACE,
+        "unexpected historical Python namespace",
+    )
+    relative = historical.get("evidence_path")
+    _require(isinstance(relative, str) and relative, "historical evidence path is missing")
+    historical_root = (public_root / relative).resolve()
+    _require(
+        historical_root == (public_root.parent / "evidence").resolve(),
+        "historical evidence path must resolve to the sibling evidence directory",
+    )
+    _require(
+        historical_root.is_dir() and not historical_root.is_symlink(),
+        "frozen historical evidence directory is missing",
+    )
+    historical_manifest = historical_root / "manifest.json"
+    historical_sums = historical_root / "SHA256SUMS"
+    _require(
+        sha256_file(historical_manifest) == historical.get("manifest_sha256"),
+        "historical evidence manifest SHA-256 mismatch",
+    )
+    _require(
+        sha256_file(historical_sums) == historical.get("sha256sums_sha256"),
+        "historical evidence checksum-ledger SHA-256 mismatch",
+    )
+    return historical_root, public_file_count
 
 
 def _latency_summary(values_ns: list[int]) -> dict[str, float | int]:
@@ -359,6 +409,11 @@ def _verify_run(root: Path, key: str, record: dict[str, Any]) -> VerifiedRun:
     )
 
 
+def _verify_run_item(root: Path, item: tuple[str, dict[str, Any]]) -> tuple[str, VerifiedRun]:
+    key, record = item
+    return key, _verify_run(root, key, record)
+
+
 def _state_mismatches(left: VerifiedRun, right: VerifiedRun) -> int:
     mismatches = 0
     for index, pair in enumerate(zip_longest(left.states, right.states), start=1):
@@ -492,12 +547,94 @@ def _verify_int8(manifest: dict[str, Any], runs: dict[str, VerifiedRun]) -> dict
     return result
 
 
+def _update_fingerprint_record(digest: Any, *values: str | bytes | int) -> None:
+    for value in values:
+        encoded = value if isinstance(value, bytes) else str(value).encode("utf-8")
+        digest.update(len(encoded).to_bytes(8, "big"))
+        digest.update(encoded)
+
+
+def _sha256_and_size(path: Path) -> tuple[bytes, int]:
+    with path.open("rb", buffering=0) as source:
+        digest = hashlib.file_digest(source, "sha256").digest()
+        size = os.fstat(source.fileno()).st_size
+    return digest, size
+
+
+def _streaming_dataset_fingerprint(dataset_manifest: Path, split: Path) -> dict[str, Any]:
+    """Recompute the canonical dataset hash with bounded memory for judge laptops."""
+    loaded = load_crossing_manifest(dataset_manifest, split, require_directories=True)
+    manifest_hash = bytes.fromhex(sha256_file(loaded.source_path))
+    split_hash = bytes.fromhex(sha256_file(loaded.split_path))
+    frames_digest = hashlib.sha256()
+    frame_count = 0
+    frame_bytes = 0
+    with ThreadPoolExecutor(max_workers=64, thread_name_prefix="guardian-evidence-hash") as pool:
+        for sequence in sorted(loaded.sequences, key=lambda item: item.id):
+            candidates = sorted(
+                path
+                for path in sequence.image_sequence.iterdir()
+                if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg"}
+            )
+            _require(
+                bool(candidates),
+                f"image sequence contains no JPEG frames: {sequence.image_sequence}",
+            )
+            frames: list[tuple[int, int, Path]] = []
+            seen: set[int] = set()
+            for path in candidates:
+                index, label = parse_frame_filename(path.name)
+                _require(
+                    index not in seen,
+                    f"duplicate frame index {index} in {sequence.image_sequence}",
+                )
+                seen.add(index)
+                frames.append((index, label, path.resolve()))
+            frames.sort(key=lambda frame: frame[0])
+            _require(
+                [index for index, _, _ in frames] == list(range(len(frames))),
+                f"sequence frame indices must be contiguous from 0 in {sequence.image_sequence}",
+            )
+            identities = pool.map(_sha256_and_size, (path for _, _, path in frames))
+            for (index, label, path), (file_hash, size) in zip(frames, identities, strict=True):
+                _update_fingerprint_record(
+                    frames_digest,
+                    sequence.id,
+                    sequence.source_category.value,
+                    sequence.split.value,
+                    index,
+                    label,
+                    path.name,
+                    size,
+                    file_hash,
+                )
+                frame_count += 1
+                frame_bytes += size
+    frames_hash = frames_digest.digest()
+    combined = hashlib.sha256()
+    _update_fingerprint_record(
+        combined,
+        "deadlineai-crossing-dataset-v1",
+        loaded.identifier,
+        manifest_hash,
+        split_hash,
+        frames_hash,
+        len(loaded.sequences),
+        frame_count,
+        frame_bytes,
+    )
+    return {
+        "digest": combined.hexdigest(),
+        "split_sha256": split_hash.hex(),
+        "frame_count": frame_count,
+    }
+
+
 def _verify_full_sources(repository: Path, manifest: dict[str, Any]) -> None:
     dataset_manifest = repository / "data/crossing-v1/manifest.json"
     split = repository / "splits/crossing-v1.json"
     _require(dataset_manifest.is_file(), "full mode requires the local crossing-v1 dataset")
-    report = validate_crossing_dataset(dataset_manifest, split, decode_images=False)
-    actual = compute_crossing_fingerprint(report)
+    actual = _streaming_dataset_fingerprint(dataset_manifest, split)
     _require(actual["digest"] == manifest["dataset"]["sha256"], "dataset SHA-256 mismatch")
     _require(actual["split_sha256"] == manifest["split"]["sha256"], "split SHA-256 mismatch")
     checkpoint = repository / manifest["model"]["checkpoint_local_path"]
@@ -537,26 +674,74 @@ def verify_evidence_package(
     root = Path(evidence_root).expanduser().resolve()
     _require(root.is_dir() and not root.is_symlink(), f"evidence directory is missing: {root}")
     manifest = _read_json(root / "manifest.json")
-    _require(manifest.get("project") == "DeadlineAI", "unexpected evidence project")
+    public_layer_files = 0
+    public_manifest: dict[str, Any] | None = None
+    public_layer = manifest.get("project") == PUBLIC_PROJECT
+    if public_layer:
+        public_manifest = manifest
+        root, public_layer_files = _resolve_historical_evidence(root, manifest)
+        manifest = _read_json(root / "manifest.json")
+    _require(manifest.get("project") == HISTORICAL_PROJECT, "unexpected evidence project")
     file_count = _verify_checksums(root, manifest)
     _verify_platforms(root, manifest)
-    runs = {key: _verify_run(root, key, record) for key, record in manifest["runs"].items()}
-    _verify_identity(root, manifest, runs)
-    _verify_reports(root, manifest, runs)
-    int8 = _verify_int8(manifest, runs)
     repository = (
         Path(repository_root).expanduser().resolve() if repository_root is not None else root.parent
     )
-    if not quick:
-        _verify_full_sources(repository, manifest)
+    full_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="guardian-full-sources")
+    full_future = (
+        full_pool.submit(_verify_full_sources, repository, manifest) if not quick else None
+    )
+    try:
+        # Full mode overlaps local source-file hashing with independent public raw-stream
+        # reconstruction. Both must complete, but neither result influences the other.
+        run_items = tuple(manifest["runs"].items())
+        with ThreadPoolExecutor(
+            max_workers=len(run_items), thread_name_prefix="guardian-evidence-run"
+        ) as pool:
+            runs = dict(pool.map(lambda item: _verify_run_item(root, item), run_items))
+        if full_future is not None:
+            full_future.result()
+    finally:
+        full_pool.shutdown(wait=True, cancel_futures=True)
+    _verify_identity(root, manifest, runs)
+    _verify_reports(root, manifest, runs)
+    int8 = _verify_int8(manifest, runs)
     m1_speedup = runs["m1_eager"].latency["p95_ms"] / runs["m1_xnnpack"].latency["p95_ms"]
     graviton_speedup = (
         runs["graviton_eager"].latency["p95_ms"] / runs["graviton_xnnpack"].latency["p95_ms"]
     )
+    if public_manifest is not None:
+        _require(
+            public_manifest.get("benchmark_identity") == manifest.get("benchmark_identity"),
+            "public layer benchmark identity differs from frozen evidence",
+        )
+        claims = public_manifest.get("claims")
+        _require(isinstance(claims, dict), "public layer claims must be an object")
+        for platform, eager_key, xnnpack_key, speedup in (
+            ("m1", "m1_eager", "m1_xnnpack", m1_speedup),
+            ("graviton", "graviton_eager", "graviton_xnnpack", graviton_speedup),
+        ):
+            claim = claims.get(platform)
+            _require(isinstance(claim, dict), f"public {platform} claim must be an object")
+            _close(
+                claim.get("eager_p95_ms"),
+                runs[eager_key].latency["p95_ms"],
+                f"public {platform} eager p95",
+            )
+            _close(
+                claim.get("xnnpack_p95_ms"),
+                runs[xnnpack_key].latency["p95_ms"],
+                f"public {platform} XNNPACK p95",
+            )
+            _close(claim.get("p95_speedup"), speedup, f"public {platform} p95 speedup")
     return {
         "status": "VERIFIED",
         "mode": "quick" if quick else "full",
         "evidence_files": file_count,
+        "public_layer": public_layer,
+        "public_layer_files": public_layer_files,
+        "historical_project": HISTORICAL_PROJECT,
+        "historical_namespace": HISTORICAL_NAMESPACE,
         "m1_p95_speedup": m1_speedup,
         "graviton_p95_speedup": graviton_speedup,
         "m1_decision_mismatches": 0,
@@ -572,13 +757,17 @@ def render_verification(result: dict[str, Any]) -> str:
     """Render the compact two-minute judge result."""
     return "\n".join(
         [
-            "DeadlineAI Evidence Verification",
-            "================================",
+            "Guardian Angel Evidence Verification",
+            "====================================",
             f"Mode                       {result['mode'].upper()}",
-            f"Evidence files             PASS ({result['evidence_files']})",
-            "Dataset/split/model/runtime PASS",
-            "Apple M1 Max arm64          PASS",
-            "AWS c8g.xlarge Graviton4    PASS",
+            f"Frozen evidence files      PASS ({result['evidence_files']})",
+            "Benchmark identity          PASS",
+            "Dataset SHA-256             PASS",
+            "Split SHA-256               PASS",
+            "Model SHA-256               PASS",
+            "ExecuTorch artifact         PASS",
+            "Apple M1 Max / arm64        VERIFIED",
+            "AWS Graviton4 / aarch64     VERIFIED",
             "M1 raw metrics + quality    PASS",
             "Graviton raw metrics        PASS",
             "Within-platform decisions   IDENTICAL",
@@ -589,6 +778,9 @@ def render_verification(result: dict[str, Any]) -> str:
             f"M1 p95 speedup             {result['m1_p95_speedup']:.3f}x VERIFIED",
             f"Graviton p95 speedup       {result['graviton_p95_speedup']:.3f}x VERIFIED",
             "INT8 faster but rejected    VERIFIED",
+            "",
+            "Historical benchmark namespace:",
+            f"{result['historical_namespace']:<28} VALID",
             "",
             "RESULT: VERIFIED",
         ]

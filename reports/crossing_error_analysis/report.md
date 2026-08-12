@@ -1,4 +1,4 @@
-# DeadlineAI frozen TEST error and confidence audit
+# Guardian Angel — Frozen TEST Error and Confidence Audit
 
 > Post-freeze descriptive evidence only. This report performed no inference, threshold tuning, relabeling, model selection, or runtime selection.
 

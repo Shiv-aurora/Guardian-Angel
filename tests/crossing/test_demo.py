@@ -288,7 +288,7 @@ def test_http_routes_serve_only_page_payload_and_declared_source_jpegs(tmp_path,
     payload = build_demo_payload(manifest, split, baseline, optimized, "held-out-sequence")
     page = resolve_demo_request(payload, "/")
     assert page.status == 200
-    assert b"DeadlineAI evidence replay" in page.body
+    assert b"Guardian Angel" in page.body
 
     expected = (tmp_path / "held-out-sequence" / "1-1.jpg").read_bytes()
     image = resolve_demo_request(payload, "/frames/1.jpg")

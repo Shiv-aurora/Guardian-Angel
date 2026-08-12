@@ -532,7 +532,7 @@ def render_demo_html(payload: DemoPayload) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeadlineAI evidence replay — {title}</title>
+<title>Guardian Angel evidence replay — {title}</title>
 <style>
 :root{{--bg:#0b1018;--panel:#141c28;--text:#eef4ff;--muted:#9aabc2;--good:#43d17c;--bad:#ff5b6e;--accent:#75a7ff}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}}
@@ -542,7 +542,8 @@ main{{max-width:1060px;margin:auto;padding:28px}}h1{{font-size:24px;margin:0 0 6
 </style>
 </head>
 <body><main>
-<h1>DeadlineAI evidence replay</h1>
+<h1>Guardian Angel</h1>
+<div class="muted">Pedestrian crossing perception · Physical AI · Arm CPU</div>
 <div class="muted">Held-out TEST sequence <strong>{title}</strong> · frozen threshold · no live inference</div>
 <div class="toolbar"><button id="BASELINE" class="active">BASELINE</button><button id="OPTIMIZED">OPTIMIZED</button></div>
 <div class="viewer"><div><img id="frame" alt="Current source RGB frame"><input id="seek" type="range" min="0" step="1"></div>

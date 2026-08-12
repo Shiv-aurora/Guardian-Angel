@@ -1,4 +1,4 @@
-# DeadlineAI M1 Max optimization report
+# Guardian Angel — M1 Max Optimization Report
 
 Status: **measured local Arm CPU milestone; no AWS validation**
 

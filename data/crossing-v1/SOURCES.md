@@ -7,7 +7,7 @@
 - Data descriptor: [Scientific Data 13, 614 (2026)](https://doi.org/10.1038/s41597-026-06969-y)
 - Data license reported by Zenodo: CC BY 4.0
 
-The DeadlineAI MIT license does not relicense DVS-PedX, its RGB images, or any third-party model
+The Guardian Angel MIT license does not relicense DVS-PedX, its RGB images, or any third-party model
 weights.
 
 ## Frozen acquisition identity
@@ -30,15 +30,15 @@ The official filename contract is `<frame-index>-<label>.jpg`, where `0` means n
 actively crossing in that frame and `1` means at least one pedestrian is actively crossing.
 Labels describe the current frame. They are not braking commands or future-intention labels.
 
-DeadlineAI preserves the two acquired RGB roots as authoritative coarse categories:
+Guardian Angel preserves the two acquired RGB roots as authoritative coarse categories:
 
-| Archive root | DeadlineAI category |
+| Archive root | Guardian Angel category |
 |---|---|
 | `dataset_rgb` | `standard` |
 | `dataset_weather_rgb` | `adverse_weather` |
 
 Exact rain/fog/lighting settings are not inferred from sequence identifiers. Stored files were
-verified to decode at 400×150; DeadlineAI records that observed resolution rather than treating
+verified to decode at 400×150; Guardian Angel records that observed resolution rather than treating
 the paper's simulator camera configuration as the stored JPEG resolution.
 
 The verified archive inventory contains 198 sequences—117 `standard` and 81
@@ -46,6 +46,6 @@ The verified archive inventory contains 198 sequences—117 `standard` and 81
 14,586-frame difference is retained as an explicit provenance discrepancy. No missing frames are
 fabricated and no existing frames are duplicated or silently repaired.
 
-The descriptor explicitly states that CARLA RGB was recorded at 30 Hz. DeadlineAI labels this
+The descriptor explicitly states that CARLA RGB was recorded at 30 Hz. Guardian Angel labels this
 as a nominal published timebase. It does not claim source JPEG timestamps that are absent from
 the filenames.

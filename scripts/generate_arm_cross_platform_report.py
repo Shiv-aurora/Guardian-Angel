@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the DeadlineAI M1/Graviton report from benchmark evidence."""
+"""Regenerate the Guardian Angel M1/Graviton report from benchmark evidence."""
 
 from __future__ import annotations
 

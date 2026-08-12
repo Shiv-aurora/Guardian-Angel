@@ -1,8 +1,8 @@
 # Candidate data sources
 
 This file records upstream provenance for candidate source imagery. It does not
-declare a final DeadlineAI benchmark dataset, and the source imagery was not
-created by the DeadlineAI project.
+declare a final Guardian Angel benchmark dataset, and the source imagery was not
+created by the Guardian Angel project.
 
 ## DVS-PedX CARLA sample
 
@@ -24,7 +24,7 @@ Suggested citation:
 > Pedestrian eXploration Dataset (v2) [Data set]. Zenodo.
 > https://doi.org/10.5281/zenodo.18226882
 
-The CC BY 4.0 license applies to the upstream dataset. DeadlineAI's MIT license
+The CC BY 4.0 license applies to the upstream dataset. Guardian Angel's MIT license
 does not relicense the DVS-PedX files, and users of the source data remain
 responsible for the upstream attribution and license terms.
 
@@ -67,5 +67,5 @@ lighting parameters. The full CARLA archive was therefore not downloaded; a
 full-archive acquisition decision remains separate from this milestone.
 
 See [`source_inventory.json`](source_inventory.json) for the machine-readable
-per-sequence inventory. No final `aeb-v1` manifest, DeadlineAI action labels,
+per-sequence inventory. No final `aeb-v1` manifest, Guardian Angel action labels,
 bounding boxes, or telemetry were created during this acquisition.

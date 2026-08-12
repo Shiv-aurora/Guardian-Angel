@@ -1,4 +1,4 @@
-# Crossing Model Arm Optimization Report
+# Guardian Angel — Crossing Model Arm Optimization
 
 > Generated only from recorded evidence. Runtime candidates were selected on VALIDATION; the predeclared frozen candidate was then confirmed on held-out TEST without reranking. Arm relevance is supplied metadata, never inferred from `arm64`.
 

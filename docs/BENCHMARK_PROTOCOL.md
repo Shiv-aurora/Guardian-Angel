@@ -1,4 +1,4 @@
-# DeadlineAI AEB frozen benchmark protocol
+# Guardian Angel AEB frozen benchmark protocol
 
 Status: **`aeb-v1@1.0.0` FROZEN — Stage 0 frozen and M1 Max ablations measured**
 
@@ -27,7 +27,7 @@ work is explicitly outside the Stage 0 baseline.
 
 ## Research boundary
 
-DeadlineAI asks whether the end-to-end AEB perception-and-decision path can be accelerated on Arm
+Guardian Angel asks whether the end-to-end AEB perception-and-decision path can be accelerated on Arm
 hardware without materially reducing pedestrian detection or braking-decision quality. Every
 future optimization comparison must preserve quality metrics alongside latency and deadline
 compliance.
@@ -180,9 +180,9 @@ Raw evidence must be retained; failed or anomalous runs cannot be silently disca
 ## Dataset gate before benchmarking
 
 ```bash
-deadlineai dataset validate --manifest data/aeb-v1/manifest.json
-deadlineai dataset audit --manifest data/aeb-v1/manifest.json --json
-deadlineai dataset fingerprint --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset validate --manifest data/aeb-v1/manifest.json
+guardian-angel dataset audit --manifest data/aeb-v1/manifest.json --json
+guardian-angel dataset fingerprint --manifest data/aeb-v1/manifest.json --json
 ```
 
 Validation is read-only, does not construct the detector, and must return `VALID`. Audit summarizes
@@ -192,7 +192,7 @@ annotation, and telemetry file using SHA-256. Malformed data is rejected rather 
 ## Canonical Stage 0 command
 
 ```bash
-deadlineai benchmark \
+guardian-angel benchmark \
   --manifest data/aeb-v1/manifest.json \
   --config configs/baseline.toml \
   --output results/baseline
@@ -237,7 +237,7 @@ frozen snapshot is `reports/m1_max_baseline.json`. Controlled five-run experimen
 declared variable at a time; one-run screening experiments are retained but excluded from ranking.
 
 The generated comparison is `reports/M1_MAX_OPTIMIZATION.md`, with machine-readable companion
-`reports/m1_max_optimization.json`. Run `deadlineai report-m1` to recalculate it from preserved raw
+`reports/m1_max_optimization.json`. Run `guardian-angel report-m1` to recalculate it from preserved raw
 frames and summaries. The generator verifies frame identities, control equivalence, action
 agreement, detection counts, detection IoU, confidence differences, and quality guardrails before
 ranking by p95.

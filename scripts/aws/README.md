@@ -1,6 +1,7 @@
-# DeadlineAI Graviton validation tooling
+# Guardian Angel Graviton validation tooling
 
-These scripts reproduce the frozen DeadlineAI test on one temporary AWS Graviton instance in
+These scripts reproduce the benchmark frozen under Guardian Angel's historical DeadlineAI name on
+one temporary AWS Graviton instance in
 `us-east-1`. They never contain credentials. AWS CLI authentication comes from the caller's normal
 credential chain.
 
@@ -11,6 +12,9 @@ resource receives
 `Project=DeadlineAI`, `Purpose=ArmAIChallenge`, and `ManagedBy=Codex` tags. A temporary encrypted,
 public-blocked S3 bucket transfers only the clean repository bundle and frozen model artifacts; it
 is deleted during normal teardown.
+
+`Project=DeadlineAI` is intentionally preserved above because it is the actual frozen AWS resource
+tag recorded in CloudTrail evidence; no resources are renamed or recreated for public branding.
 
 Run from a clean, committed repository:
 

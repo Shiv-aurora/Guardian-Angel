@@ -76,7 +76,7 @@ class BenchmarkConfig:
         if self.backend not in {"torch-cpu", "onnxruntime-cpu"}:
             raise ValueError(f"unsupported backend: {self.backend}")
         if self.device != "cpu":
-            raise ValueError("DeadlineAI Arm CPU experiments require device=cpu")
+            raise ValueError("Guardian Angel Arm CPU experiments require device=cpu")
         if self.precision != "fp32":
             raise ValueError("the current PyTorch runtime path requires precision=fp32")
         if self.model_name != "ssdlite320_mobilenet_v3_large":

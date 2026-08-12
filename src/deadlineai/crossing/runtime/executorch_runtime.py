@@ -97,7 +97,7 @@ def _load_runtime_bindings() -> _ExecuTorchBindings:
     except (ImportError, ModuleNotFoundError, OSError) as exc:
         raise ExecuTorchUnavailableError(
             "ExecuTorch 1.3 with the Python runtime and XNNPACK backend is an optional "
-            "dependency. Install a compatible `executorch` package explicitly; DeadlineAI "
+            "dependency. Install a compatible `executorch` package explicitly; Guardian Angel "
             "will not fall back to PyTorch eager execution."
         ) from exc
     try:
@@ -131,7 +131,7 @@ def _load_bindings() -> _ExecuTorchBindings:
     except (ImportError, ModuleNotFoundError, OSError) as exc:
         raise ExecuTorchUnavailableError(
             "ExecuTorch 1.3 export with the XNNPACK partitioner requires its optional export "
-            "dependencies. Install a compatible `executorch` package explicitly; DeadlineAI "
+            "dependencies. Install a compatible `executorch` package explicitly; Guardian Angel "
             "will not fall back to PyTorch eager execution."
         ) from exc
     return replace(

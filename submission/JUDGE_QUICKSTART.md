@@ -1,10 +1,12 @@
-# DeadlineAI judge quick-start
+# Guardian Angel judge quick-start
 
 ## The 30-second version
 
-DeadlineAI is a camera-frame-to-crossing-alert Physical AI workload optimized for Arm CPU. It
-freezes model behavior before system optimization, then compares PyTorch eager FP32 against
-delegated ExecuTorch/XNNPACK FP32.
+**Millisecond pedestrian awareness for EVs**
+
+Guardian Angel watches forward-facing road scenes and produces a low-latency alert when a
+pedestrian is actively crossing the vehicle path. It freezes model behavior before system
+optimization, then compares PyTorch eager FP32 against delegated ExecuTorch/XNNPACK FP32.
 
 - **M1 Max:** p95 11.650 → 2.240 ms, **5.201×**, 24,759/24,759 decisions preserved.
 - **Graviton4:** p95 8.134 → 2.150 ms, **3.784×**, 24,759/24,759 decisions preserved.
@@ -19,11 +21,11 @@ Or verify the full public chain immediately, offline:
 
 ```bash
 pip install -e .
-deadlineai evidence verify --quick
+guardian-angel evidence verify --quick
 ```
 
 This recomputes the frozen results from the complete public raw streams. See the
-[evidence README](../evidence/README.md) and
+[Guardian Angel evidence README](../guardian-angel-evidence/README.md) and
 [technical attestation](../evidence/TECHNICAL_ATTESTATION.md).
 
 ## What to inspect
@@ -40,8 +42,8 @@ This recomputes the frozen results from the complete public raw streams. See the
    budget action, evidence collection, and zero-resource verification.
 6. [Evidence-only error audit](../reports/crossing_error_analysis/report.md): confidence and
    adverse-weather limitations without post-TEST tuning.
-7. [Public evidence package](../evidence/README.md): platform proofs, raw streams, SHA-256 manifest,
-   one-command verifier, and offline static page.
+7. [Public evidence package](../guardian-angel-evidence/README.md): branded navigation over the
+   unchanged frozen raw streams, SHA-256 manifest, one-command verifier, and offline static page.
 
 ## Install and verify the software
 
@@ -55,9 +57,9 @@ pip install -e ".[dev,report]"
 ruff check .
 ruff format --check .
 pytest -q
-deadlineai --help
-deadlineai crossing --help
-deadlineai environment
+guardian-angel --help
+guardian-angel crossing --help
+guardian-angel environment
 ```
 
 The normal test suite does not download a model or fabricate benchmark data. Optional real runtime
@@ -75,10 +77,10 @@ Obtain DVS-PedX from the DOI in
 documented ignored path, and run:
 
 ```bash
-deadlineai crossing prepare --json
-deadlineai crossing validate --decode-images --json
-deadlineai crossing audit --json
-deadlineai crossing fingerprint --json
+guardian-angel crossing prepare --json
+guardian-angel crossing validate --decode-images --json
+guardian-angel crossing audit --json
+guardian-angel crossing fingerprint --json
 ```
 
 The expected combined dataset SHA-256 is
@@ -90,7 +92,7 @@ The expected combined dataset SHA-256 is
 With the licensed source frames and canonical ignored evidence present locally:
 
 ```bash
-deadlineai crossing demo \
+guardian-angel crossing demo \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --baseline-evidence results/crossing/test/eager_fp32 \
@@ -134,4 +136,4 @@ budget controls, and retain normal teardown responsibility.
 - Sampled RSS increased on both systems.
 - The data are simulated CARLA frames; there is no physical vehicle or safety certification.
 - XNNPACK is portable and Arm-relevant here because actual delegation and Arm CPU execution were
-  verified; DeadlineAI does not claim a custom Arm kernel.
+  verified; Guardian Angel does not claim a custom Arm kernel.

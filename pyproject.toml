@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "deadlineai"
 version = "0.1.0"
-description = "Reproducible Arm CPU benchmark for present-frame pedestrian-crossing perception"
+description = "Guardian Angel: millisecond pedestrian awareness for EVs on Arm CPUs"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { file = "LICENSE" }
-authors = [{ name = "DeadlineAI contributors" }]
+authors = [{ name = "Guardian Angel contributors" }]
 keywords = ["arm64", "benchmarking", "computer-vision", "edge-ai", "physical-ai"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -42,6 +42,7 @@ report = [
 ]
 
 [project.scripts]
+guardian-angel = "deadlineai.cli:main"
 deadlineai = "deadlineai.cli:main"
 
 [tool.setuptools.packages.find]

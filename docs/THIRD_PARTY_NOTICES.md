@@ -1,6 +1,6 @@
 # Third-party notices and model/data terms
 
-DeadlineAI's [MIT license](../LICENSE) applies to original DeadlineAI code only. It does not
+Guardian Angel's [MIT license](../LICENSE) applies to original Guardian Angel code only. It does not
 relicense datasets, images, pretrained parameters, third-party packages, exported runtime
 artifacts, or transitive dependencies. This document is a practical provenance index, not legal
 advice or a substitute for the license files shipped by each dependency.
@@ -10,12 +10,12 @@ advice or a substitute for the license files shipped by each dependency.
 - Source: [DVS-PedX version 2026](https://doi.org/10.5281/zenodo.18226882)
 - Data descriptor: [Scientific Data 13, 614 (2026)](https://doi.org/10.1038/s41597-026-06969-y)
 - License reported by Zenodo: CC BY 4.0
-- DeadlineAI component: full synthetic CARLA RGB JPEG sequences and their current-frame filename
+- Guardian Angel component: full synthetic CARLA RGB JPEG sequences and their current-frame filename
   labels
 
 The source archive and extracted JPEGs are local-only and Git-ignored. Anyone redistributing the
 data must independently satisfy the dataset's attribution and redistribution requirements. The
-frozen archive identity and DeadlineAI category mapping are recorded in
+frozen archive identity and Guardian Angel category mapping are recorded in
 [data/crossing-v1/SOURCES.md](../data/crossing-v1/SOURCES.md).
 
 ## MobileNetV3 Small implementation and initialization
@@ -39,7 +39,7 @@ The selected parameter enum is identified as ImageNet-1K V1. ImageNet states tha
 the copyright in the indexed images and provides access under its own
 [terms and conditions](https://www.image-net.org/download.php).
 
-Consequently, DeadlineAI does not claim that its MIT license grants rights to the pretrained
+Consequently, Guardian Angel does not claim that its MIT license grants rights to the pretrained
 parameters. Locally trained checkpoints and exported artifacts retain the recorded upstream model
 identity and should be reviewed before redistribution or commercial use.
 
@@ -57,7 +57,7 @@ in the exact installed wheels and review transitive native dependencies as well.
 | psutil | sampled process RSS and CPU metadata | [BSD 3-Clause](https://github.com/giampaolo/psutil/blob/master/LICENSE) |
 
 Development-only packages such as pytest, pytest-cov, and Ruff retain their own licenses and are
-not covered by DeadlineAI's MIT grant.
+not covered by Guardian Angel's MIT grant.
 
 ## Optional runtimes and reporting
 

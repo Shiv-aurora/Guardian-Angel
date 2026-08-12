@@ -30,7 +30,7 @@ def configure_executorch_threadpool(
 
     ExecuTorch 1.3's stable performance-troubleshooting documentation instructs callers to
     invoke its experimental ``_unsafe_reset_threadpool`` API before loading or running a
-    model. DeadlineAI invokes it only from a fresh benchmark process, then verifies the
+    model. Guardian Angel invokes it only from a fresh benchmark process, then verifies the
     effective count through the wheel's paired getter. A missing or ineffective binding is
     an error; silently retaining the runtime default would invalidate thread comparability.
     """

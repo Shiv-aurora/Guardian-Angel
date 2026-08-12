@@ -1,8 +1,11 @@
-# DeadlineAI
+# Guardian Angel
 
-DeadlineAI is a reproducible Physical AI workload for **present-frame pedestrian-crossing hazard
-detection on Arm CPUs**. Given one forward-camera RGB frame, a compact classifier emits exactly
-one deterministic state:
+**Millisecond pedestrian awareness for EVs**
+
+Guardian Angel is a low-latency pedestrian-crossing perception system for intelligent vehicles,
+optimized for Arm CPUs with ExecuTorch/XNNPACK and validated on Apple M1 Max and AWS Graviton4.
+Given one forward-camera RGB frame, its compact MobileNetV3 crossing classifier emits exactly one
+deterministic state:
 
 - `CLEAR`: no pedestrian is actively crossing in the current frame;
 - `CROSSING_ALERT`: at least one pedestrian is actively crossing in the current frame.
@@ -12,7 +15,7 @@ The research question is deliberately narrow:
 > How much can we reduce decoded-RGB-to-decision latency and deadline violations on Arm CPU
 > runtimes without materially reducing held-out crossing quality?
 
-DeadlineAI is a benchmark and evidence pipeline, not a vehicle controller. It does not estimate
+Guardian Angel is a benchmark and evidence pipeline, not a vehicle controller. It does not estimate
 collision risk, predict trajectories, command braking, provide sensor fusion, or claim production
 safety or certification.
 
@@ -35,7 +38,7 @@ raw quality, latency, deadline, memory, identity, and environment evidence
 ```
 
 The model is `torchvision.models.mobilenet_v3_small` initialized from the official
-`MobileNet_V3_Small_Weights.IMAGENET1K_V1` parameters. DeadlineAI replaces the final classifier
+`MobileNet_V3_Small_Weights.IMAGENET1K_V1` parameters. Guardian Angel replaces the final classifier
 with one logit and fine-tunes it; it does not train an architecture from scratch. Training may use
 Apple MPS, but frozen evaluation and every competition latency benchmark use an explicit CPU
 runtime. MPS training time is not presented as Arm CPU inference performance.
@@ -80,7 +83,7 @@ getter-verified runtime threads; it does not silently fall back.
 On Graviton, all three tested XNNPACK thread counts preserved the eager runtime's 24,759 discrete
 TEST decisions. The four-thread result reduced p95 by 73.57%, raised decoded-RGB pipeline
 throughput from 127.104 to 479.012 FPS, and raised observed wall throughput from 117.994 to
-372.423 FPS. Sampled peak RSS increased by 9.26%, so DeadlineAI claims no memory reduction.
+372.423 FPS. Sampled peak RSS increased by 9.26%, so Guardian Angel claims no memory reduction.
 Overall Graviton crossing recall was 0.717035, F1 was 0.795644, and event recall was 19/20. The
 standard/adverse-weather recall split (0.920244 versus 0.327778) remains the project's clearest
 quality limitation. Two local INT8 candidates were rejected by the frozen validation guardrails
@@ -89,37 +92,38 @@ and were not revived on AWS.
 See the [cross-platform review](reports/ARM_CROSS_PLATFORM_VALIDATION.md),
 [machine-readable evidence summary](reports/arm_cross_platform_validation.json), and
 [sanitized AWS run/teardown record](reports/AWS_GRAVITON_RUN.md). Complete public-safe raw timing
-and prediction streams for both platforms are preserved losslessly under [evidence/](evidence/),
-while the source imagery, checkpoint, and runtime binary remain local and are represented by their
-frozen SHA-256 identities.
+and prediction streams for both platforms are preserved losslessly under the historical
+[evidence/](evidence/) tree. The branded [Guardian Angel evidence layer](guardian-angel-evidence/)
+authenticates and references those same frozen bytes. The source imagery, checkpoint, and runtime
+binary remain local and are represented by their frozen SHA-256 identities.
 
 ## Verify the evidence yourself
 
-The `competition-benchmark-final` tag remains the immutable benchmark state. The later
-`competition-evidence-final` tag adds only attestation tooling and public-safe evidence:
+The `competition-benchmark-final` tag remains the immutable benchmark state, and
+`competition-evidence-final` preserves the historical evidence package. The public Guardian Angel
+layer verifies that exact evidence without rewriting it:
 
 ```bash
-git checkout competition-evidence-final
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .
-deadlineai evidence verify --quick
+guardian-angel evidence verify --quick
 ```
 
 Quick mode verifies every public artifact hash and independently recomputes the headline timing,
 throughput, deadlines, quality, decision-agreement, and INT8-rejection results from the compressed
-raw JSONL. Full mode (`deadlineai evidence verify`) additionally rehashes the locally available
+raw JSONL. Full mode (`guardian-angel evidence verify`) additionally rehashes the locally available
 3.76 GB dataset, checkpoint, `.pte` artifact, and benchmark tag. Neither mode requires AWS access.
 
-- [Judge evidence README](evidence/README.md)
-- [Technical attestation](evidence/TECHNICAL_ATTESTATION.md)
-- [Machine-readable evidence manifest](evidence/manifest.json)
-- [Cross-platform report](evidence/reports/ARM_CROSS_PLATFORM_VALIDATION.md)
-- [Offline static evidence page](evidence/site/index.html)
+- [Guardian Angel evidence README](guardian-angel-evidence/README.md)
+- [Guardian Angel offline evidence page](guardian-angel-evidence/site/index.html)
+- [Historical frozen evidence manifest](evidence/manifest.json)
+- [Historical frozen technical attestation](evidence/TECHNICAL_ATTESTATION.md)
+- [Cross-platform report](reports/ARM_CROSS_PLATFORM_VALIDATION.md)
 
 ## Historical AEB prototype
 
-DeadlineAI originally evaluated an SSDLite detector plus a handcrafted `CLEAR / WARN / BRAKE`
+Guardian Angel originally evaluated an SSDLite detector plus a handcrafted `CLEAR / WARN / BRAKE`
 mapping on the small DVS-PedX sample. That AEB mapping is now **historical and superseded** for the
 competition workload: upstream crossing labels do not establish braking intent, collision risk,
 or a future warning window.
@@ -133,7 +137,7 @@ question and must not be merged with or relabeled as `crossing-v1` results.
 
 `crossing-v1@1.0.0` consumes the full synthetic CARLA RGB component of
 [DVS-PedX](https://doi.org/10.5281/zenodo.18226882). Source frames stay local and Git-ignored under
-the upstream CC BY 4.0 license. DeadlineAI tracks the lightweight manifest, split, audit, source
+the upstream CC BY 4.0 license. Guardian Angel tracks the lightweight manifest, split, audit, source
 identity, and combined SHA-256 fingerprint.
 
 The verified archive contains:
@@ -144,7 +148,7 @@ The verified archive contains:
 - a published nominal RGB rate of 30 Hz, corresponding to about 33.333 ms per frame.
 
 The data descriptor summarizes 178,200 frames, which is 14,586 more than the verified archive.
-DeadlineAI records that discrepancy; it does not synthesize, duplicate, interpolate, or silently
+Guardian Angel records that discrepancy; it does not synthesize, duplicate, interpolate, or silently
 repair frames. The nominal 30 Hz value is a published timebase, not proof of per-frame timestamps.
 Exact source and checksum details are in
 [data/crossing-v1/SOURCES.md](data/crossing-v1/SOURCES.md), while measured composition and the
@@ -160,7 +164,7 @@ weather, pair simulated scenarios, inspect model predictions, or use future labe
 
 ## Install on Apple Silicon macOS
 
-DeadlineAI supports Python 3.11–3.13. Start in a native Apple Silicon shell and verify the reported
+Guardian Angel supports Python 3.11–3.13. Start in a native Apple Silicon shell and verify the reported
 architecture instead of assuming it:
 
 ```bash
@@ -170,9 +174,13 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 pytest
-deadlineai --help
-deadlineai environment
+guardian-angel --help
+guardian-angel environment
 ```
+
+The distribution and import namespace intentionally remain `deadlineai` for reproducibility and
+backwards compatibility. `guardian-angel` is the primary public CLI; `deadlineai --help` and
+`python -m deadlineai` remain supported aliases over the same implementation.
 
 Optional components are installed only when needed:
 
@@ -181,7 +189,7 @@ pip install -e ".[dev,report]"       # matplotlib SVG evidence plots
 pip install -e ".[dev,onnx]"         # ONNX export and ONNX Runtime experiments
 ```
 
-ExecuTorch has platform- and version-specific installation requirements, so DeadlineAI does not
+ExecuTorch has platform- and version-specific installation requirements, so Guardian Angel does not
 pretend that the base environment silently provides it. A missing optional runtime produces a
 targeted error rather than falling back to a different backend.
 
@@ -195,7 +203,7 @@ and environment are bound separately in the canonical report.
 
 ## Prepare and freeze `crossing-v1`
 
-DeadlineAI does not download or generate benchmark data. Obtain the official full archive under
+Guardian Angel does not download or generate benchmark data. Obtain the official full archive under
 its source terms and place the exact file here:
 
 ```text
@@ -205,11 +213,11 @@ data/source/dvs-pedx/downloads/DVS_PedX_CARLA_FULL.tar.xz
 Then run the read-only/controlled lifecycle:
 
 ```bash
-deadlineai crossing prepare --json
-deadlineai crossing split --json
-deadlineai crossing validate --decode-images --json
-deadlineai crossing audit --json
-deadlineai crossing fingerprint --json
+guardian-angel crossing prepare --json
+guardian-angel crossing split --json
+guardian-angel crossing validate --decode-images --json
+guardian-angel crossing audit --json
+guardian-angel crossing fingerprint --json
 ```
 
 Preparation verifies the frozen official size, SHA-256, and MD5 before extracting only regular
@@ -230,7 +238,7 @@ recipe. The current CLI records effective controls directly in `training_config.
 canonical equivalent invocation is explicit:
 
 ```bash
-deadlineai crossing train \
+guardian-angel crossing train \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --output results/crossing/training-final \
@@ -261,7 +269,7 @@ The canonical run's pre-TEST freeze record is tracked at
 [models/crossing-v1-baseline.json](models/crossing-v1-baseline.json). It binds the selected
 checkpoint digest, model state, preprocessing, validation-selected threshold, dataset/split
 fingerprints, training environment, and validation quality. The binary checkpoint remains a
-local Git-ignored artifact and is not relicensed by DeadlineAI's MIT license.
+local Git-ignored artifact and is not relicensed by Guardian Angel's MIT license.
 
 ## VALIDATION-only runtime selection
 
@@ -270,7 +278,7 @@ the eager reference uses the frozen benchmark controls with only the declared se
 changed:
 
 ```bash
-deadlineai crossing benchmark \
+guardian-angel crossing benchmark \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --checkpoint results/crossing/training-final/best.pt \
@@ -301,7 +309,7 @@ The one-time held-out quality evaluation was recorded with this provenance invoc
 model, preprocessing, checkpoint, and validation-selected threshold were frozen:
 
 ```bash
-deadlineai crossing evaluate \
+guardian-angel crossing evaluate \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --fingerprint data/crossing-v1/fingerprint.json \
@@ -329,7 +337,7 @@ PyTorch eager, CPU, FP32, one intra-op thread, and one inter-op thread. The TOML
 protocol recipe; the current benchmark CLI takes the same controls explicitly:
 
 ```bash
-deadlineai crossing benchmark \
+guardian-angel crossing benchmark \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --checkpoint results/crossing/training-final/best.pt \
@@ -408,7 +416,7 @@ decision and all event counts across 24,759 unique frames. Latency uses 74,277 m
 complete runs); JPEG decode, model/runtime startup, conversion, and warmup are excluded. Derived
 pipeline throughput is 90.870→481.071 FPS, while separately observed wall throughput is
 86.289→389.293 FPS (4.512×). Peak process RSS is sampled rather than an allocator high-water mark
-and increased by 12.01%, so DeadlineAI makes no memory-reduction claim. At the primary experimental
+and increased by 12.01%, so Guardian Angel makes no memory-reduction claim. At the primary experimental
 20 ms budget, violations changed from 1/74,277 to 0/74,277; this is not an automotive requirement.
 Adverse-weather recall remains only 0.323889 (583/1,800 frames; 5/6 events), versus 0.920824 in the
 standard subset. Thermal probes failed and CPU frequency was uncontrolled. These values are
@@ -421,7 +429,7 @@ do not rerun this exact command. For an independent reproduction, change all thr
 new destinations instead of replacing the tracked report:
 
 ```bash
-deadlineai crossing report \
+guardian-angel crossing report \
   --dataset-audit data/crossing-v1/audit.json \
   --dataset-fingerprint data/crossing-v1/fingerprint.json \
   --training-summary results/crossing/training-final/training_summary.json \
@@ -466,7 +474,7 @@ derived from the frozen evidence:
 Serve that replay locally after the report has confirmed the frozen candidate:
 
 ```bash
-deadlineai crossing demo \
+guardian-angel crossing demo \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --baseline-evidence results/crossing/test/eager_fp32 \
@@ -494,7 +502,7 @@ the frozen model, threshold, candidate, or TEST receipt. The command below recor
 after the bundle is present, use a new `--output` directory for an independent reproduction:
 
 ```bash
-deadlineai crossing analyze-errors \
+guardian-angel crossing analyze-errors \
   --manifest data/crossing-v1/manifest.json \
   --split splits/crossing-v1.json \
   --fingerprint data/crossing-v1/fingerprint.json \
@@ -518,7 +526,7 @@ low adverse-weather recall remains an explicit limitation rather than a post-hoc
 - Thread/core experiments on Arm and verified XNNPACK/ExecuTorch delegation are Arm-relevant, but
   portability and backend coverage must be recorded explicitly.
 - Apple-specific runtimes are not automatically portable to Linux Arm64.
-- DeadlineAI currently claims no custom NEON kernel, CPU frequency control, safety certification,
+- Guardian Angel currently claims no custom NEON kernel, CPU frequency control, safety certification,
   or universal speedup.
 
 ## AWS Graviton reproduction
@@ -534,7 +542,7 @@ The reproducible workflow is documented in [scripts/aws/README.md](scripts/aws/R
 SSM with zero inbound rules, an exact-instance 12-hour EventBridge termination schedule, and an
 automatic exact-instance $25 Budget Action. Normal teardown terminated the instance and removed
 every run-scoped bucket, volume, security group, IAM role/profile, schedule/group, SNS topic, and
-budget action. A final independent query found zero temporary DeadlineAI resources; the user's
+budget action. A final independent query found zero temporary Guardian Angel resources; the user's
 manual $25 budget was preserved. Estimated compute plus prorated gp3 was about $0.27, not a final
 AWS invoice.
 
@@ -560,8 +568,21 @@ tracked competition artifacts.
 
 ## Licensing
 
-DeadlineAI code is MIT licensed. That license does not relicense DVS-PedX, source JPEGs, PyTorch,
+Guardian Angel code is MIT licensed. That license does not relicense DVS-PedX, source JPEGs, PyTorch,
 torchvision, OpenCV, NumPy, psutil, optional runtimes, ImageNet-derived pretrained parameters, or
 their transitive dependencies. See
 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) and the upstream terms before use or
 redistribution.
+
+## Project naming
+
+The system was developed and benchmarked under the working name DeadlineAI. After the technical
+benchmark was frozen, the public project was renamed Guardian Angel. Historical evidence, hashes,
+the stable `deadlineai` Python namespace and compatibility CLI, and frozen Git tags retain the
+original identifier where changing it would compromise provenance or backwards compatibility. See
+[the naming and rename audit](docs/PROJECT_NAMING.md).
+
+Desired GitHub About description:
+
+> Millisecond pedestrian awareness for EVs — Arm-optimized crossing perception validated on M1
+> Max and AWS Graviton4.
