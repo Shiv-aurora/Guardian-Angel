@@ -524,10 +524,23 @@ and identities.
 
 ## 18. Second Arm64 platform
 
-The valid local winner is now frozen as `executorch_xnnpack_fp32_t2`. The next milestone is Linux
-Arm64/AWS Graviton reproduction. The external run must use the same dataset fingerprint, split,
-checkpoint/model identity, preprocessing, threshold, warmup, runs, deadlines, quality
-calculations, and ranking policy. Platform-specific environment differences must remain visible.
+Linux Arm64 reproduction is complete on one AWS Graviton4 `c8g.xlarge`. The run reconstructed and
+verified the exact dataset fingerprint, split, checkpoint/model identity, preprocessing, threshold,
+warmup, run count, deadlines, and quality implementation before benchmarking. It preserved raw
+per-frame evidence and kept platform/runtime dependency differences visible.
 
-No Graviton, AWS, cross-platform speedup, or universal Arm-performance result is claimed until that
-evidence exists.
+The Graviton experiment first reproduced PyTorch eager FP32 at one thread, then measured the
+portable ExecuTorch/XNNPACK FP32 runtime at one, two, and four getter-verified threads. This narrow
+thread ablation changed system execution only; it did not retrain, recalibrate, change the model
+threshold, alter TEST labels, or resurrect the locally rejected INT8 paths. All three XNNPACK
+configurations preserved every discrete Graviton eager decision. The four-thread configuration was
+the fastest quality-valid Graviton candidate and is not retroactively declared the frozen M1
+winner.
+
+The authoritative cross-platform outputs are
+`reports/ARM_CROSS_PLATFORM_VALIDATION.md` and
+`reports/arm_cross_platform_validation.json`. Claims compare eager→XNNPACK within each platform;
+absolute M1 and Graviton speed is not treated as a controlled hardware comparison. The report
+records numerical drift and 87 cross-hardware decision differences instead of claiming identical
+floating-point behavior across machines. The sanitized resource/cost/teardown record is
+`reports/aws_graviton_run.json`; bulk raw AWS evidence stays local and Git-ignored.

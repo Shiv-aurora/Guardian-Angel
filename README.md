@@ -61,6 +61,36 @@ src/deadlineai/crossing/
 
 The full governing methodology is [docs/CROSSING_PROTOCOL.md](docs/CROSSING_PROTOCOL.md).
 
+## Frozen competition result
+
+The portable FP32 ExecuTorch/XNNPACK path reproduced on two independent Arm64 systems using the
+same dataset, split, checkpoint, preprocessing, and frozen threshold:
+
+| Platform | Eager p95 | XNNPACK p95 | p95 speedup | Discrete agreement |
+|---|---:|---:|---:|---:|
+| Apple M1 Max | 11.650 ms (1 thread) | 2.240 ms (2 threads) | 5.201× | 24,759/24,759 |
+| AWS Graviton4 `c8g.xlarge` | 8.134 ms (1 thread) | 2.150 ms (4 threads) | 3.784× | 24,759/24,759 |
+
+These are within-platform stack comparisons, not an absolute M1-versus-Graviton hardware race.
+The timing scope starts with an already decoded RGB frame and includes shared preprocessing,
+synchronous inference, and the deterministic decision. It excludes JPEG I/O/decode, startup,
+conversion, and warmup. The selected Graviton runtime records one XNNPACK delegate call and four
+getter-verified runtime threads; it does not silently fall back.
+
+On Graviton, all three tested XNNPACK thread counts preserved the eager runtime's 24,759 discrete
+TEST decisions. The four-thread result reduced p95 by 73.57%, raised decoded-RGB pipeline
+throughput from 127.104 to 479.012 FPS, and raised observed wall throughput from 117.994 to
+372.423 FPS. Sampled peak RSS increased by 9.26%, so DeadlineAI claims no memory reduction.
+Overall Graviton crossing recall was 0.717035, F1 was 0.795644, and event recall was 19/20. The
+standard/adverse-weather recall split (0.920244 versus 0.327778) remains the project's clearest
+quality limitation. Two local INT8 candidates were rejected by the frozen validation guardrails
+and were not revived on AWS.
+
+See the [cross-platform review](reports/ARM_CROSS_PLATFORM_VALIDATION.md),
+[machine-readable evidence summary](reports/arm_cross_platform_validation.json), and
+[sanitized AWS run/teardown record](reports/AWS_GRAVITON_RUN.md). The full raw evidence remains
+local and Git-ignored; the tracked report binds each source evidence file by SHA-256.
+
 ## Historical AEB prototype
 
 DeadlineAI originally evaluated an SSDLite detector plus a handcrafted `CLEAR / WARN / BRAKE`
@@ -465,9 +495,42 @@ low adverse-weather recall remains an explicit limitation rather than a post-hoc
 - DeadlineAI currently claims no custom NEON kernel, CPU frequency control, safety certification,
   or universal speedup.
 
-The next external milestone is reproducing the selected valid CPU candidate on Linux Arm64/AWS
-Graviton with the same dataset fingerprint, split, checkpoint, preprocessing, threshold, quality
-calculations, warmup, repetitions, and deadlines. No Graviton result is claimed yet.
+## AWS Graviton reproduction
+
+The external Linux Arm64 milestone is complete. One On-Demand Graviton4 `c8g.xlarge` in
+`us-east-1` reconstructed the exact frozen dataset and ran the eager reference plus XNNPACK FP32
+at one, two, and four threads. Dataset, split, checkpoint, preprocessing, and model identities all
+matched before benchmarking. `perf stat` captured the counters available to the guest, including
+task-clock, cycles, instructions, cache references/misses, branch misses, and context switches;
+the `branches` counter was unsupported and is reported as such.
+
+The reproducible workflow is documented in [scripts/aws/README.md](scripts/aws/README.md). It used
+SSM with zero inbound rules, an exact-instance 12-hour EventBridge termination schedule, and an
+automatic exact-instance $25 Budget Action. Normal teardown terminated the instance and removed
+every run-scoped bucket, volume, security group, IAM role/profile, schedule/group, SNS topic, and
+budget action. A final independent query found zero temporary DeadlineAI resources; the user's
+manual $25 budget was preserved. Estimated compute plus prorated gp3 was about $0.27, not a final
+AWS invoice.
+
+The cross-platform JSON, Markdown, and eight SVG figures regenerate from immutable local evidence:
+
+```bash
+python scripts/generate_arm_cross_platform_report.py \
+  --m1-eager results/crossing/test/eager_fp32 \
+  --m1-optimized results/crossing/test/executorch_xnnpack_fp32_t2 \
+  --graviton-eager results/aws/graviton/test/eager_fp32_t1 \
+  --graviton-candidate results/aws/graviton/test/executorch_xnnpack_fp32_t1 \
+  --graviton-candidate results/aws/graviton/test/executorch_xnnpack_fp32_t2 \
+  --graviton-candidate results/aws/graviton/test/executorch_xnnpack_fp32_t4 \
+  --graviton-run-root results/aws/graviton \
+  --aws-run-metadata reports/aws_graviton_run.json \
+  --json-output <new-report.json> \
+  --markdown-output <new-report.md> \
+  --plots-directory <new-plots-directory>
+```
+
+Outputs are create-once. Use new destinations to reproduce the report without replacing the
+tracked competition artifacts.
 
 ## Licensing
 

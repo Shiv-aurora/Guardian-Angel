@@ -61,6 +61,7 @@ def _summary(*, experiment, backend, threads, p95, split_sha="split"):
             "execution_mode": "eager" if backend == "torch-cpu" else "executorch-xnnpack",
             "cpu_threads": threads,
             "precision": "fp32",
+            "artifact_path": "/home/test/deadlineai/results/crossing/artifacts/model.pte",
         },
         "performance": {
             "decoded_rgb_to_decision_latency": latency,
@@ -72,6 +73,7 @@ def _summary(*, experiment, backend, threads, p95, split_sha="split"):
             "timing_scope": "decoded_rgb_to_decision",
             "thresholds": [
                 {"deadline_ms": 5.0, "violations": int(p95 > 5) * 2},
+                {"deadline_ms": 10.0, "violations": int(p95 > 10) * 2},
                 {"deadline_ms": 20.0, "violations": 0},
             ],
         },
@@ -142,6 +144,23 @@ def test_cross_platform_report_selects_fastest_quality_preserving_candidate_and_
     run_root = tmp_path / "run-root"
     (run_root / "run").mkdir(parents=True)
     (run_root / "run" / "lscpu.json").write_text('{"lscpu": []}')
+    aws_run = tmp_path / "aws-run.json"
+    aws_run.write_text(
+        json.dumps(
+            {
+                "hardware": {
+                    "instance_type": "c8g.xlarge",
+                    "graviton_generation": "Graviton4",
+                    "vcpu_count": 4,
+                    "memory_mib": 8192,
+                    "ami": "Amazon Linux",
+                    "root_ebs": {"size_gib": 40},
+                },
+                "timing": {"elapsed_hours": 1.0},
+                "cost": {"estimated_compute_plus_ebs_usd": 0.2},
+            }
+        )
+    )
 
     report = build_cross_platform_report(
         m1_eager=m1_eager,
@@ -149,12 +168,17 @@ def test_cross_platform_report_selects_fastest_quality_preserving_candidate_and_
         graviton_eager=graviton_eager,
         graviton_candidates=[graviton_t1, graviton_t2],
         graviton_run_root=run_root,
+        aws_run_metadata=aws_run,
     )
 
     assert report["graviton"]["selected"]["metrics"]["cpu_threads"] == 2
     assert report["graviton"]["gain"]["p95_speedup"] == pytest.approx(8 / 1.5)
     assert report["conclusion"]["reproduction"] == "strongly_reproduced"
     assert report["m1"]["prediction_agreement"]["state_mismatches"] == 0
+    assert (
+        report["graviton"]["platform"]["runtime"]["artifact_path"]
+        == "results/crossing/artifacts/model.pte"
+    )
 
     json_path, markdown_path, plots = write_cross_platform_report(
         report,
@@ -166,6 +190,18 @@ def test_cross_platform_report_selects_fastest_quality_preserving_candidate_and_
     assert "within-platform" in markdown_path.read_text()
     assert len(plots) == 8
     assert all(path.is_file() for path in plots)
+
+    _, _, repeated_plots = write_cross_platform_report(
+        report,
+        json_path=tmp_path / "report-repeat.json",
+        markdown_path=tmp_path / "report-repeat.md",
+        plots_directory=tmp_path / "plots-repeat",
+    )
+    assert [path.read_bytes() for path in plots] == [path.read_bytes() for path in repeated_plots]
+    assert all(
+        not any(line.endswith((b" ", b"\t")) for line in path.read_bytes().splitlines())
+        for path in plots
+    )
 
 
 def test_cross_platform_report_rejects_mixed_frozen_identity(tmp_path):

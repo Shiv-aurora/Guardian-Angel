@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import math
@@ -264,12 +265,27 @@ def _environment_summary(evidence: BenchmarkEvidence) -> dict[str, Any]:
         "architecture": environment.get("machine", {}).get("architecture"),
         "machine": environment.get("machine"),
         "operating_system": environment.get("operating_system"),
+        "git": environment.get("git"),
         "python": environment.get("python", {}).get("version"),
         "torch": environment.get("dependencies", {}).get("torch"),
         "torchvision": environment.get("dependencies", {}).get("torchvision"),
         "executorch": evidence.summary["runtime"].get("executorch_version"),
-        "runtime": evidence.summary["runtime"],
+        "runtime": _sanitize_public_paths(evidence.summary["runtime"]),
     }
+
+
+def _sanitize_public_paths(value: Any) -> Any:
+    """Remove machine-specific home directories while preserving artifact identity."""
+    if isinstance(value, dict):
+        return {key: _sanitize_public_paths(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_sanitize_public_paths(item) for item in value]
+    if isinstance(value, str) and value.startswith("/"):
+        marker = "/results/"
+        if marker in value:
+            return f"results/{value.split(marker, 1)[1]}"
+        return Path(value).name
+    return value
 
 
 def _finite_number(value: Any, context: str) -> float:
@@ -285,6 +301,7 @@ def build_cross_platform_report(
     graviton_eager: str | Path,
     graviton_candidates: list[str | Path],
     graviton_run_root: str | Path,
+    aws_run_metadata: str | Path | None = None,
 ) -> dict[str, Any]:
     """Build a report solely from completed immutable benchmark evidence."""
     m1_reference = _load_evidence(m1_eager)
@@ -336,11 +353,17 @@ def build_cross_platform_report(
     run_root = Path(graviton_run_root).expanduser().resolve()
     lscpu = _read_json(run_root / "run" / "lscpu.json", "Graviton lscpu evidence")
     profile = _read_profile_evidence(run_root / "profile")
+    aws_run = (
+        _read_json(Path(aws_run_metadata).expanduser().resolve(), "AWS run metadata")
+        if aws_run_metadata is not None
+        else None
+    )
     return {
         "schema_version": 1,
         "report_scope": "within_platform_relative_optimization_only",
         "timing_scope": "decoded_rgb_to_decision_excludes_jpeg_decode_and_io",
         "identity": identity,
+        "aws_run": aws_run,
         "m1": {
             "platform": _environment_summary(m1_reference),
             "baseline": m1_reference_metrics,
@@ -393,15 +416,18 @@ def _read_profile_evidence(profile_root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             raise CrossPlatformReportError(f"invalid perf exit code: {exit_path}") from exc
         workload_path = profile_root / f"{key}_workload.json"
+        stat_path = profile_root / f"{key}_perf_stat.csv"
+        counters, unsupported = _parse_perf_stat(stat_path) if stat_path.is_file() else ({}, [])
         result[key] = {
             "perf_exit_code": exit_code,
             "perf_stat_available": exit_code == 0,
-            "workload": _read_json(workload_path, "profiling workload")
+            "workload": _sanitize_public_paths(_read_json(workload_path, "profiling workload"))
             if workload_path.is_file() and workload_path.stat().st_size
             else None,
-            "perf_stat_sha256": _sha256(profile_root / f"{key}_perf_stat.csv")
-            if (profile_root / f"{key}_perf_stat.csv").is_file()
-            else None,
+            "counter_scope": "whole_profile_process_including_startup_50_warmups_1000_inferences",
+            "counters": counters,
+            "unsupported_counters": unsupported,
+            "perf_stat_sha256": _sha256(stat_path) if stat_path.is_file() else None,
             "stderr": (profile_root / f"{key}_perf_stderr.txt").read_text(
                 encoding="utf-8", errors="replace"
             )
@@ -409,6 +435,32 @@ def _read_profile_evidence(profile_root: Path) -> dict[str, Any]:
             else "",
         }
     return result
+
+
+def _parse_perf_stat(path: Path) -> tuple[dict[str, Any], list[str]]:
+    counters: dict[str, Any] = {}
+    unsupported: list[str] = []
+    with path.open(encoding="utf-8", errors="replace") as source:
+        for row in csv.reader(line for line in source if not line.startswith("#")):
+            if len(row) < 3 or not row[2].strip():
+                continue
+            event = row[2].strip().removesuffix(":u")
+            raw_value = row[0].strip()
+            if raw_value.startswith("<"):
+                unsupported.append(event)
+                continue
+            try:
+                value = float(raw_value)
+            except ValueError as exc:
+                raise CrossPlatformReportError(
+                    f"invalid perf counter value in {path}: {row}"
+                ) from exc
+            counters[event] = {
+                "value": value,
+                "unit": row[1].strip() or None,
+                "running_percent": float(row[4]) if len(row) > 4 and row[4].strip() else None,
+            }
+    return counters, unsupported
 
 
 def _fmt(value: float, digits: int = 3) -> str:
@@ -454,6 +506,25 @@ def render_cross_platform_markdown(report: dict[str, Any]) -> str:
         "separately. Quality uses run 0 over unique frames; latency uses all three complete runs.",
         "",
     ]
+    if report.get("aws_run"):
+        hardware = report["aws_run"]["hardware"]
+        timing = report["aws_run"]["timing"]
+        lines.extend(
+            [
+                "## Graviton environment and AWS safety",
+                "",
+                f"The second platform was `{hardware['instance_type']}` "
+                f"({hardware['graviton_generation']}): {hardware['vcpu_count']} arm64 vCPUs, "
+                f"{hardware['memory_mib'] / 1024:g} GiB RAM, "
+                f"{hardware['ami']}, and encrypted {hardware['root_ebs']['size_gib']} GiB gp3. "
+                f"It ran for {timing['elapsed_hours']:.4f} hours and was terminated normally.",
+                "",
+                "The independent teardown query found zero remaining temporary resources. The "
+                "manual $25 budget was preserved; estimated compute plus gp3 was about "
+                f"${report['aws_run']['cost']['estimated_compute_plus_ebs_usd']:.2f}.",
+                "",
+            ]
+        )
     for title, platform in (("Apple M1 Max", m1), ("AWS Graviton", graviton)):
         optimized = (
             platform["optimized"] if title.startswith("Apple") else platform["selected"]["metrics"]
@@ -507,11 +578,48 @@ def render_cross_platform_markdown(report: dict[str, Any]) -> str:
     if graviton["profiling"]:
         for key, item in graviton["profiling"].items():
             status = "available" if item["perf_stat_available"] else "unavailable/restricted"
-            lines.append(f"- `{key}`: perf stat {status} (exit {item['perf_exit_code']}).")
+            workload = item.get("workload")
+            inference = (
+                f"; fixed-input mean inference {workload['mean_inference_ns'] / 1e6:.3f} ms"
+                if workload
+                else ""
+            )
+            supported = ", ".join(sorted(item.get("counters", {}))) or "none"
+            unsupported = ", ".join(item.get("unsupported_counters", [])) or "none"
+            lines.append(
+                f"- `{key}`: perf stat {status} (exit {item['perf_exit_code']}){inference}; "
+                f"supported counters: {supported}; unsupported: {unsupported}."
+            )
     else:
         lines.append("- No perf-stat evidence was available.")
     lines.extend(
         [
+            "",
+            "The perf counters cover the whole profiling process, including runtime startup, "
+            "50 warmups, and 1,000 fixed-input inferences. The workload mean isolates only those "
+            "1,000 synchronous inference calls; neither scope is the full video pipeline.",
+            "",
+            "## Experimental deadline counts",
+            "",
+            "| Platform/runtime | 5 ms | 10 ms | 20 ms |",
+            "|---|---:|---:|---:|",
+            _deadline_row("M1 eager", m1["baseline"]),
+            _deadline_row("M1 XNNPACK", m1["optimized"]),
+            _deadline_row("Graviton eager", graviton["baseline"]),
+            _deadline_row("Graviton XNNPACK", selected["metrics"]),
+            "",
+            "Counts cover 74,277 latency observations (24,759 frames x three runs). These are "
+            "experimental decoded-RGB budgets, not automotive safety requirements.",
+            "",
+            "## Cross-hardware numerical drift",
+            "",
+            f"M1 and Graviton eager agree on "
+            f"{graviton['cross_hardware_baseline_agreement']['matching_states']:,}/"
+            f"{graviton['cross_hardware_baseline_agreement']['compared_frames']:,} states; "
+            f"the maximum probability delta is "
+            f"{graviton['cross_hardware_baseline_agreement']['maximum_probability_delta']:.6f}. "
+            "Within each platform, eager and selected XNNPACK agree on every state. This report "
+            "does not describe cross-hardware floating-point scores as identical.",
             "",
             "## Reproducibility identity",
             "",
@@ -533,6 +641,11 @@ def _table_row(label: str, row: dict[str, Any]) -> str:
     )
 
 
+def _deadline_row(label: str, row: dict[str, Any]) -> str:
+    counts = row["deadline_violations"]
+    return f"| {label} | {counts['5']:,} | {counts['10']:,} | {counts['20']:,} |"
+
+
 def _plot_style():
     import matplotlib
 
@@ -547,6 +660,7 @@ def _plot_style():
             "axes.grid": True,
             "grid.alpha": 0.25,
             "font.size": 10,
+            "svg.hashsalt": "deadlineai-cross-platform-v1",
         }
     )
     return plt
@@ -703,6 +817,8 @@ def _save_plot(fig: Any, path: Path, plt: Any) -> Path:
     fig.tight_layout()
     fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
+    svg = path.read_text(encoding="utf-8")
+    path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf-8")
     return path
 
 

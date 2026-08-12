@@ -1,4 +1,8 @@
 .DS_Store
+.aws/
+*.pem
+*.key
+*.p12
 .venv/
 .venv-executorch/
 __pycache__/

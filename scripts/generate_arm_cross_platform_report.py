@@ -19,6 +19,7 @@ def main() -> int:
     parser.add_argument("--graviton-eager", type=Path, required=True)
     parser.add_argument("--graviton-candidate", type=Path, action="append", required=True)
     parser.add_argument("--graviton-run-root", type=Path, required=True)
+    parser.add_argument("--aws-run-metadata", type=Path, required=True)
     parser.add_argument("--json-output", type=Path, required=True)
     parser.add_argument("--markdown-output", type=Path, required=True)
     parser.add_argument("--plots-directory", type=Path, required=True)
@@ -29,6 +30,7 @@ def main() -> int:
         graviton_eager=args.graviton_eager,
         graviton_candidates=args.graviton_candidate,
         graviton_run_root=args.graviton_run_root,
+        aws_run_metadata=args.aws_run_metadata,
     )
     json_path, markdown_path, plots = write_cross_platform_report(
         report,
