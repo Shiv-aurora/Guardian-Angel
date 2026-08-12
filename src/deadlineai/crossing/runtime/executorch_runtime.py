@@ -7,7 +7,7 @@ import json
 import os
 import tempfile
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -86,16 +86,9 @@ class ExecuTorchRuntimeMetadata(RuntimeMetadata):
         return asdict(self)
 
 
-def _load_bindings() -> _ExecuTorchBindings:
+def _load_runtime_bindings() -> _ExecuTorchBindings:
     try:
         import torch
-        from executorch.backends.xnnpack.partition.xnnpack_partitioner import (
-            XnnpackPartitioner,
-        )
-        from executorch.backends.xnnpack.utils.configs import (
-            get_xnnpack_edge_compile_config,
-        )
-        from executorch.exir import to_edge_transform_and_lower
         from executorch.extension.pybindings.portable_lib import (
             _threadpool_get_thread_count,
             _unsafe_reset_threadpool,
@@ -113,14 +106,40 @@ def _load_bindings() -> _ExecuTorchBindings:
         version = "unknown"
     return _ExecuTorchBindings(
         torch=torch,
-        export=torch.export.export,
-        lower=to_edge_transform_and_lower,
-        partitioner_factory=XnnpackPartitioner,
-        compile_config_factory=get_xnnpack_edge_compile_config,
+        export=None,
+        lower=None,
+        partitioner_factory=None,
+        compile_config_factory=None,
         runtime_get=Runtime.get,
         reset_threadpool=_unsafe_reset_threadpool,
         get_thread_count=_threadpool_get_thread_count,
         version=version,
+    )
+
+
+def _load_bindings() -> _ExecuTorchBindings:
+    """Load export bindings only when a new PTE must be produced."""
+    runtime = _load_runtime_bindings()
+    try:
+        from executorch.backends.xnnpack.partition.xnnpack_partitioner import (
+            XnnpackPartitioner,
+        )
+        from executorch.backends.xnnpack.utils.configs import (
+            get_xnnpack_edge_compile_config,
+        )
+        from executorch.exir import to_edge_transform_and_lower
+    except (ImportError, ModuleNotFoundError, OSError) as exc:
+        raise ExecuTorchUnavailableError(
+            "ExecuTorch 1.3 export with the XNNPACK partitioner requires its optional export "
+            "dependencies. Install a compatible `executorch` package explicitly; DeadlineAI "
+            "will not fall back to PyTorch eager execution."
+        ) from exc
+    return replace(
+        runtime,
+        export=runtime.torch.export.export,
+        lower=to_edge_transform_and_lower,
+        partitioner_factory=XnnpackPartitioner,
+        compile_config_factory=get_xnnpack_edge_compile_config,
     )
 
 
@@ -326,9 +345,10 @@ class ExecuTorchCrossingRuntime(CrossingRuntime):
         self._closed = False
         self.checkpoint_binding = checkpoint_binding
         startup_start = time.perf_counter_ns()
-        bindings = _bindings or _load_bindings()
+        needs_export = overwrite_artifact or not self.artifact_path.is_file()
+        bindings = _bindings or (_load_bindings() if needs_export else _load_runtime_bindings())
         conversion_ns = 0
-        if overwrite_artifact or not self.artifact_path.is_file():
+        if needs_export:
             if model is None:
                 raise FileNotFoundError(
                     "ExecuTorch artifact does not exist and no export model was provided: "

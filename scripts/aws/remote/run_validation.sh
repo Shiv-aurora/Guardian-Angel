@@ -26,7 +26,6 @@ for path in "$MAIN_VENV/bin/deadlineai" "$ET_VENV/bin/deadlineai" "$CHECKPOINT" 
   fi
 done
 for output in \
-  "$OUTPUT_ROOT/test/eager_fp32_t1" \
   "$OUTPUT_ROOT/test/executorch_xnnpack_fp32_t1" \
   "$OUTPUT_ROOT/test/executorch_xnnpack_fp32_t2" \
   "$OUTPUT_ROOT/test/executorch_xnnpack_fp32_t4"; do
@@ -68,15 +67,43 @@ common_args=(
   --seed 0
 )
 
-"$MAIN_VENV/bin/deadlineai" crossing benchmark \
-  "${common_args[@]}" \
-  --output "$OUTPUT_ROOT/test/eager_fp32_t1" \
-  --backend torch-cpu \
-  --execution-mode eager \
-  --cpu-threads 1 \
-  --interop-threads 1 \
-  --experiment graviton_eager_fp32_t1 \
-  --optimization-stage 0
+if [[ ! -d "$OUTPUT_ROOT/test/eager_fp32_t1" ]]; then
+  "$MAIN_VENV/bin/deadlineai" crossing benchmark \
+    "${common_args[@]}" \
+    --output "$OUTPUT_ROOT/test/eager_fp32_t1" \
+    --backend torch-cpu \
+    --execution-mode eager \
+    --cpu-threads 1 \
+    --interop-threads 1 \
+    --experiment graviton_eager_fp32_t1 \
+    --optimization-stage 0
+else
+  "$MAIN_VENV/bin/python" - <<'PY'
+import json
+from pathlib import Path
+
+root = Path("results/aws/graviton/test/eager_fp32_t1")
+required = {
+    "config.json", "environment.json", "events.jsonl", "raw_frames.jsonl",
+    "summary.csv", "summary.json",
+}
+if {path.name for path in root.iterdir() if path.is_file()} != required:
+    raise SystemExit("ERROR: existing eager evidence is incomplete; refusing resume")
+summary = json.loads((root / "summary.json").read_text())
+run = summary.get("run", {})
+if (
+    run.get("experiment") != "graviton_eager_fp32_t1"
+    or run.get("evaluation_split") != "test"
+    or run.get("evaluated_frames_total") != 74277
+    or summary.get("runtime", {}).get("backend") != "torch-cpu"
+    or summary.get("runtime", {}).get("cpu_threads") != 1
+):
+    raise SystemExit("ERROR: existing eager evidence does not match the frozen resume identity")
+if sum(1 for _ in (root / "raw_frames.jsonl").open()) != 74277:
+    raise SystemExit("ERROR: existing eager raw evidence row count differs")
+print("REUSING_VERIFIED_GRAVITON_EAGER_EVIDENCE")
+PY
+fi
 
 for threads in 1 2 4; do
   stage=3

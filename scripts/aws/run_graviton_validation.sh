@@ -24,8 +24,18 @@ if [[ "$mode" != "start" ]]; then
   exit 2
 fi
 if [[ -n "${VALIDATION_COMMAND_ID:-}" ]]; then
-  echo "ERROR: validation has already been submitted: $VALIDATION_COMMAND_ID" >&2
-  exit 2
+  previous_status="$(aws ssm get-command-invocation \
+    --region "$AWS_REGION" \
+    --command-id "$VALIDATION_COMMAND_ID" \
+    --instance-id "$INSTANCE_ID" \
+    --query Status \
+    --output text)"
+  if [[ "$previous_status" != "Failed" && "$previous_status" != "Cancelled" && \
+    "$previous_status" != "TimedOut" ]]; then
+    echo "ERROR: validation has already been submitted: $VALIDATION_COMMAND_ID ($previous_status)" >&2
+    exit 2
+  fi
+  state_set VALIDATION_COMMAND_ID ""
 fi
 
 command_id="$(aws ssm send-command \
@@ -41,4 +51,3 @@ state_set VALIDATION_COMMAND_ID "$command_id"
 state_set VALIDATION_STARTED_AT_UTC "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 echo "Submitted validation command: $command_id"
 echo "Poll with: scripts/aws/run_graviton_validation.sh status"
-
