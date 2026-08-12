@@ -1,0 +1,1208 @@
+{
+  "aws_run": {
+    "cost": {
+      "billing_data_was_lagged_at_teardown": true,
+      "budget_actual_usd_at_teardown": 0.0,
+      "budget_forecast_usd_at_teardown": 0.089,
+      "estimate_excludes_tax_and_any_free_tier_or_account_credits": true,
+      "estimated_compute_plus_ebs_usd": 0.268392,
+      "estimated_compute_usd": 0.261214,
+      "estimated_prorated_gp3_usd": 0.007178,
+      "recorded_on_demand_compute_usd_per_hour": 0.15952
+    },
+    "ephemeral_resources": {
+      "created": [
+        "one EC2 benchmark instance",
+        "one encrypted gp3 root volume",
+        "one zero-ingress security group",
+        "one temporary encrypted and public-blocked S3 bucket",
+        "one EC2 SSM instance role and instance profile",
+        "one EventBridge Scheduler group, one-time schedule, and exact-instance role",
+        "one automatic Budget Action, exact-instance stop role, and SNS topic"
+      ],
+      "deleted": true,
+      "post_teardown_counts": {
+        "active_instances": 0,
+        "active_volumes": 0,
+        "buckets": 0,
+        "iam_roles": 0,
+        "instance_profiles": 0,
+        "schedule_groups": 0,
+        "schedules": 0,
+        "security_groups": 0,
+        "sns_topics": 0,
+        "temporary_budget_actions": 0
+      }
+    },
+    "evidence": {
+      "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+      "collected_archive_sha256": "31b14156f2815a430b57960e5f6261ac40ec2c5f50ec0575101abf0cc9fc75c1",
+      "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+      "local_manifest_verified": true,
+      "pte_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+      "remote_evidence_file_count": 58,
+      "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+    },
+    "hardware": {
+      "ami": "official Amazon Linux 2023 arm64",
+      "architecture": "arm64",
+      "availability_zone": "us-east-1a",
+      "core_count": 4,
+      "graviton_generation": "Graviton4",
+      "instance_type": "c8g.xlarge",
+      "memory_mib": 8192,
+      "root_ebs": {
+        "delete_on_termination": true,
+        "encrypted": true,
+        "size_gib": 40,
+        "type": "gp3"
+      },
+      "sustained_clock_ghz_from_instance_type_api": 2.8,
+      "threads_per_core": 1,
+      "vcpu_count": 4
+    },
+    "privacy": {
+      "aws_account_id_omitted": true,
+      "credentials_recorded": false,
+      "resource_ids_omitted": true
+    },
+    "region": "us-east-1",
+    "safety": {
+      "automatic_budget_action": {
+        "action": "STOP_EC2_INSTANCES",
+        "deleted_after_normal_teardown": true,
+        "exact_instance_target": true,
+        "execution_type": "AUTOMATIC",
+        "threshold_percent": 100,
+        "threshold_type": "ACTUAL"
+      },
+      "eventbridge_scheduler": {
+        "action_after_completion": "DELETE",
+        "exact_instance_target": true,
+        "flexible_window": false,
+        "one_time": true,
+        "verified_enabled_before_setup_and_benchmark": true
+      },
+      "manual_budget": {
+        "limit_usd": 25.0,
+        "name": "Armhackathon",
+        "preserved": true
+      },
+      "one_instance_maximum": true,
+      "session_manager_only": true,
+      "zero_ingress_security_group": true
+    },
+    "schema_version": 1,
+    "scope": "sanitized_deadlineai_aws_validation_run",
+    "tags": {
+      "ManagedBy": "Codex",
+      "Project": "DeadlineAI",
+      "Purpose": "ArmAIChallenge"
+    },
+    "timing": {
+      "elapsed_hours": 1.6375,
+      "elapsed_seconds": 5895,
+      "launched_at_utc": "2026-08-11T23:09:17Z",
+      "scheduled_termination_at_utc": "2026-08-12T11:09:18Z",
+      "scheduled_termination_offset_hours": 12,
+      "terminated_at_utc": "2026-08-12T00:47:32Z"
+    }
+  },
+  "conclusion": {
+    "absolute_cross_hardware_speed_comparison": false,
+    "reason": "XNNPACK reduced p95 latency on 2 of 2 independent Arm64 platforms; selected runtimes met the frozen quality guardrails and the report records exact state agreement rather than assuming numerical identity.",
+    "reproduction": "strongly_reproduced"
+  },
+  "graviton": {
+    "baseline": {
+      "backend": "torch-cpu",
+      "cpu_threads": 1,
+      "crossing_recall": 0.7170350609756098,
+      "deadline_violations": {
+        "10": 2,
+        "100": 0,
+        "20": 0,
+        "30": 0,
+        "5": 74277,
+        "50": 0
+      },
+      "event_recall": 0.95,
+      "execution_mode": "eager",
+      "experiment": "graviton_eager_fp32_t1",
+      "f1": 0.7956443598689079,
+      "mean_ms": 7.867576647306704,
+      "observed_wall_fps": 117.99364920961843,
+      "p50_ms": 7.859405,
+      "p95_ms": 8.134052,
+      "p99_ms": 8.2535506,
+      "peak_rss_bytes": 537325568,
+      "pipeline_fps": 127.10394125519306,
+      "precision": "fp32",
+      "quality": {
+        "confusion_matrix": {
+          "false_negative": 1485,
+          "false_positive": 448,
+          "true_negative": 19063,
+          "true_positive": 3763
+        },
+        "crossing_recall": 0.7170350609756098,
+        "detected_events": 19,
+        "distinct_events": 20,
+        "event_recall": 0.95,
+        "f1": 0.7956443598689079
+      },
+      "source_sha256": {
+        "config.json": "fd3c405cc63f7b810b886c1e715c761d812c5e5db921e2431032c6b28d3da304",
+        "environment.json": "3a04f56bf9f04584553069d8cc369ed8e3e94347f6502802c7b78350e45d6557",
+        "events.jsonl": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+        "raw_frames.jsonl": "f0191e21fa225d62b118cb9be0e5e005367d6d74efaef06f0fb27b4c0d90f609",
+        "summary.csv": "7f2f85847518412df714870066b1d4e7be079e8eb0a9e136f4bf09c56d787806",
+        "summary.json": "ddb267f6e3c2f9cd1c90b40723e1246c9b09eacd0dc540fcc71266a2ccea460a"
+      }
+    },
+    "candidates": [
+      {
+        "metrics": {
+          "backend": "executorch-xnnpack-cpu",
+          "cpu_threads": 1,
+          "crossing_recall": 0.7170350609756098,
+          "deadline_violations": {
+            "10": 0,
+            "100": 0,
+            "20": 0,
+            "30": 0,
+            "5": 0,
+            "50": 0
+          },
+          "event_recall": 0.95,
+          "execution_mode": "executorch-xnnpack",
+          "experiment": "graviton_executorch_xnnpack_fp32_t1",
+          "f1": 0.7956443598689079,
+          "mean_ms": 3.449381179651844,
+          "observed_wall_fps": 248.39735309615304,
+          "p50_ms": 3.448112,
+          "p95_ms": 3.5176346,
+          "p99_ms": 3.5579433600000003,
+          "peak_rss_bytes": 587677696,
+          "pipeline_fps": 289.9070725784307,
+          "precision": "fp32",
+          "quality": {
+            "confusion_matrix": {
+              "false_negative": 1485,
+              "false_positive": 448,
+              "true_negative": 19063,
+              "true_positive": 3763
+            },
+            "crossing_recall": 0.7170350609756098,
+            "detected_events": 19,
+            "distinct_events": 20,
+            "event_recall": 0.95,
+            "f1": 0.7956443598689079
+          },
+          "source_sha256": {
+            "config.json": "7970451e3ad4d37e2fe4b8214340c40188b554bedcade52600d5a718db7cffd0",
+            "environment.json": "9655bb7dcbd604adf5c863a9ba194391fcc8e01a27f2a592b1f8377ab529b6c9",
+            "events.jsonl": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+            "raw_frames.jsonl": "c0c946d3c81957c923489675223e99e04fa65918f759e76cf8a10e91ea15fa9e",
+            "summary.csv": "f6e7bda4a1e81a73827e252f576849527fd75dfed899365d1cee136e5bf348f1",
+            "summary.json": "264e1acacfb795ebb7dffd256dd0628c352c29fea392a08bde685637c853ecff"
+          }
+        },
+        "prediction_agreement": {
+          "agreement_rate": 1.0,
+          "compared_frames": 24759,
+          "matching_states": 24759,
+          "maximum_probability_delta": 9.78917697959103e-05,
+          "state_mismatches": 0
+        },
+        "quality_guardrails": {
+          "crossing_recall_absolute_drop": 0.0,
+          "crossing_recall_limit": 0.01,
+          "event_recall_absolute_drop": 0.0,
+          "event_recall_limit": 0.0,
+          "f1_absolute_drop": 0.0,
+          "f1_limit": 0.01,
+          "passed": true
+        },
+        "valid": true
+      },
+      {
+        "metrics": {
+          "backend": "executorch-xnnpack-cpu",
+          "cpu_threads": 2,
+          "crossing_recall": 0.7170350609756098,
+          "deadline_violations": {
+            "10": 0,
+            "100": 0,
+            "20": 0,
+            "30": 0,
+            "5": 0,
+            "50": 0
+          },
+          "event_recall": 0.95,
+          "execution_mode": "executorch-xnnpack",
+          "experiment": "graviton_executorch_xnnpack_fp32_t2",
+          "f1": 0.7956443598689079,
+          "mean_ms": 2.603729690577164,
+          "observed_wall_fps": 313.76830785408816,
+          "p50_ms": 2.60232,
+          "p95_ms": 2.667201,
+          "p99_ms": 2.6985128400000002,
+          "peak_rss_bytes": 589029376,
+          "pipeline_fps": 384.0644455601426,
+          "precision": "fp32",
+          "quality": {
+            "confusion_matrix": {
+              "false_negative": 1485,
+              "false_positive": 448,
+              "true_negative": 19063,
+              "true_positive": 3763
+            },
+            "crossing_recall": 0.7170350609756098,
+            "detected_events": 19,
+            "distinct_events": 20,
+            "event_recall": 0.95,
+            "f1": 0.7956443598689079
+          },
+          "source_sha256": {
+            "config.json": "a2203d65540506d5b72dd01a1f617aa0069ea2830dbb85fbe727253e22a14c5b",
+            "environment.json": "4b7ce0633b76f0756625c484c188b87ce313b659938fbca812f36ddf14799e1e",
+            "events.jsonl": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+            "raw_frames.jsonl": "3a95a32245fe3edf44b24d0784d11aa69422dc5354ec468bdb1ab8f723ae3e60",
+            "summary.csv": "dd2f6e4adea7f763f97f856b3819dd36ad33c3d3eb1e5b2e6bde4cf4e73aa59c",
+            "summary.json": "ff35ae47c088cefc15ec4be9c069dfcde62389b7443cc78d120282c0367cc466"
+          }
+        },
+        "prediction_agreement": {
+          "agreement_rate": 1.0,
+          "compared_frames": 24759,
+          "matching_states": 24759,
+          "maximum_probability_delta": 9.78917697959103e-05,
+          "state_mismatches": 0
+        },
+        "quality_guardrails": {
+          "crossing_recall_absolute_drop": 0.0,
+          "crossing_recall_limit": 0.01,
+          "event_recall_absolute_drop": 0.0,
+          "event_recall_limit": 0.0,
+          "f1_absolute_drop": 0.0,
+          "f1_limit": 0.01,
+          "passed": true
+        },
+        "valid": true
+      },
+      {
+        "metrics": {
+          "backend": "executorch-xnnpack-cpu",
+          "cpu_threads": 4,
+          "crossing_recall": 0.7170350609756098,
+          "deadline_violations": {
+            "10": 0,
+            "100": 0,
+            "20": 0,
+            "30": 0,
+            "5": 0,
+            "50": 0
+          },
+          "event_recall": 0.95,
+          "execution_mode": "executorch-xnnpack",
+          "experiment": "graviton_executorch_xnnpack_fp32_t4",
+          "f1": 0.7956443598689079,
+          "mean_ms": 2.0876297214884825,
+          "observed_wall_fps": 372.42264421524936,
+          "p50_ms": 2.085643,
+          "p95_ms": 2.149505,
+          "p99_ms": 2.1880540400000004,
+          "peak_rss_bytes": 587059200,
+          "pipeline_fps": 479.0121493801108,
+          "precision": "fp32",
+          "quality": {
+            "confusion_matrix": {
+              "false_negative": 1485,
+              "false_positive": 448,
+              "true_negative": 19063,
+              "true_positive": 3763
+            },
+            "crossing_recall": 0.7170350609756098,
+            "detected_events": 19,
+            "distinct_events": 20,
+            "event_recall": 0.95,
+            "f1": 0.7956443598689079
+          },
+          "source_sha256": {
+            "config.json": "357ce175566c89af96e62318881bce6c19ac891b2786075ec5987f29c4e6177e",
+            "environment.json": "c4c1286c544aafc56a2f37c41b680057a2586f93b2b1bb160be301ca51d5c670",
+            "events.jsonl": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+            "raw_frames.jsonl": "54ff6452dd3edabb41dad48edc60b509e15704354b3ffa95787a0c7c901cdfa9",
+            "summary.csv": "e429176161182801b4380801b288d5291cbe0d3867896f86927e75898fd3cbaf",
+            "summary.json": "80b5d2a1bffb00cc1701484aa061bb21c8aa1e6b7a1bfc158fde544c970afa84"
+          }
+        },
+        "prediction_agreement": {
+          "agreement_rate": 1.0,
+          "compared_frames": 24759,
+          "matching_states": 24759,
+          "maximum_probability_delta": 9.78917697959103e-05,
+          "state_mismatches": 0
+        },
+        "quality_guardrails": {
+          "crossing_recall_absolute_drop": 0.0,
+          "crossing_recall_limit": 0.01,
+          "event_recall_absolute_drop": 0.0,
+          "event_recall_limit": 0.0,
+          "f1_absolute_drop": 0.0,
+          "f1_limit": 0.01,
+          "passed": true
+        },
+        "valid": true
+      }
+    ],
+    "cross_hardware_baseline_agreement": {
+      "agreement_rate": 0.9964861262571186,
+      "compared_frames": 24759,
+      "matching_states": 24672,
+      "maximum_probability_delta": 0.23590376655656964,
+      "state_mismatches": 87
+    },
+    "cross_hardware_baseline_quality_delta": {
+      "crossing_recall": 0.000952743902439046,
+      "event_recall": 0.0,
+      "f1": -0.0007108001226157068
+    },
+    "cross_hardware_optimized_agreement": {
+      "agreement_rate": 0.9964861262571186,
+      "compared_frames": 24759,
+      "matching_states": 24672,
+      "maximum_probability_delta": 0.2358830571129681,
+      "state_mismatches": 87
+    },
+    "cross_hardware_optimized_quality_delta": {
+      "crossing_recall": 0.000952743902439046,
+      "event_recall": 0.0,
+      "f1": -0.0007108001226157068
+    },
+    "gain": {
+      "observed_wall_throughput_speedup": 3.156293976073509,
+      "p50_speedup": 3.768336671232804,
+      "p95_reduction_percent": 73.5739948552087,
+      "p95_speedup": 3.7841512348191797,
+      "p99_speedup": 3.7720963235441842,
+      "peak_rss_change_percent": 9.255772470518275,
+      "pipeline_throughput_speedup": 3.76866480023915
+    },
+    "lscpu": {
+      "lscpu": [
+        {
+          "data": "aarch64",
+          "field": "Architecture:"
+        },
+        {
+          "data": "64-bit",
+          "field": "CPU op-mode(s):"
+        },
+        {
+          "data": "Little Endian",
+          "field": "Byte Order:"
+        },
+        {
+          "data": "4",
+          "field": "CPU(s):"
+        },
+        {
+          "data": "0-3",
+          "field": "On-line CPU(s) list:"
+        },
+        {
+          "data": "ARM",
+          "field": "Vendor ID:"
+        },
+        {
+          "data": "1",
+          "field": "Model:"
+        },
+        {
+          "data": "1",
+          "field": "Thread(s) per core:"
+        },
+        {
+          "data": "4",
+          "field": "Core(s) per socket:"
+        },
+        {
+          "data": "1",
+          "field": "Socket(s):"
+        },
+        {
+          "data": "r0p1",
+          "field": "Stepping:"
+        },
+        {
+          "data": "2000.00",
+          "field": "BogoMIPS:"
+        },
+        {
+          "data": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti",
+          "field": "Flags:"
+        },
+        {
+          "data": "256 KiB (4 instances)",
+          "field": "L1d cache:"
+        },
+        {
+          "data": "256 KiB (4 instances)",
+          "field": "L1i cache:"
+        },
+        {
+          "data": "8 MiB (4 instances)",
+          "field": "L2 cache:"
+        },
+        {
+          "data": "36 MiB (1 instance)",
+          "field": "L3 cache:"
+        },
+        {
+          "data": "1",
+          "field": "NUMA node(s):"
+        },
+        {
+          "data": "0-3",
+          "field": "NUMA node0 CPU(s):"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Gather data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Indirect target selection:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Itlb multihit:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability L1tf:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Meltdown:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Mmio stale data:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Reg file data sampling:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Retbleed:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Spec rstack overflow:"
+        },
+        {
+          "data": "Mitigation; Speculative Store Bypass disabled via prctl",
+          "field": "Vulnerability Spec store bypass:"
+        },
+        {
+          "data": "Mitigation; __user pointer sanitization",
+          "field": "Vulnerability Spectre v1:"
+        },
+        {
+          "data": "Mitigation; CSV2, BHB",
+          "field": "Vulnerability Spectre v2:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Srbds:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsa:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Tsx async abort:"
+        },
+        {
+          "data": "Not affected",
+          "field": "Vulnerability Vmscape:"
+        }
+      ]
+    },
+    "platform": {
+      "architecture": "aarch64",
+      "executorch": null,
+      "git": {
+        "commit": "fd966ae717b5cdd33ecaf14bff4d6b0b0227899d",
+        "dirty": false
+      },
+      "machine": {
+        "architecture": "aarch64",
+        "cpu_description": "aarch64",
+        "efficiency_core_count": null,
+        "logical_cpu_count": 4,
+        "performance_core_count": null,
+        "physical_cpu_count": null,
+        "processor": "aarch64"
+      },
+      "operating_system": {
+        "macos_version": null,
+        "release": "6.1.177-224.371.amzn2023.aarch64",
+        "system": "Linux",
+        "version": "#1 SMP Mon Jul 27 20:29:17 UTC 2026"
+      },
+      "python": "3.13.14",
+      "runtime": {
+        "artifact_path": "results/crossing/training-final/best.pt",
+        "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+        "artifact_size_bytes": 6200347,
+        "backend": "torch-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "eager",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "startup_ns": 18635874
+      },
+      "torch": "2.13.0+cpu",
+      "torchvision": "0.28.0+cpu"
+    },
+    "profiling": {
+      "eager_t1": {
+        "counter_scope": "whole_profile_process_including_startup_50_warmups_1000_inferences",
+        "counters": {
+          "branch-misses": {
+            "running_percent": 59.0,
+            "unit": null,
+            "value": 101690998.0
+          },
+          "cache-misses": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 616441858.0
+          },
+          "cache-references": {
+            "running_percent": 39.0,
+            "unit": null,
+            "value": 23479472338.0
+          },
+          "context-switches": {
+            "running_percent": 100.0,
+            "unit": null,
+            "value": 0.0
+          },
+          "cycles": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 27851023846.0
+          },
+          "instructions": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 68150022181.0
+          },
+          "task-clock": {
+            "running_percent": 100.0,
+            "unit": "msec",
+            "value": 10377.02
+          }
+        },
+        "perf_exit_code": 0,
+        "perf_stat_available": true,
+        "perf_stat_sha256": "e2b758c0443a2545ad09c1d37610d3371380eee14970af7141b4fa30410c7896",
+        "stderr": "",
+        "unsupported_counters": [
+          "branches"
+        ],
+        "workload": {
+          "backend": "torch-cpu",
+          "checksum": -9555.500030517578,
+          "cpu_threads": 1,
+          "elapsed_ns": 6621874338,
+          "iterations": 1000,
+          "mean_inference_ns": 6621874.338,
+          "runtime": {
+            "artifact_path": "results/crossing/training-final/best.pt",
+            "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+            "artifact_size_bytes": 6200347,
+            "backend": "torch-cpu",
+            "conversion_ns": 0,
+            "cpu_threads": 1,
+            "device": "cpu",
+            "execution_mode": "eager",
+            "interop_threads": 1,
+            "model_name": "mobilenet_v3_small",
+            "precision": "fp32",
+            "startup_ns": 17730387
+          },
+          "scope": "fixed_input_synchronous_inference_only",
+          "warmup": 50
+        }
+      },
+      "executorch_t1": {
+        "counter_scope": "whole_profile_process_including_startup_50_warmups_1000_inferences",
+        "counters": {
+          "branch-misses": {
+            "running_percent": 59.0,
+            "unit": null,
+            "value": 78040511.0
+          },
+          "cache-misses": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 403332625.0
+          },
+          "cache-references": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 15861242085.0
+          },
+          "context-switches": {
+            "running_percent": 100.0,
+            "unit": null,
+            "value": 0.0
+          },
+          "cycles": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 18020956648.0
+          },
+          "instructions": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 42871333840.0
+          },
+          "task-clock": {
+            "running_percent": 100.0,
+            "unit": "msec",
+            "value": 6720.42
+          }
+        },
+        "perf_exit_code": 0,
+        "perf_stat_available": true,
+        "perf_stat_sha256": "2ed0bb410a9d5359831a1ad27c7f3509aa1a2683b2901b01d8ac0a958c898299",
+        "stderr": "[cpuinfo_utils.cpp:71] Reading file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:87] Failed to open midr file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu0/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu1/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu2/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu3/regs/identification/midr_el1\n[threadpool.cpp:65] Resetting threadpool to 1 threads.\n",
+        "unsupported_counters": [
+          "branches"
+        ],
+        "workload": {
+          "backend": "executorch-xnnpack",
+          "checksum": -9555.474281311035,
+          "cpu_threads": 1,
+          "elapsed_ns": 2601766180,
+          "iterations": 1000,
+          "mean_inference_ns": 2601766.18,
+          "runtime": {
+            "artifact_path": "results/crossing/artifacts/executorch-fp32/model.pte",
+            "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+            "artifact_size_bytes": 6108036,
+            "backend": "executorch-xnnpack-cpu",
+            "conversion_ns": 0,
+            "cpu_threads": 1,
+            "delegation_manifest_path": "results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+            "device": "cpu",
+            "execution_mode": "executorch-xnnpack",
+            "executorch_version": "1.3.1",
+            "interop_threads": 1,
+            "model_name": "mobilenet_v3_small",
+            "precision": "fp32",
+            "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+            "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+            "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+            "startup_ns": 1245515302,
+            "xnnpack_backend_registered": true,
+            "xnnpack_delegate_call_count": 1
+          },
+          "scope": "fixed_input_synchronous_inference_only",
+          "warmup": 50
+        }
+      },
+      "executorch_t2": {
+        "counter_scope": "whole_profile_process_including_startup_50_warmups_1000_inferences",
+        "counters": {
+          "branch-misses": {
+            "running_percent": 59.0,
+            "unit": null,
+            "value": 77723762.0
+          },
+          "cache-misses": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 414452267.0
+          },
+          "cache-references": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 15850946096.0
+          },
+          "context-switches": {
+            "running_percent": 100.0,
+            "unit": null,
+            "value": 0.0
+          },
+          "cycles": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 19240879696.0
+          },
+          "instructions": {
+            "running_percent": 59.0,
+            "unit": null,
+            "value": 43677511082.0
+          },
+          "task-clock": {
+            "running_percent": 100.0,
+            "unit": "msec",
+            "value": 7426.01
+          }
+        },
+        "perf_exit_code": 0,
+        "perf_stat_available": true,
+        "perf_stat_sha256": "e79e5874701cd07f4c10e2fd0983cad8e926308133ea4499196b74bc5551ce33",
+        "stderr": "[cpuinfo_utils.cpp:71] Reading file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:87] Failed to open midr file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu0/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu1/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu2/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu3/regs/identification/midr_el1\n[threadpool.cpp:65] Resetting threadpool to 2 threads.\n",
+        "unsupported_counters": [
+          "branches"
+        ],
+        "workload": {
+          "backend": "executorch-xnnpack",
+          "checksum": -9555.474281311035,
+          "cpu_threads": 2,
+          "elapsed_ns": 1993264344,
+          "iterations": 1000,
+          "mean_inference_ns": 1993264.344,
+          "runtime": {
+            "artifact_path": "results/crossing/artifacts/executorch-fp32/model.pte",
+            "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+            "artifact_size_bytes": 6108036,
+            "backend": "executorch-xnnpack-cpu",
+            "conversion_ns": 0,
+            "cpu_threads": 2,
+            "delegation_manifest_path": "results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+            "device": "cpu",
+            "execution_mode": "executorch-xnnpack",
+            "executorch_version": "1.3.1",
+            "interop_threads": 1,
+            "model_name": "mobilenet_v3_small",
+            "precision": "fp32",
+            "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+            "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+            "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+            "startup_ns": 1242895509,
+            "xnnpack_backend_registered": true,
+            "xnnpack_delegate_call_count": 1
+          },
+          "scope": "fixed_input_synchronous_inference_only",
+          "warmup": 50
+        }
+      },
+      "executorch_t4": {
+        "counter_scope": "whole_profile_process_including_startup_50_warmups_1000_inferences",
+        "counters": {
+          "branch-misses": {
+            "running_percent": 59.0,
+            "unit": null,
+            "value": 82942249.0
+          },
+          "cache-misses": {
+            "running_percent": 40.0,
+            "unit": null,
+            "value": 414545914.0
+          },
+          "cache-references": {
+            "running_percent": 41.0,
+            "unit": null,
+            "value": 16409661382.0
+          },
+          "context-switches": {
+            "running_percent": 100.0,
+            "unit": null,
+            "value": 0.0
+          },
+          "cycles": {
+            "running_percent": 60.0,
+            "unit": null,
+            "value": 20157708894.0
+          },
+          "instructions": {
+            "running_percent": 58.0,
+            "unit": null,
+            "value": 44086852713.0
+          },
+          "task-clock": {
+            "running_percent": 100.0,
+            "unit": "msec",
+            "value": 8495.78
+          }
+        },
+        "perf_exit_code": 0,
+        "perf_stat_available": true,
+        "perf_stat_sha256": "fd5848383be335ba067dc94a23a6d7eb49b60bc4e908db393e2b5718dbb97b90",
+        "stderr": "[cpuinfo_utils.cpp:71] Reading file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:87] Failed to open midr file /sys/devices/soc0/image_version\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu0/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu1/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu2/regs/identification/midr_el1\n[cpuinfo_utils.cpp:100] Reading file /sys/devices/system/cpu/cpu3/regs/identification/midr_el1\n[threadpool.cpp:65] Resetting threadpool to 4 threads.\n",
+        "unsupported_counters": [
+          "branches"
+        ],
+        "workload": {
+          "backend": "executorch-xnnpack",
+          "checksum": -9555.474281311035,
+          "cpu_threads": 4,
+          "elapsed_ns": 1779278551,
+          "iterations": 1000,
+          "mean_inference_ns": 1779278.551,
+          "runtime": {
+            "artifact_path": "results/crossing/artifacts/executorch-fp32/model.pte",
+            "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+            "artifact_size_bytes": 6108036,
+            "backend": "executorch-xnnpack-cpu",
+            "conversion_ns": 0,
+            "cpu_threads": 4,
+            "delegation_manifest_path": "results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+            "device": "cpu",
+            "execution_mode": "executorch-xnnpack",
+            "executorch_version": "1.3.1",
+            "interop_threads": 1,
+            "model_name": "mobilenet_v3_small",
+            "precision": "fp32",
+            "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+            "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+            "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+            "startup_ns": 1248527690,
+            "xnnpack_backend_registered": true,
+            "xnnpack_delegate_call_count": 1
+          },
+          "scope": "fixed_input_synchronous_inference_only",
+          "warmup": 50
+        }
+      }
+    },
+    "selected": {
+      "metrics": {
+        "backend": "executorch-xnnpack-cpu",
+        "cpu_threads": 4,
+        "crossing_recall": 0.7170350609756098,
+        "deadline_violations": {
+          "10": 0,
+          "100": 0,
+          "20": 0,
+          "30": 0,
+          "5": 0,
+          "50": 0
+        },
+        "event_recall": 0.95,
+        "execution_mode": "executorch-xnnpack",
+        "experiment": "graviton_executorch_xnnpack_fp32_t4",
+        "f1": 0.7956443598689079,
+        "mean_ms": 2.0876297214884825,
+        "observed_wall_fps": 372.42264421524936,
+        "p50_ms": 2.085643,
+        "p95_ms": 2.149505,
+        "p99_ms": 2.1880540400000004,
+        "peak_rss_bytes": 587059200,
+        "pipeline_fps": 479.0121493801108,
+        "precision": "fp32",
+        "quality": {
+          "confusion_matrix": {
+            "false_negative": 1485,
+            "false_positive": 448,
+            "true_negative": 19063,
+            "true_positive": 3763
+          },
+          "crossing_recall": 0.7170350609756098,
+          "detected_events": 19,
+          "distinct_events": 20,
+          "event_recall": 0.95,
+          "f1": 0.7956443598689079
+        },
+        "source_sha256": {
+          "config.json": "357ce175566c89af96e62318881bce6c19ac891b2786075ec5987f29c4e6177e",
+          "environment.json": "c4c1286c544aafc56a2f37c41b680057a2586f93b2b1bb160be301ca51d5c670",
+          "events.jsonl": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+          "raw_frames.jsonl": "54ff6452dd3edabb41dad48edc60b509e15704354b3ffa95787a0c7c901cdfa9",
+          "summary.csv": "e429176161182801b4380801b288d5291cbe0d3867896f86927e75898fd3cbaf",
+          "summary.json": "80b5d2a1bffb00cc1701484aa061bb21c8aa1e6b7a1bfc158fde544c970afa84"
+        }
+      },
+      "prediction_agreement": {
+        "agreement_rate": 1.0,
+        "compared_frames": 24759,
+        "matching_states": 24759,
+        "maximum_probability_delta": 9.78917697959103e-05,
+        "state_mismatches": 0
+      },
+      "quality_guardrails": {
+        "crossing_recall_absolute_drop": 0.0,
+        "crossing_recall_limit": 0.01,
+        "event_recall_absolute_drop": 0.0,
+        "event_recall_limit": 0.0,
+        "f1_absolute_drop": 0.0,
+        "f1_limit": 0.01,
+        "passed": true
+      },
+      "valid": true
+    }
+  },
+  "identity": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "evaluated_frames_per_run": 24759,
+    "evaluation_split": "test",
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "runs": 3,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "warmup": 50
+  },
+  "m1": {
+    "baseline": {
+      "backend": "torch-cpu",
+      "cpu_threads": 1,
+      "crossing_recall": 0.7160823170731707,
+      "deadline_violations": {
+        "10": 74277,
+        "100": 0,
+        "20": 1,
+        "30": 0,
+        "5": 74277,
+        "50": 0
+      },
+      "event_recall": 0.95,
+      "execution_mode": "eager",
+      "experiment": "eager_fp32",
+      "f1": 0.7963551599915236,
+      "mean_ms": 11.00478167634665,
+      "observed_wall_fps": 86.28867949839626,
+      "p50_ms": 10.9325,
+      "p95_ms": 11.6504254,
+      "p99_ms": 11.969609920000002,
+      "peak_rss_bytes": 524419072,
+      "pipeline_fps": 90.86959009367449,
+      "precision": "fp32",
+      "quality": {
+        "confusion_matrix": {
+          "false_negative": 1490,
+          "false_positive": 432,
+          "true_negative": 19079,
+          "true_positive": 3758
+        },
+        "crossing_recall": 0.7160823170731707,
+        "detected_events": 19,
+        "distinct_events": 20,
+        "event_recall": 0.95,
+        "f1": 0.7963551599915236
+      },
+      "source_sha256": {
+        "config.json": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+        "environment.json": "932edb3475ea61c961c0b478a332ecba2b6f8df02e1b499b303cbdba89c0336b",
+        "events.jsonl": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+        "raw_frames.jsonl": "92b9ee6347c5d7a7dfb629e10fd6885e95b1afbd5ef924bcb964e50182102938",
+        "summary.csv": "339f68e45502f3e1022ad269227ab5567d831f4fd050378ae8f5efda2941cf6d",
+        "summary.json": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057"
+      }
+    },
+    "gain": {
+      "observed_wall_throughput_speedup": 4.5115140041996264,
+      "p50_speedup": 5.2604354625285685,
+      "p95_reduction_percent": 80.77430717680059,
+      "p95_speedup": 5.201373023048161,
+      "p99_speedup": 5.083515288340184,
+      "peak_rss_change_percent": 12.012621844538863,
+      "pipeline_throughput_speedup": 5.294086094048813
+    },
+    "optimized": {
+      "backend": "executorch-xnnpack-cpu",
+      "cpu_threads": 2,
+      "crossing_recall": 0.7160823170731707,
+      "deadline_violations": {
+        "10": 2,
+        "100": 0,
+        "20": 0,
+        "30": 0,
+        "5": 5,
+        "50": 0
+      },
+      "event_recall": 0.95,
+      "execution_mode": "executorch-xnnpack",
+      "experiment": "executorch_xnnpack_fp32_t2",
+      "f1": 0.7963551599915236,
+      "mean_ms": 2.078693372349449,
+      "observed_wall_fps": 389.29258596090796,
+      "p50_ms": 2.07825,
+      "p95_ms": 2.239875,
+      "p99_ms": 2.35459308,
+      "peak_rss_bytes": 587415552,
+      "pipeline_fps": 481.07143328683793,
+      "precision": "fp32",
+      "quality": {
+        "confusion_matrix": {
+          "false_negative": 1490,
+          "false_positive": 432,
+          "true_negative": 19079,
+          "true_positive": 3758
+        },
+        "crossing_recall": 0.7160823170731707,
+        "detected_events": 19,
+        "distinct_events": 20,
+        "event_recall": 0.95,
+        "f1": 0.7963551599915236
+      },
+      "source_sha256": {
+        "config.json": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+        "environment.json": "e70391c13acc78e4e0e688abca1bd5831b5658b243a095337cb662844c5641f9",
+        "events.jsonl": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+        "raw_frames.jsonl": "fedcee0cb8517811198e164dfd829dce8002dd5f515ea5c051430e762ebd7b07",
+        "summary.csv": "7dea75dda23282dbb38f90104a5ac950a1d2052e64a767f4a92f6905da78e3ea",
+        "summary.json": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575"
+      }
+    },
+    "platform": {
+      "architecture": "arm64",
+      "executorch": null,
+      "git": {
+        "commit": "c35604007102daf6c62e3beaf87ae1d16ab01c98",
+        "dirty": false
+      },
+      "machine": {
+        "architecture": "arm64",
+        "cpu_description": null,
+        "efficiency_core_count": null,
+        "logical_cpu_count": 10,
+        "performance_core_count": null,
+        "physical_cpu_count": null,
+        "processor": "arm"
+      },
+      "operating_system": {
+        "macos_version": "26.5.2",
+        "release": "25.5.0",
+        "system": "Darwin",
+        "version": "Darwin Kernel Version 25.5.0: Tue Jun  9 22:18:58 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T6000"
+      },
+      "python": "3.13.11",
+      "runtime": {
+        "artifact_path": "results/crossing/training-final/best.pt",
+        "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+        "artifact_size_bytes": 6200347,
+        "backend": "torch-cpu",
+        "conversion_ns": 0,
+        "cpu_threads": 1,
+        "device": "cpu",
+        "execution_mode": "eager",
+        "interop_threads": 1,
+        "model_name": "mobilenet_v3_small",
+        "precision": "fp32",
+        "startup_ns": 12283500
+      },
+      "torch": "2.13.0",
+      "torchvision": "0.28.0"
+    },
+    "prediction_agreement": {
+      "agreement_rate": 1.0,
+      "compared_frames": 24759,
+      "matching_states": 24759,
+      "maximum_probability_delta": 7.310855552439266e-05,
+      "state_mismatches": 0
+    }
+  },
+  "quality_limitations": {
+    "adverse_weather": {
+      "events": {
+        "detected_events": 5,
+        "detection_delay_frames": {
+          "mean": 25.8,
+          "p50": 6.0,
+          "p95": 62.4
+        },
+        "detection_delay_ms_nominal": {
+          "mean": 860.0,
+          "p50": 200.0,
+          "p95": 2080.0,
+          "timing_source": "nominal_fps_from_dataset_descriptor"
+        },
+        "distinct_events": 6,
+        "event_recall": 0.8333333333333334,
+        "false_alert_segments": 18
+      },
+      "frame": {
+        "accuracy": 0.8533707208786073,
+        "auprc": 0.7035252846832013,
+        "auroc": 0.8353422597031119,
+        "balanced_accuracy": 0.6605599940819648,
+        "confusion_matrix": {
+          "false_negative": 1210,
+          "false_positive": 45,
+          "true_negative": 6714,
+          "true_positive": 590
+        },
+        "crossing_recall": 0.3277777777777778,
+        "evaluated_frames": 8559,
+        "f1": 0.48459958932238195,
+        "negative_labels": 6759,
+        "negative_predictions": 7924,
+        "positive_labels": 1800,
+        "positive_predictions": 635,
+        "precision": 0.9291338582677166,
+        "specificity": 0.9933422103861518,
+        "threshold": 0.8422244787216187
+      }
+    },
+    "safety_claim": false,
+    "standard": {
+      "events": {
+        "detected_events": 14,
+        "detection_delay_frames": {
+          "mean": 4.0,
+          "p50": 0.0,
+          "p95": 15.049999999999999
+        },
+        "detection_delay_ms_nominal": {
+          "mean": 133.33333333333331,
+          "p50": 0.0,
+          "p95": 501.66666666666663,
+          "timing_source": "nominal_fps_from_dataset_descriptor"
+        },
+        "distinct_events": 14,
+        "event_recall": 1.0,
+        "false_alert_segments": 52
+      },
+      "frame": {
+        "accuracy": 0.9581481481481482,
+        "auprc": 0.9638423363613906,
+        "auroc": 0.9862246029556894,
+        "balanced_accuracy": 0.9443203668338636,
+        "confusion_matrix": {
+          "false_negative": 275,
+          "false_positive": 403,
+          "true_negative": 12349,
+          "true_positive": 3173
+        },
+        "crossing_recall": 0.9202436194895591,
+        "evaluated_frames": 16200,
+        "f1": 0.9034738041002278,
+        "negative_labels": 12752,
+        "negative_predictions": 12624,
+        "positive_labels": 3448,
+        "positive_predictions": 3576,
+        "precision": 0.8873042505592841,
+        "specificity": 0.9683971141781681,
+        "threshold": 0.8422244787216187
+      }
+    }
+  },
+  "report_scope": "within_platform_relative_optimization_only",
+  "schema_version": 1,
+  "timing_scope": "decoded_rgb_to_decision_excludes_jpeg_decode_and_io"
+}

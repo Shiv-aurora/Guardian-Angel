@@ -1,0 +1,24 @@
+{
+  "backend": "torch-cpu",
+  "checksum": -9555.500030517578,
+  "cpu_threads": 1,
+  "elapsed_ns": 6621874338,
+  "iterations": 1000,
+  "mean_inference_ns": 6621874.338,
+  "runtime": {
+    "artifact_path": "results/crossing/training-final/best.pt",
+    "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "artifact_size_bytes": 6200347,
+    "backend": "torch-cpu",
+    "conversion_ns": 0,
+    "cpu_threads": 1,
+    "device": "cpu",
+    "execution_mode": "eager",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "precision": "fp32",
+    "startup_ns": 17730387
+  },
+  "scope": "fixed_input_synchronous_inference_only",
+  "warmup": 50
+}

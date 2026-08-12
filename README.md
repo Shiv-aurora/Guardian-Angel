@@ -88,8 +88,34 @@ and were not revived on AWS.
 
 See the [cross-platform review](reports/ARM_CROSS_PLATFORM_VALIDATION.md),
 [machine-readable evidence summary](reports/arm_cross_platform_validation.json), and
-[sanitized AWS run/teardown record](reports/AWS_GRAVITON_RUN.md). The full raw evidence remains
-local and Git-ignored; the tracked report binds each source evidence file by SHA-256.
+[sanitized AWS run/teardown record](reports/AWS_GRAVITON_RUN.md). Complete public-safe raw timing
+and prediction streams for both platforms are preserved losslessly under [evidence/](evidence/),
+while the source imagery, checkpoint, and runtime binary remain local and are represented by their
+frozen SHA-256 identities.
+
+## Verify the evidence yourself
+
+The `competition-benchmark-final` tag remains the immutable benchmark state. The later
+`competition-evidence-final` tag adds only attestation tooling and public-safe evidence:
+
+```bash
+git checkout competition-evidence-final
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+deadlineai evidence verify --quick
+```
+
+Quick mode verifies every public artifact hash and independently recomputes the headline timing,
+throughput, deadlines, quality, decision-agreement, and INT8-rejection results from the compressed
+raw JSONL. Full mode (`deadlineai evidence verify`) additionally rehashes the locally available
+3.76 GB dataset, checkpoint, `.pte` artifact, and benchmark tag. Neither mode requires AWS access.
+
+- [Judge evidence README](evidence/README.md)
+- [Technical attestation](evidence/TECHNICAL_ATTESTATION.md)
+- [Machine-readable evidence manifest](evidence/manifest.json)
+- [Cross-platform report](evidence/reports/ARM_CROSS_PLATFORM_VALIDATION.md)
+- [Offline static evidence page](evidence/site/index.html)
 
 ## Historical AEB prototype
 

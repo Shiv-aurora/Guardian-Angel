@@ -1,0 +1,160 @@
+{
+  "alert_threshold": 0.8422244787216187,
+  "checkpoint": "results/crossing/training-final/best.pt",
+  "checkpoint_metadata": {
+    "alert_threshold": 0.8422244787216187,
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "model": {
+      "architecture": "mobilenet_v3_small",
+      "initialization_seed": 0,
+      "input_height": 128,
+      "input_width": 320,
+      "output_logits": 1,
+      "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+    },
+    "preprocessing": {
+      "height": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "pad_rgb": [
+        124,
+        116,
+        104
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "width": 320
+    },
+    "schema_version": 1,
+    "selected_epoch": 2,
+    "split_fingerprint_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "threshold_selection": "validation-only: maximize crossing recall subject to specificity floor; checkpoint ranked by AUPRC then crossing recall",
+    "training_seed": 20260810
+  },
+  "checkpoint_size_bytes": 6200347,
+  "dataset_fingerprint": {
+    "algorithm": "sha256",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "digest": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "frame_bytes": 3762341366,
+    "frame_count": 163614,
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "sequence_count": 198,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  },
+  "dataset_identifier": "crossing-v1@1.0.0",
+  "deadline_ms": 20.0,
+  "effective_config_sha256": "086d0677aa85f3c64d7298c5b5d2ccc090bc5227699781f9589006da29411a39",
+  "evaluation_split": "validation",
+  "experiment": "executorch_xnnpack_int8_t2",
+  "frozen_test_evaluation_receipt": null,
+  "identities": {
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "runtime_artifact_sha256": "115bbe29441f85d745f6a156b0a33ec259ef07f5381927781d07cc755927fdd7",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  },
+  "manifest": "data/crossing-v1/manifest.json",
+  "model": {
+    "architecture": "mobilenet_v3_small",
+    "initialization_seed": 0,
+    "input_height": 128,
+    "input_width": 320,
+    "output_logits": 1,
+    "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "opencv_threading_control": "cv2.setNumThreads(0)",
+  "opencv_threads": 1,
+  "optimization_stage": 1,
+  "output": "results/crossing/validation-final/executorch_xnnpack_int8_t2",
+  "pinned_protocol_identity": {
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "split_ratios": {
+      "test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "split_seed": 20260810,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "split_strategy": "sequence_stratified_by_category_and_has_positive_v1"
+  },
+  "preprocessing": {
+    "height": 128,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "pad_rgb": [
+      124,
+      116,
+      104
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "width": 320
+  },
+  "report_deadlines_ms": [
+    5.0,
+    10.0,
+    20.0,
+    30.0,
+    50.0,
+    100.0
+  ],
+  "runs": 3,
+  "runtime": {
+    "artifact_conversion_ns": 32296258541,
+    "artifact_path": "results/crossing/artifacts/executorch-int8/model.int8.pte",
+    "artifact_sha256": "115bbe29441f85d745f6a156b0a33ec259ef07f5381927781d07cc755927fdd7",
+    "artifact_size_bytes": 1721732,
+    "backend": "executorch-xnnpack-int8-cpu",
+    "calibration_source_sha256": "0e11222b01cadc47a710391445dc26f5983bd6044182d2bc01a103164327b2ff",
+    "calibration_tensor_sha256": "c899d6a01c4b1ea7b89e0fb9ac8277b66633f4d74ea68d83c6a6bdaeb9905d3b",
+    "conversion_ns": 0,
+    "cpu_threads": 2,
+    "device": "cpu",
+    "execution_mode": "executorch-xnnpack-static-int8",
+    "executorch_version": "1.3.1",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "precision": "int8",
+    "quantization_config_sha256": "1a17854c7017da517fffbc28c0294cec074cf67f5d8db5b59092768dd5ac7dcb",
+    "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+    "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+    "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+    "sidecar_path": "results/crossing/artifacts/executorch-int8/model.int8.pte.int8.json",
+    "sidecar_sha256": "f5b12a18d0e0a533a52fbc785e2394778e48bd28c55b9cb3a9737b0beac2d7cf",
+    "startup_ns": 1363838958,
+    "xnnpack_backend_registered": true,
+    "xnnpack_delegate_call_count": 1
+  },
+  "schema_version": 1,
+  "seed": 0,
+  "split": "splits/crossing-v1.json",
+  "timing": {
+    "clock": "time.perf_counter_ns",
+    "decoded_rgb_to_decision_scope": "decoded RGB through deterministic threshold decision",
+    "jpeg_decode_in_decoded_rgb_to_decision_timing": false,
+    "runtime_initialization_timed": false,
+    "warmup_timed": false
+  },
+  "warmup": 50
+}

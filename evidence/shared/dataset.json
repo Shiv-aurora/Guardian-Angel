@@ -1,0 +1,10 @@
+{
+  "frame_bytes": 3762341366,
+  "frame_count": 163614,
+  "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+  "identifier": "crossing-v1@1.0.0",
+  "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+  "sequence_count": 198,
+  "sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+  "source_imagery_redistributed": false
+}

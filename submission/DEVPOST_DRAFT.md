@@ -43,6 +43,18 @@ with an already decoded RGB frame and includes shared preprocessing, synchronous
 inference, and the deterministic sigmoid/threshold decision. JPEG I/O/decode, startup, conversion,
 and warmup are excluded. Observed wall throughput is reported separately.
 
+## Verifiable evidence
+
+The repository includes a cryptographically hashed, public-safe evidence package with M1
+Max/arm64 and Graviton4/aarch64 platform proof, all four complete held-out raw timing/prediction
+streams, Linux `perf` counters, sanitized AWS lifecycle provenance, and the frozen
+dataset/split/checkpoint/runtime identities. `deadlineai evidence verify --quick` independently
+recomputes the headline percentiles, throughput, deadline counts, frame/event quality, exact
+within-platform decision agreement, the disclosed 87 cross-hardware eager differences, and the
+rejection of faster INT8 candidates. It works offline after EC2 teardown. Start at
+[`evidence/README.md`](../evidence/README.md) or the
+[offline evidence page](../evidence/site/index.html).
+
 ## Quality was a hard constraint
 
 The optimized runtime did not buy speed by changing decisions. On each Arm platform, every
@@ -185,6 +197,10 @@ study.
 
 ## Evidence links
 
+- [`evidence/README.md`](../evidence/README.md)
+- [`evidence/TECHNICAL_ATTESTATION.md`](../evidence/TECHNICAL_ATTESTATION.md)
+- [`evidence/manifest.json`](../evidence/manifest.json)
+- [`evidence/site/index.html`](../evidence/site/index.html)
 - [`README.md`](../README.md)
 - [`reports/ARM_CROSS_PLATFORM_VALIDATION.md`](../reports/ARM_CROSS_PLATFORM_VALIDATION.md)
 - [`reports/arm_cross_platform_validation.json`](../reports/arm_cross_platform_validation.json)

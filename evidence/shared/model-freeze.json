@@ -1,0 +1,159 @@
+{
+  "checkpoint": {
+    "artifact_binding_sha256": "85a094e4d38819f1d2e1a440df1117d0687dc8e84b118545ad8b417ec41a70a8",
+    "local_path": "results/crossing/training-final/best.pt",
+    "metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "redistributed_by_this_repository": false,
+    "sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "size_bytes": 6200347
+  },
+  "dataset": {
+    "fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "identifier": "crossing-v1@1.0.0",
+    "selection_split": "validation",
+    "split_seed": 20260810,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "test_used_for_selection": false
+  },
+  "decision": {
+    "alert_threshold": 0.8422244787216187,
+    "constraint_satisfied": true,
+    "threshold_candidate_count": 23387,
+    "threshold_source": "validation_only"
+  },
+  "held_out_test_protocol": {
+    "device": "cpu",
+    "precision": "fp32",
+    "primary_evaluation_allowed": 1,
+    "receipt_registry": "splits/.deadlineai-evaluation-receipts",
+    "runtime_or_model_selection_from_test": false,
+    "status": "not_yet_scored_at_freeze",
+    "threshold_source": "this_frozen_checkpoint"
+  },
+  "implementation_commit": "3c563ee78b574cdbdafed142c075e9bd670954be",
+  "model": {
+    "architecture": "mobilenet_v3_small",
+    "input_height": 128,
+    "input_width": 320,
+    "output_logits": 1,
+    "parameters": 1518881,
+    "precision": "fp32",
+    "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "preprocessing": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "mode": "letterbox_imagenet_fp32",
+    "pad_rgb": [
+      124,
+      116,
+      104
+    ],
+    "resized_height": 120,
+    "resized_width": 320,
+    "source_observed_height": 150,
+    "source_observed_width": 400,
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "schema_version": 1,
+  "source_evidence": {
+    "best_validation_predictions_sha256": "f4152de68acd707ae6cf3abbf854f9ba95de7b108d8b74d53d95d64e18a8d36a",
+    "history_sha256": "1ed2b107924629acfcbd1ce3b1f7d264e04550d7fa8b55c33b4a93d1ab2cc5f0",
+    "training_config_sha256": "5e913dfa5f8e6b9d3ff9d1bd502ccde5e23bb13a30af18c3c0e06fd4026c8721",
+    "training_environment_sha256": "0128f0bf0c559b3c9f3ad9f09a6adaec8ac5726de0a43e7ce8e7c55f75eef86c",
+    "training_summary_sha256": "2d176fa75c367c50b64074cc5cc546ac07c4bab917467509a856ed9a034a3db7"
+  },
+  "states": [
+    "CLEAR",
+    "CROSSING_ALERT"
+  ],
+  "status": "frozen_before_held_out_test_model_scoring",
+  "task": "present_frame_binary_pedestrian_crossing_classification",
+  "training": {
+    "batch_size": 128,
+    "checkpoint_selection": "validation_auprc_then_crossing_recall",
+    "device": "mps",
+    "early_stopping_patience": 3,
+    "effective_train_frames": 19155,
+    "elapsed_seconds": 535.4291837909986,
+    "epochs_completed": 5,
+    "epochs_requested": 8,
+    "horizontal_flip_probability": 0.5,
+    "inference_device_claim": null,
+    "learning_rate": 0.0003,
+    "minimum_validation_specificity": 0.95,
+    "num_workers": 4,
+    "seed": 20260810,
+    "selected_epoch": 2,
+    "source_train_frames": 114879,
+    "stopped_early": true,
+    "threshold_selection": "maximize_validation_crossing_recall_subject_to_specificity_at_least_0.95",
+    "train_frame_stride": 6,
+    "validation_frames": 23976,
+    "weight_decay": 0.0001
+  },
+  "validation_majority_baseline": {
+    "accuracy": 0.8209876543209876,
+    "auprc": 0.17901234567901234,
+    "auroc": 0.5,
+    "balanced_accuracy": 0.5,
+    "crossing_recall": 0.0,
+    "events_detected": 0,
+    "f1": 0.0,
+    "policy": "always_CLEAR"
+  },
+  "validation_quality": {
+    "accuracy": 0.9098682015348682,
+    "auprc": 0.8593146578588912,
+    "auroc": 0.9438208029835047,
+    "balanced_accuracy": 0.8378895164285365,
+    "by_source_category": {
+      "adverse_weather": {
+        "crossing_recall": 0.5160829163688349,
+        "events_detected": 6,
+        "events_total": 6,
+        "f1": 0.5001731901627987,
+        "frames": 8676,
+        "precision": 0.4852150537634409
+      },
+      "standard": {
+        "crossing_recall": 0.8271690286899412,
+        "events_detected": 13,
+        "events_total": 13,
+        "f1": 0.8695494186046512,
+        "frames": 15300,
+        "precision": 0.9165070854078897
+      }
+    },
+    "confusion_matrix": {
+      "false_negative": 1177,
+      "false_positive": 984,
+      "true_negative": 18700,
+      "true_positive": 3115
+    },
+    "crossing_recall": 0.7257688723205965,
+    "evaluated_frames": 23976,
+    "events": {
+      "detected": 19,
+      "detection_delay_frames_mean": 16.263157894736842,
+      "detection_delay_frames_p50": 9.0,
+      "detection_delay_frames_p95": 53.900000000000055,
+      "false_alert_segments": 201,
+      "recall": 1.0,
+      "total": 19
+    },
+    "f1": 0.7424621618400667,
+    "precision": 0.7599414491339351,
+    "specificity": 0.9500101605364764
+  }
+}

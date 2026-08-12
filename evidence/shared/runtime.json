@@ -1,0 +1,8 @@
+{
+  "artifact_redistributed": false,
+  "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+  "artifact_size_bytes": 6108036,
+  "backend": "ExecuTorch/XNNPACK CPU",
+  "precision": "fp32",
+  "xnnpack_delegate_call_count": 1
+}

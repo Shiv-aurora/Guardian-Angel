@@ -1,0 +1,327 @@
+{
+  "deadline": {
+    "crossing_frame_violation_rate": 0.0,
+    "crossing_frame_violations": 0,
+    "crossing_frames": 15744,
+    "deadline_ms": 20.0,
+    "thresholds": [
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 5.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 10.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 20.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 30.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 50.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 100.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      }
+    ],
+    "timing_scope": "decoded_rgb_to_decision",
+    "violation_percentage": 0.0,
+    "violation_rate": 0.0,
+    "violations": 0
+  },
+  "measurement_notes": {
+    "decode_scope": "JPEG read, decode, and BGR-to-RGB conversion; informational and excluded from decoded-RGB-to-decision latency",
+    "decoded_rgb_to_decision_scope": "shared preprocessing, synchronous raw-logit inference, and deterministic sigmoid plus checkpoint-threshold decision",
+    "observed_wall_scope": "repeated frame loop including JPEG decode and orchestration",
+    "opencv_threading": "cv2.setNumThreads(0) disables OpenCV internal threading; effective count is recorded in config and environment evidence",
+    "percentile_method": "linear interpolation between adjacent ordered observations",
+    "quality_scope": "run_index 0 only; repeated runs do not multiply quality samples",
+    "rss_scope": "absolute process RSS sampled after each measured decision",
+    "throughput_scope": "sum of decoded-RGB-to-decision frame timings"
+  },
+  "memory": {
+    "peak_process_rss_bytes": 587059200,
+    "peak_rss_delta_from_post_warmup_bytes": 18112512,
+    "post_warmup_rss_bytes": 568946688
+  },
+  "performance": {
+    "decision_latency": {
+      "count": 74277,
+      "max_ms": 0.0461,
+      "mean_ms": 0.007044950576894597,
+      "min_ms": 0.004489,
+      "p50_ms": 0.006996,
+      "p95_ms": 0.007877,
+      "p99_ms": 0.008338240000000005
+    },
+    "decode_latency_informational": {
+      "count": 74277,
+      "max_ms": 0.702256,
+      "mean_ms": 0.433692904788831,
+      "min_ms": 0.281265,
+      "p50_ms": 0.444054,
+      "p95_ms": 0.4930219999999999,
+      "p99_ms": 0.54220148
+    },
+    "decoded_rgb_to_decision_latency": {
+      "count": 74277,
+      "max_ms": 4.882541,
+      "mean_ms": 2.0876297214884825,
+      "min_ms": 1.925409,
+      "p50_ms": 2.085643,
+      "p95_ms": 2.149505,
+      "p99_ms": 2.1880540400000004
+    },
+    "inference_latency": {
+      "count": 74277,
+      "max_ms": 4.072003,
+      "mean_ms": 1.2724836975375957,
+      "min_ms": 1.150175,
+      "p50_ms": 1.270414,
+      "p95_ms": 1.3191508,
+      "p99_ms": 1.3513769600000005
+    },
+    "observed_wall_elapsed_s": 199.442759869,
+    "observed_wall_throughput_fps": 372.42264421524936,
+    "pipeline_elapsed_s": 155.062872823,
+    "preprocessing_latency": {
+      "count": 74277,
+      "max_ms": 1.15595,
+      "mean_ms": 0.808101073373992,
+      "min_ms": 0.755828,
+      "p50_ms": 0.805102,
+      "p95_ms": 0.8426971999999999,
+      "p99_ms": 0.8627171600000001
+    },
+    "throughput_fps": 479.0121493801108
+  },
+  "quality": {
+    "by_source_category": {
+      "adverse_weather": {
+        "events": {
+          "detected_events": 5,
+          "detection_delay_frames": {
+            "mean": 25.8,
+            "p50": 6.0,
+            "p95": 62.4
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 860.0,
+            "p50": 200.0,
+            "p95": 2080.0,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 6,
+          "event_recall": 0.8333333333333334,
+          "false_alert_segments": 18
+        },
+        "frame": {
+          "accuracy": 0.8533707208786073,
+          "auprc": 0.7035234019576381,
+          "auroc": 0.8353418487284444,
+          "balanced_accuracy": 0.6605599940819648,
+          "confusion_matrix": {
+            "false_negative": 1210,
+            "false_positive": 45,
+            "true_negative": 6714,
+            "true_positive": 590
+          },
+          "crossing_recall": 0.3277777777777778,
+          "evaluated_frames": 8559,
+          "f1": 0.48459958932238195,
+          "negative_labels": 6759,
+          "negative_predictions": 7924,
+          "positive_labels": 1800,
+          "positive_predictions": 635,
+          "precision": 0.9291338582677166,
+          "specificity": 0.9933422103861518,
+          "threshold": 0.8422244787216187
+        }
+      },
+      "standard": {
+        "events": {
+          "detected_events": 14,
+          "detection_delay_frames": {
+            "mean": 4.0,
+            "p50": 0.0,
+            "p95": 15.049999999999999
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 133.33333333333331,
+            "p50": 0.0,
+            "p95": 501.66666666666663,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 14,
+          "event_recall": 1.0,
+          "false_alert_segments": 52
+        },
+        "frame": {
+          "accuracy": 0.9581481481481482,
+          "auprc": 0.9638416106615415,
+          "auroc": 0.9862243982655375,
+          "balanced_accuracy": 0.9443203668338636,
+          "confusion_matrix": {
+            "false_negative": 275,
+            "false_positive": 403,
+            "true_negative": 12349,
+            "true_positive": 3173
+          },
+          "crossing_recall": 0.9202436194895591,
+          "evaluated_frames": 16200,
+          "f1": 0.9034738041002278,
+          "negative_labels": 12752,
+          "negative_predictions": 12624,
+          "positive_labels": 3448,
+          "positive_predictions": 3576,
+          "precision": 0.8873042505592841,
+          "specificity": 0.9683971141781681,
+          "threshold": 0.8422244787216187
+        }
+      }
+    },
+    "events": {
+      "detected_events": 19,
+      "detection_delay_frames": {
+        "mean": 9.736842105263158,
+        "p50": 0.0,
+        "p95": 60.300000000000004
+      },
+      "detection_delay_ms_nominal": {
+        "mean": 324.56140350877195,
+        "p50": 0.0,
+        "p95": 2010.0000000000002,
+        "timing_source": "nominal_fps_from_dataset_descriptor"
+      },
+      "distinct_events": 20,
+      "event_recall": 0.95,
+      "false_alert_segments": 70
+    },
+    "frame": {
+      "accuracy": 0.9219273799426471,
+      "auprc": 0.8762216177278378,
+      "auroc": 0.9308713322753519,
+      "balanced_accuracy": 0.8470368272947343,
+      "confusion_matrix": {
+        "false_negative": 1485,
+        "false_positive": 448,
+        "true_negative": 19063,
+        "true_positive": 3763
+      },
+      "crossing_recall": 0.7170350609756098,
+      "evaluated_frames": 24759,
+      "f1": 0.7956443598689079,
+      "negative_labels": 19511,
+      "negative_predictions": 20548,
+      "positive_labels": 5248,
+      "positive_predictions": 4211,
+      "precision": 0.8936119686535264,
+      "specificity": 0.9770385936138588,
+      "threshold": 0.8422244787216187
+    },
+    "majority_baseline": {
+      "accuracy": 0.7880366735328568,
+      "auprc": 0.21196332646714325,
+      "auroc": 0.5,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": {
+        "false_negative": 5248,
+        "false_positive": 0,
+        "true_negative": 19511,
+        "true_positive": 0
+      },
+      "crossing_recall": 0.0,
+      "evaluated_frames": 24759,
+      "f1": 0.0,
+      "negative_labels": 19511,
+      "negative_predictions": 24759,
+      "positive_labels": 5248,
+      "positive_predictions": 0,
+      "precision": null,
+      "specificity": 1.0,
+      "threshold": 0.5
+    }
+  },
+  "run": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "effective_config_sha256": "984d9170f90d810b4019439b33e525ad97f8687af7b5065fb19878a7b7da7007",
+    "evaluated_frames_per_run": 24759,
+    "evaluated_frames_total": 74277,
+    "evaluation_split": "test",
+    "experiment": "graviton_executorch_xnnpack_fp32_t4",
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "frozen_test_evaluation_receipt_identity_sha256": "525ae7f6d2a1cee017b2b028f55e0c7c07fe076a177c056a945bfca09c77f4e0",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "optimization_stage": 3,
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "quality_scored_run_index": 0,
+    "runs": 3,
+    "runtime_artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "warmup": 50
+  },
+  "runtime": {
+    "artifact_path": "results/crossing/artifacts/executorch-fp32/model.pte",
+    "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "artifact_size_bytes": 6108036,
+    "backend": "executorch-xnnpack-cpu",
+    "conversion_ns": 0,
+    "cpu_threads": 4,
+    "delegation_manifest_path": "results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+    "device": "cpu",
+    "execution_mode": "executorch-xnnpack",
+    "executorch_version": "1.3.1",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "precision": "fp32",
+    "runtime_thread_count_api": "executorch.extension.pybindings.portable_lib._unsafe_reset_threadpool",
+    "runtime_thread_count_api_status": "experimental_private_deprecated_cpp_api",
+    "runtime_thread_count_source": "executorch_preload_reset_getter_verified",
+    "startup_ns": 1322357735,
+    "xnnpack_backend_registered": true,
+    "xnnpack_delegate_call_count": 1
+  },
+  "schema_version": 1
+}

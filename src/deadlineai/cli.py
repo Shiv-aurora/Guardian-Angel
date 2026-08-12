@@ -13,6 +13,11 @@ from pathlib import Path
 
 from deadlineai import __version__
 from deadlineai.benchmark import BenchmarkConfig, run_benchmark
+from deadlineai.competition_evidence import (
+    EvidenceVerificationError,
+    render_verification,
+    verify_evidence_package,
+)
 from deadlineai.configuration import load_benchmark_config
 from deadlineai.crossing.artifacts import (
     CrossingINT8ArtifactBuildConfig,
@@ -574,6 +579,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser("environment", help="print machine-readable environment metadata")
+    evidence = subparsers.add_parser(
+        "evidence", help="verify the frozen public competition evidence package"
+    )
+    evidence_commands = evidence.add_subparsers(dest="evidence_command", required=True)
+    evidence_verify = evidence_commands.add_parser(
+        "verify", help="recompute hashes, metrics, quality, and Arm platform claims"
+    )
+    evidence_verify.add_argument("--evidence-root", type=Path, default=Path("evidence"))
+    evidence_verify.add_argument(
+        "--quick",
+        action="store_true",
+        help="verify the self-contained public package without local dataset/model files",
+    )
     report = subparsers.add_parser(
         "report-m1", help="regenerate the M1 Max optimization report from preserved evidence"
     )
@@ -1151,6 +1169,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "environment":
             print(json.dumps(collect_environment(), indent=2, sort_keys=True))
             return 0
+        if args.command == "evidence":
+            if args.evidence_command != "verify":
+                raise ValueError(f"unknown evidence command: {args.evidence_command}")
+            result = verify_evidence_package(args.evidence_root, quick=args.quick)
+            print(render_verification(result))
+            return 0
         if args.command == "report-m1":
             report = generate_m1_report(
                 results_root=args.results_root,
@@ -1192,7 +1216,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             )
             return 0
-    except (DatasetError, FileExistsError, RuntimeError, ValueError) as exc:
+    except (
+        DatasetError,
+        EvidenceVerificationError,
+        FileExistsError,
+        RuntimeError,
+        ValueError,
+    ) as exc:
         print(f"deadlineai: error: {exc}", file=sys.stderr)
         return 2
     parser.error(f"unknown command: {args.command}")

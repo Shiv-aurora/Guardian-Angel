@@ -1,0 +1,109 @@
+{
+  "cost": {
+    "billing_data_was_lagged_at_teardown": true,
+    "budget_actual_usd_at_teardown": 0.0,
+    "budget_forecast_usd_at_teardown": 0.089,
+    "estimate_excludes_tax_and_any_free_tier_or_account_credits": true,
+    "estimated_compute_plus_ebs_usd": 0.268392,
+    "estimated_compute_usd": 0.261214,
+    "estimated_prorated_gp3_usd": 0.007178,
+    "recorded_on_demand_compute_usd_per_hour": 0.15952
+  },
+  "ephemeral_resources": {
+    "created": [
+      "one EC2 benchmark instance",
+      "one encrypted gp3 root volume",
+      "one zero-ingress security group",
+      "one temporary encrypted and public-blocked S3 bucket",
+      "one EC2 SSM instance role and instance profile",
+      "one EventBridge Scheduler group, one-time schedule, and exact-instance role",
+      "one automatic Budget Action, exact-instance stop role, and SNS topic"
+    ],
+    "deleted": true,
+    "post_teardown_counts": {
+      "active_instances": 0,
+      "active_volumes": 0,
+      "buckets": 0,
+      "iam_roles": 0,
+      "instance_profiles": 0,
+      "schedule_groups": 0,
+      "schedules": 0,
+      "security_groups": 0,
+      "sns_topics": 0,
+      "temporary_budget_actions": 0
+    }
+  },
+  "evidence": {
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "collected_archive_sha256": "31b14156f2815a430b57960e5f6261ac40ec2c5f50ec0575101abf0cc9fc75c1",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "local_manifest_verified": true,
+    "pte_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "remote_evidence_file_count": 58,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  },
+  "hardware": {
+    "ami": "official Amazon Linux 2023 arm64",
+    "architecture": "arm64",
+    "availability_zone": "us-east-1a",
+    "core_count": 4,
+    "graviton_generation": "Graviton4",
+    "instance_type": "c8g.xlarge",
+    "memory_mib": 8192,
+    "root_ebs": {
+      "delete_on_termination": true,
+      "encrypted": true,
+      "size_gib": 40,
+      "type": "gp3"
+    },
+    "sustained_clock_ghz_from_instance_type_api": 2.8,
+    "threads_per_core": 1,
+    "vcpu_count": 4
+  },
+  "privacy": {
+    "aws_account_id_omitted": true,
+    "credentials_recorded": false,
+    "resource_ids_omitted": true
+  },
+  "region": "us-east-1",
+  "safety": {
+    "automatic_budget_action": {
+      "action": "STOP_EC2_INSTANCES",
+      "deleted_after_normal_teardown": true,
+      "exact_instance_target": true,
+      "execution_type": "AUTOMATIC",
+      "threshold_percent": 100,
+      "threshold_type": "ACTUAL"
+    },
+    "eventbridge_scheduler": {
+      "action_after_completion": "DELETE",
+      "exact_instance_target": true,
+      "flexible_window": false,
+      "one_time": true,
+      "verified_enabled_before_setup_and_benchmark": true
+    },
+    "manual_budget": {
+      "limit_usd": 25.0,
+      "name": "Armhackathon",
+      "preserved": true
+    },
+    "one_instance_maximum": true,
+    "session_manager_only": true,
+    "zero_ingress_security_group": true
+  },
+  "schema_version": 1,
+  "scope": "sanitized_deadlineai_aws_validation_run",
+  "tags": {
+    "ManagedBy": "Codex",
+    "Project": "DeadlineAI",
+    "Purpose": "ArmAIChallenge"
+  },
+  "timing": {
+    "elapsed_hours": 1.6375,
+    "elapsed_seconds": 5895,
+    "launched_at_utc": "2026-08-11T23:09:17Z",
+    "scheduled_termination_at_utc": "2026-08-12T11:09:18Z",
+    "scheduled_termination_offset_hours": 12,
+    "terminated_at_utc": "2026-08-12T00:47:32Z"
+  }
+}

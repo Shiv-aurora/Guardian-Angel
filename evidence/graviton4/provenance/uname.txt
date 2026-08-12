@@ -1,0 +1,1 @@
+Linux ip-172-31-12-27.ec2.internal 6.1.177-224.371.amzn2023.aarch64 #1 SMP Mon Jul 27 20:29:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux

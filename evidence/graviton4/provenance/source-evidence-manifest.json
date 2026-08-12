@@ -1,0 +1,298 @@
+{
+  "algorithm": "sha256",
+  "combined_sha256": "a3e0bb84b691466759f90df9d24ee4a69a2c0313722c29695433092f446f7ecf",
+  "file_count": 58,
+  "files": [
+    {
+      "path": "profile/eager_t1_perf_exit_code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "profile/eager_t1_perf_stat.csv",
+      "sha256": "e2b758c0443a2545ad09c1d37610d3371380eee14970af7141b4fa30410c7896",
+      "size_bytes": 484
+    },
+    {
+      "path": "profile/eager_t1_perf_stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "profile/eager_t1_workload.json",
+      "sha256": "905d1f9c0ae17d4f0d451d9152f57aee78c46bc42cf23ed8f79bb0767b6a9db9",
+      "size_bytes": 719
+    },
+    {
+      "path": "profile/executorch_t1_perf_exit_code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "profile/executorch_t1_perf_stat.csv",
+      "sha256": "2ed0bb410a9d5359831a1ad27c7f3509aa1a2683b2901b01d8ac0a958c898299",
+      "size_bytes": 480
+    },
+    {
+      "path": "profile/executorch_t1_perf_stderr.txt",
+      "sha256": "753eac63b325030b7e44e8cc566088dbb7e46128d801aeee32382748ee01b129",
+      "size_bytes": 583
+    },
+    {
+      "path": "profile/executorch_t1_workload.json",
+      "sha256": "171acad4be8eaadb5c1a99c34cbc3a5d5db30b9f861c4854526006f7bd8221af",
+      "size_bytes": 1277
+    },
+    {
+      "path": "profile/executorch_t2_perf_exit_code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "profile/executorch_t2_perf_stat.csv",
+      "sha256": "e79e5874701cd07f4c10e2fd0983cad8e926308133ea4499196b74bc5551ce33",
+      "size_bytes": 480
+    },
+    {
+      "path": "profile/executorch_t2_perf_stderr.txt",
+      "sha256": "62056295c86ddc44b65eb797bf72d6da32510a869d21c7a42b2cb2552cea3911",
+      "size_bytes": 583
+    },
+    {
+      "path": "profile/executorch_t2_workload.json",
+      "sha256": "a688c809d35b5ada6e340944215efc8ab03a9d09e32f8813eb549b41cae64c68",
+      "size_bytes": 1278
+    },
+    {
+      "path": "profile/executorch_t4_perf_exit_code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "profile/executorch_t4_perf_stat.csv",
+      "sha256": "fd5848383be335ba067dc94a23a6d7eb49b60bc4e908db393e2b5718dbb97b90",
+      "size_bytes": 480
+    },
+    {
+      "path": "profile/executorch_t4_perf_stderr.txt",
+      "sha256": "171bd4553972b630dddff2f9ab17a014655d663d740516fa869777c5196e40fc",
+      "size_bytes": 583
+    },
+    {
+      "path": "profile/executorch_t4_workload.json",
+      "sha256": "59c660d46edb946442df22e1b4ddf28bd455b44f93dc959430a5fe2300b10928",
+      "size_bytes": 1278
+    },
+    {
+      "path": "run/completed_at_utc.txt",
+      "sha256": "a898bec17782a2437c1c8d8e08f08364dbcd69baa1d04d826d5a7148426735a6",
+      "size_bytes": 21
+    },
+    {
+      "path": "run/git_commit.txt",
+      "sha256": "9ca12d9f84a786a268145b02cdd9063989941141848cb99ac33829858683af30",
+      "size_bytes": 41
+    },
+    {
+      "path": "run/lscpu.json",
+      "sha256": "9573625731ea9dc43edcdc85004178ecd8e63da15e9da9c37c4f631e603e50a3",
+      "size_bytes": 3267
+    },
+    {
+      "path": "run/os-release.txt",
+      "sha256": "3825a192f9940b0211e0819c0456b7ffcae0e51a7c70397f268df9b77dc7a911",
+      "size_bytes": 531
+    },
+    {
+      "path": "run/started_at_utc.txt",
+      "sha256": "78f8525d104d3b6f4e0460f37dd5558778d4df43385df74445f626f96853d780",
+      "size_bytes": 21
+    },
+    {
+      "path": "run/uname.txt",
+      "sha256": "3c00d7d35a237622aa2c0075c5afc7a5c37296b7b017377ea7623601c75d66d7",
+      "size_bytes": 138
+    },
+    {
+      "path": "setup/artifact_sha256.txt",
+      "sha256": "124e777adc1f614f6e685ffe65ca6d882f75efe20e5c22fb2ac1fd7f8d24cddb",
+      "size_bytes": 492
+    },
+    {
+      "path": "setup/disk.txt",
+      "sha256": "8b24e9e064c2788de381fd727525e0efab213ff07b6aed17aeea62f413b5413f",
+      "size_bytes": 382
+    },
+    {
+      "path": "setup/executorch_environment.json",
+      "sha256": "dac9873106e37e3ff5383ae6da29536088d4a69d62219538d962a1c9c84b35a2",
+      "size_bytes": 218
+    },
+    {
+      "path": "setup/fingerprint.json",
+      "sha256": "8962d2a46f14bc8245a75f13673d6de876c45206e54bdfba77871229e4ce8ea1",
+      "size_bytes": 521
+    },
+    {
+      "path": "setup/git_commit.txt",
+      "sha256": "f9a95b9ab2914cf450f98622ec6a64a7254c2e6cb0681bcbba13d9a74f3589a4",
+      "size_bytes": 41
+    },
+    {
+      "path": "setup/git_status.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "setup/lscpu.json",
+      "sha256": "9573625731ea9dc43edcdc85004178ecd8e63da15e9da9c37c4f631e603e50a3",
+      "size_bytes": 3267
+    },
+    {
+      "path": "setup/main_environment.json",
+      "sha256": "1e8dc407f06e7b105757cf422f5abf535e48c6e858c80a67a80b20b7808b3c07",
+      "size_bytes": 193
+    },
+    {
+      "path": "setup/os-release.txt",
+      "sha256": "3825a192f9940b0211e0819c0456b7ffcae0e51a7c70397f268df9b77dc7a911",
+      "size_bytes": 531
+    },
+    {
+      "path": "setup/prepare.json",
+      "sha256": "0363b5028d6fc431f92ac718551d193e23d0693a29d1573f73850c93ce4bfb40",
+      "size_bytes": 765
+    },
+    {
+      "path": "setup/uname.txt",
+      "sha256": "3c00d7d35a237622aa2c0075c5afc7a5c37296b7b017377ea7623601c75d66d7",
+      "size_bytes": 138
+    },
+    {
+      "path": "setup/validate.json",
+      "sha256": "b3d8a9364603b0043278412f2a7359cf4f555eca7583933cef3b96cbae92a20e",
+      "size_bytes": 135
+    },
+    {
+      "path": "test/eager_fp32_t1/config.json",
+      "sha256": "fd3c405cc63f7b810b886c1e715c761d812c5e5db921e2431032c6b28d3da304",
+      "size_bytes": 5607
+    },
+    {
+      "path": "test/eager_fp32_t1/environment.json",
+      "sha256": "3a04f56bf9f04584553069d8cc369ed8e3e94347f6502802c7b78350e45d6557",
+      "size_bytes": 3119
+    },
+    {
+      "path": "test/eager_fp32_t1/events.jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639
+    },
+    {
+      "path": "test/eager_fp32_t1/raw_frames.jsonl",
+      "sha256": "f0191e21fa225d62b118cb9be0e5e005367d6d74efaef06f0fb27b4c0d90f609",
+      "size_bytes": 41733394
+    },
+    {
+      "path": "test/eager_fp32_t1/summary.csv",
+      "sha256": "7f2f85847518412df714870066b1d4e7be079e8eb0a9e136f4bf09c56d787806",
+      "size_bytes": 13411
+    },
+    {
+      "path": "test/eager_fp32_t1/summary.json",
+      "sha256": "ddb267f6e3c2f9cd1c90b40723e1246c9b09eacd0dc540fcc71266a2ccea460a",
+      "size_bytes": 10878
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/config.json",
+      "sha256": "7970451e3ad4d37e2fe4b8214340c40188b554bedcade52600d5a718db7cffd0",
+      "size_bytes": 6183
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/environment.json",
+      "sha256": "9655bb7dcbd604adf5c863a9ba194391fcc8e01a27f2a592b1f8377ab529b6c9",
+      "size_bytes": 3728
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/events.jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/raw_frames.jsonl",
+      "sha256": "c0c946d3c81957c923489675223e99e04fa65918f759e76cf8a10e91ea15fa9e",
+      "size_bytes": 41740042
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/summary.csv",
+      "sha256": "f6e7bda4a1e81a73827e252f576849527fd75dfed899365d1cee136e5bf348f1",
+      "size_bytes": 13927
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t1/summary.json",
+      "sha256": "264e1acacfb795ebb7dffd256dd0628c352c29fea392a08bde685637c853ecff",
+      "size_bytes": 11397
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/config.json",
+      "sha256": "a2203d65540506d5b72dd01a1f617aa0069ea2830dbb85fbe727253e22a14c5b",
+      "size_bytes": 6183
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/environment.json",
+      "sha256": "4b7ce0633b76f0756625c484c188b87ce313b659938fbca812f36ddf14799e1e",
+      "size_bytes": 3728
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/events.jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/raw_frames.jsonl",
+      "sha256": "3a95a32245fe3edf44b24d0784d11aa69422dc5354ec468bdb1ab8f723ae3e60",
+      "size_bytes": 41744857
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/summary.csv",
+      "sha256": "dd2f6e4adea7f763f97f856b3819dd36ad33c3d3eb1e5b2e6bde4cf4e73aa59c",
+      "size_bytes": 13914
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t2/summary.json",
+      "sha256": "ff35ae47c088cefc15ec4be9c069dfcde62389b7443cc78d120282c0367cc466",
+      "size_bytes": 11384
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/config.json",
+      "sha256": "357ce175566c89af96e62318881bce6c19ac891b2786075ec5987f29c4e6177e",
+      "size_bytes": 6183
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/environment.json",
+      "sha256": "c4c1286c544aafc56a2f37c41b680057a2586f93b2b1bb160be301ca51d5c670",
+      "size_bytes": 3728
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/events.jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/raw_frames.jsonl",
+      "sha256": "54ff6452dd3edabb41dad48edc60b509e15704354b3ffa95787a0c7c901cdfa9",
+      "size_bytes": 41731479
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/summary.csv",
+      "sha256": "e429176161182801b4380801b288d5291cbe0d3867896f86927e75898fd3cbaf",
+      "size_bytes": 13933
+    },
+    {
+      "path": "test/executorch_xnnpack_fp32_t4/summary.json",
+      "sha256": "80b5d2a1bffb00cc1701484aa061bb21c8aa1e6b7a1bfc158fde544c970afa84",
+      "size_bytes": 11403
+    }
+  ],
+  "schema_version": 1
+}

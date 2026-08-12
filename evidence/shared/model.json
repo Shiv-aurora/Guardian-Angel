@@ -1,0 +1,22 @@
+{
+  "architecture": "mobilenet_v3_small",
+  "checkpoint": {
+    "artifact_binding_sha256": "85a094e4d38819f1d2e1a440df1117d0687dc8e84b118545ad8b417ec41a70a8",
+    "local_path": "results/crossing/training-final/best.pt",
+    "metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "redistributed_by_this_repository": false,
+    "sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "size_bytes": 6200347
+  },
+  "precision": "fp32",
+  "redistributed": false,
+  "threshold": {
+    "alert_threshold": 0.8422244787216187,
+    "constraint_satisfied": true,
+    "threshold_candidate_count": 23387,
+    "threshold_source": "validation_only"
+  }
+}

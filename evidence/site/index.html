@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeadlineAI evidence</title><style>
+:root{--bg:#07111f;--panel:#101f33;--text:#ecf5ff;--muted:#9fb4ca;--cyan:#42d6ff;--green:#60e6a8;--red:#ff8d8d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#07111f,#102842);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:48px 24px}h1{font-size:clamp(2.2rem,6vw,4.8rem);margin:.1em 0}h2{color:var(--cyan)}.lede{font-size:1.25rem;color:var(--muted);max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:32px 0}.card{background:rgba(16,31,51,.94);border:1px solid #294967;border-radius:18px;padding:24px;box-shadow:0 14px 35px #0005}
+.arch{color:var(--green);font-family:monospace}.metric{font-size:2rem;font-weight:800}.speed{color:var(--cyan);font-size:1.6rem;font-weight:800}.checks{display:grid;grid-template-columns:1fr auto;gap:9px 20px}.pass{color:var(--green);font-weight:800}.reject{color:var(--red);font-weight:800}
+a{color:#8de5ff}code{background:#06101b;padding:.2em .45em;border-radius:6px}footer{color:var(--muted);margin-top:40px}
+</style></head><body><main>
+<div class="arch">DEADLINEAI · TWO INDEPENDENT ARM64 PLATFORMS</div><h1>Raw evidence, not a trust request.</h1>
+<p class="lede">Every headline number below is independently recomputed from complete per-frame evidence and bound to one dataset, split, checkpoint, threshold, and runtime artifact.</p>
+<section class="grid">
+<article class="card"><h2>Apple M1 Max</h2><div class="arch">arm64 · CPU · 32 GB</div><p class="metric">11.650 → 2.240 ms</p><p class="speed">5.201× p95 speedup</p><p>PyTorch eager → ExecuTorch/XNNPACK · decisions identical</p><a href="../m1-max/eager/raw/raw_frames.jsonl.gz">eager raw</a> · <a href="../m1-max/xnnpack/raw/raw_frames.jsonl.gz">XNNPACK raw</a></article>
+<article class="card"><h2>AWS Graviton4</h2><div class="arch">aarch64 · c8g.xlarge · 4 vCPU</div><p class="metric">8.134 → 2.150 ms</p><p class="speed">3.784× p95 speedup</p><p>PyTorch eager → ExecuTorch/XNNPACK · decisions identical</p><a href="../graviton4/eager/raw/raw_frames.jsonl.gz">eager raw</a> · <a href="../graviton4/xnnpack/raw/raw_frames.jsonl.gz">XNNPACK raw</a></article>
+</section>
+<section class="card"><h2>Frozen identity</h2><div class="checks"><span>Same dataset</span><span class="pass">VERIFIED</span><span>Same sequence split</span><span class="pass">VERIFIED</span><span>Same checkpoint/model state</span><span class="pass">VERIFIED</span><span>Same ExecuTorch artifact</span><span class="pass">VERIFIED</span><span>Within-platform decisions</span><span class="pass">IDENTICAL</span><span>Faster INT8 candidates</span><span class="reject">QUALITY REJECTED</span></div><p><code>deadlineai evidence verify --quick</code> → <strong>RESULT: VERIFIED</strong></p></section>
+<p><a href="../manifest.json">Machine manifest</a> · <a href="../SHA256SUMS">SHA-256 checksums</a> · <a href="../VERIFYING.md">verification steps</a> · <a href="../reports/ARM_CROSS_PLATFORM_VALIDATION.md">full report</a> · <a href="../graviton4/perf/">Linux perf evidence</a></p>
+<footer>Timing: decoded RGB through synchronous decision; JPEG I/O/decode, startup, conversion, and warmup excluded. Simulated data. Not a safety certification. Dataset e06bb17fa809c102…</footer>
+</main></body></html>

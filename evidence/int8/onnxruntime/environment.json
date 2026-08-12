@@ -1,0 +1,96 @@
+{
+  "benchmark_runtime": {
+    "backend": "onnxruntime-cpu",
+    "cpu_threads": 1,
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "device": "cpu",
+    "execution_mode": "onnxruntime-static-qdq",
+    "experiment": "onnxruntime_int8",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "optimization_stage": 1,
+    "precision": "int8",
+    "preprocess_mode": "letterbox-imagenet-fp32",
+    "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "collected_at_utc": "2026-08-11T05:51:16.466225+00:00",
+  "crossing_benchmark": {
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "evaluation_split": "validation",
+    "frozen_test_evaluation_receipt_identity_sha256": null,
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "opencv_threading_control": "cv2.setNumThreads(0)",
+    "opencv_threads": 1,
+    "pinned_protocol_identity": {
+      "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+      "dataset_identifier": "crossing-v1@1.0.0",
+      "split_ratios": {
+        "test": 0.15,
+        "train": 0.7,
+        "validation": 0.15
+      },
+      "split_seed": 20260810,
+      "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+      "split_strategy": "sequence_stratified_by_category_and_has_positive_v1"
+    },
+    "runtime": {
+      "artifact_path": "results/crossing/artifacts/ort-int8/model.int8.qdq.onnx",
+      "artifact_sha256": "4b44ad404d74567d53a13200c8852fefd6b94e32ef258e4868c73b6a4c874579",
+      "artifact_size_bytes": 1844576,
+      "backend": "onnxruntime-cpu",
+      "calibration_source_sha256": "9a36ad37101c03bb7a0305b1da7af86f98aaf8413371a7b593f71a8ee4a9771e",
+      "calibration_tensor_sha256": "4673d9834f523f1e4e1c95e98dfacbb97ff6432da1637a5cdb874aab9166fa63",
+      "conversion_ns": 0,
+      "cpu_threads": 1,
+      "device": "cpu",
+      "execution_mode": "onnxruntime-static-qdq",
+      "interop_threads": 1,
+      "model_name": "mobilenet_v3_small",
+      "precision": "int8",
+      "quantization_config_sha256": "9d3a301345883112e036ee4a377e038666325ab52667e98438b0e40b5a7789ae",
+      "quantization_metadata_sha256": "cbbfaefe7822fe61c82a33dff183135f1e8306ad69ac1f88e418bd53ee70c87f",
+      "startup_ns": 51916708
+    },
+    "timing_scope": "decoded_rgb_to_decision"
+  },
+  "dependencies": {
+    "deadlineai": "0.1.0",
+    "numpy": "2.5.1",
+    "onnx": "1.22.0",
+    "onnxruntime": "1.28.0",
+    "opencv_python_headless": "4.14.0.94",
+    "psutil": "7.2.2",
+    "torch": "2.13.0",
+    "torchvision": "0.28.0"
+  },
+  "git": {
+    "commit": "dfa0d35fe41ee0afce608d2ce056c1b61f7f7ffb",
+    "dirty": false
+  },
+  "machine": {
+    "architecture": "arm64",
+    "cpu_description": null,
+    "efficiency_core_count": null,
+    "logical_cpu_count": 10,
+    "performance_core_count": null,
+    "physical_cpu_count": null,
+    "processor": "arm"
+  },
+  "operating_system": {
+    "macos_version": "26.5.2",
+    "release": "25.5.0",
+    "system": "Darwin",
+    "version": "Darwin Kernel Version 25.5.0: Tue Jun  9 22:18:58 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T6000"
+  },
+  "power_and_thermal": {
+    "power_source": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23986275)\t100%; charged; 0:00 remaining present: true",
+    "settings_modified": false,
+    "thermal_state": "Error:Failed to get thermal warning level with error code 0xe00002bc\nError: Failed to get performance warning level with error code 0xe00002bc\nError: No CPU power status with error code 0xe00002bc"
+  },
+  "python": {
+    "executable": ".venv/bin/python",
+    "implementation": "CPython",
+    "version": "3.13.11"
+  },
+  "schema_version": 1
+}

@@ -94,7 +94,29 @@ artifact SHA-256 bound to frozen checkpoint
 > increased, so there is no memory-reduction claim. And adverse-weather recall remains only 0.328.
 > This is a simulated crossing-alert benchmark, not a production AEB controller or safety claim.
 
-## 2:28–2:43 — Reproducibility and safe AWS validation
+## 2:28–2:40 — Verify it, do not trust it
+
+**Visual:** Run `deadlineai evidence verify --quick` and let the final `RESULT: VERIFIED` remain
+visible beside this compact card:
+
+```text
+                DEADLINEAI — TWO ARM PLATFORMS
+
+APPLE M1 MAX                         AWS GRAVITON4
+arm64                                aarch64 / c8g.xlarge
+
+11.650 ms → 2.240 ms                 8.134 ms → 2.150 ms
+5.201× faster                        3.784× faster
+
+Dataset SHA ✓  Split SHA ✓  Model SHA ✓  Decisions preserved ✓
+```
+
+**Narration:**
+
+> Judges do not need to trust those slides. One offline command verifies every evidence hash and
+> recomputes the speedups, quality, and decision agreement from complete raw streams.
+
+## 2:40–2:48 — Reproducibility and safe AWS validation
 
 **Visual:** Flash the dataset/checkpoint hashes, test count, raw JSONL evidence, and the AWS teardown
 card.
@@ -103,11 +125,10 @@ card.
 
 **Narration:**
 
-> Every run binds the dataset, split, model, preprocessing, runtime artifact, environment, and raw
-> evidence with SHA-256. The Graviton run used a 12-hour kill switch and budget backstop, cost about
-> 27 cents, and ended with zero temporary AWS resources.
+> CloudTrail, environment, and perf evidence establish the independent Graviton4 run. Its kill
+> switch and budget backstop were removed after normal teardown, with zero temporary resources left.
 
-## 2:43–2:55 — Close
+## 2:48–2:58 — Close
 
 **Visual:** DeadlineAI wordmark/title plus both Arm platform silhouettes and the repository URL.
 

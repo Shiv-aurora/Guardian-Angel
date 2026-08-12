@@ -1,0 +1,1110 @@
+{
+  "artifacts": {
+    "README.md": {
+      "kind": "md",
+      "sha256": "1cce19c6bfed4584b22d5ddf68ddecd686595ad517a6406b4d71a15857a7870d",
+      "size_bytes": 2198
+    },
+    "TECHNICAL_ATTESTATION.md": {
+      "kind": "md",
+      "sha256": "1bbdf4ad94819a0eb2f724148b1bb1d858dfad442c174945e901a343dd77d06f",
+      "size_bytes": 2684
+    },
+    "VERIFYING.md": {
+      "kind": "md",
+      "sha256": "931f38ce89ef05715115e1024dd52476e3355b18f16e1262ec1a565869cf2363",
+      "size_bytes": 1274
+    },
+    "graviton4/eager/config.json": {
+      "kind": "json",
+      "sha256": "bdac2cfcca707f634c1d72366347fc1a3be4d1b5d6cbad625403db475bb75ef9",
+      "size_bytes": 5451,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/config.json",
+      "source_sha256": "fd3c405cc63f7b810b886c1e715c761d812c5e5db921e2431032c6b28d3da304",
+      "source_size_bytes": 5607,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/eager/environment.json": {
+      "kind": "json",
+      "sha256": "3e36b85ec23f35a2a3a74175ddb9a266992dd1b85f2e96c6203e7253be2063b2",
+      "size_bytes": 3093,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/environment.json",
+      "source_sha256": "3a04f56bf9f04584553069d8cc369ed8e3e94347f6502802c7b78350e45d6557",
+      "source_size_bytes": 3119,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/eager/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/events.jsonl",
+      "source_sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "source_size_bytes": 5639,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/eager/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "3f67fb0af47dec3a2aca45e8a451f1c2bc7b510fb243a414966fd769f8569d3e",
+      "size_bytes": 3815057,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/raw_frames.jsonl",
+      "source_sha256": "f0191e21fa225d62b118cb9be0e5e005367d6d74efaef06f0fb27b4c0d90f609",
+      "source_size_bytes": 41733394,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "graviton4/eager/summary.csv": {
+      "kind": "csv",
+      "sha256": "d8740d0cc3792aaafc41153ccd70604874fbb6dcc75d4a0e0aec46353f7eb8b2",
+      "size_bytes": 13185,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/summary.csv",
+      "source_sha256": "7f2f85847518412df714870066b1d4e7be079e8eb0a9e136f4bf09c56d787806",
+      "source_size_bytes": 13411,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "graviton4/eager/summary.json": {
+      "kind": "json",
+      "sha256": "18540d255e1a9a0b86606adf6e008d1a4747b6c66e597ca4cbbec0369d1eee98",
+      "size_bytes": 10852,
+      "source_path": "results/aws/graviton/test/eager_fp32_t1/summary.json",
+      "source_sha256": "ddb267f6e3c2f9cd1c90b40723e1246c9b09eacd0dc540fcc71266a2ccea460a",
+      "source_size_bytes": 10878,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/perf/eager_t1_perf_exit_code.txt": {
+      "kind": "txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "source_path": "results/aws/graviton/profile/eager_t1_perf_exit_code.txt",
+      "source_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_size_bytes": 2,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/eager_t1_perf_stat.csv": {
+      "kind": "csv",
+      "sha256": "e2b758c0443a2545ad09c1d37610d3371380eee14970af7141b4fa30410c7896",
+      "size_bytes": 484,
+      "source_path": "results/aws/graviton/profile/eager_t1_perf_stat.csv",
+      "source_sha256": "e2b758c0443a2545ad09c1d37610d3371380eee14970af7141b4fa30410c7896",
+      "source_size_bytes": 484,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/eager_t1_perf_stderr.txt": {
+      "kind": "txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "source_path": "results/aws/graviton/profile/eager_t1_perf_stderr.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_size_bytes": 0,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/eager_t1_workload.json": {
+      "kind": "json",
+      "sha256": "ae7b5a75292f40266fb710bbe1b950cccbdec3d62e5efe5f3caf43b7b4ca6344",
+      "size_bytes": 693,
+      "source_path": "results/aws/graviton/profile/eager_t1_workload.json",
+      "source_sha256": "905d1f9c0ae17d4f0d451d9152f57aee78c46bc42cf23ed8f79bb0767b6a9db9",
+      "source_size_bytes": 719,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/perf/executorch_t1_perf_exit_code.txt": {
+      "kind": "txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "source_path": "results/aws/graviton/profile/executorch_t1_perf_exit_code.txt",
+      "source_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_size_bytes": 2,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t1_perf_stat.csv": {
+      "kind": "csv",
+      "sha256": "2ed0bb410a9d5359831a1ad27c7f3509aa1a2683b2901b01d8ac0a958c898299",
+      "size_bytes": 480,
+      "source_path": "results/aws/graviton/profile/executorch_t1_perf_stat.csv",
+      "source_sha256": "2ed0bb410a9d5359831a1ad27c7f3509aa1a2683b2901b01d8ac0a958c898299",
+      "source_size_bytes": 480,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t1_perf_stderr.txt": {
+      "kind": "txt",
+      "sha256": "753eac63b325030b7e44e8cc566088dbb7e46128d801aeee32382748ee01b129",
+      "size_bytes": 583,
+      "source_path": "results/aws/graviton/profile/executorch_t1_perf_stderr.txt",
+      "source_sha256": "753eac63b325030b7e44e8cc566088dbb7e46128d801aeee32382748ee01b129",
+      "source_size_bytes": 583,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t1_workload.json": {
+      "kind": "json",
+      "sha256": "5ca57dcfeecd48b0b47bded9c5eb9e0dfafb062fa72178513c479c021dfe5a61",
+      "size_bytes": 1225,
+      "source_path": "results/aws/graviton/profile/executorch_t1_workload.json",
+      "source_sha256": "171acad4be8eaadb5c1a99c34cbc3a5d5db30b9f861c4854526006f7bd8221af",
+      "source_size_bytes": 1277,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/perf/executorch_t2_perf_exit_code.txt": {
+      "kind": "txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "source_path": "results/aws/graviton/profile/executorch_t2_perf_exit_code.txt",
+      "source_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_size_bytes": 2,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t2_perf_stat.csv": {
+      "kind": "csv",
+      "sha256": "e79e5874701cd07f4c10e2fd0983cad8e926308133ea4499196b74bc5551ce33",
+      "size_bytes": 480,
+      "source_path": "results/aws/graviton/profile/executorch_t2_perf_stat.csv",
+      "source_sha256": "e79e5874701cd07f4c10e2fd0983cad8e926308133ea4499196b74bc5551ce33",
+      "source_size_bytes": 480,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t2_perf_stderr.txt": {
+      "kind": "txt",
+      "sha256": "62056295c86ddc44b65eb797bf72d6da32510a869d21c7a42b2cb2552cea3911",
+      "size_bytes": 583,
+      "source_path": "results/aws/graviton/profile/executorch_t2_perf_stderr.txt",
+      "source_sha256": "62056295c86ddc44b65eb797bf72d6da32510a869d21c7a42b2cb2552cea3911",
+      "source_size_bytes": 583,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t2_workload.json": {
+      "kind": "json",
+      "sha256": "3fea69a70c4386840b00461874e817f049565b64a6c9ea9b0b8fd9a8b5796bb9",
+      "size_bytes": 1226,
+      "source_path": "results/aws/graviton/profile/executorch_t2_workload.json",
+      "source_sha256": "a688c809d35b5ada6e340944215efc8ab03a9d09e32f8813eb549b41cae64c68",
+      "source_size_bytes": 1278,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/perf/executorch_t4_perf_exit_code.txt": {
+      "kind": "txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "source_path": "results/aws/graviton/profile/executorch_t4_perf_exit_code.txt",
+      "source_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_size_bytes": 2,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t4_perf_stat.csv": {
+      "kind": "csv",
+      "sha256": "fd5848383be335ba067dc94a23a6d7eb49b60bc4e908db393e2b5718dbb97b90",
+      "size_bytes": 480,
+      "source_path": "results/aws/graviton/profile/executorch_t4_perf_stat.csv",
+      "source_sha256": "fd5848383be335ba067dc94a23a6d7eb49b60bc4e908db393e2b5718dbb97b90",
+      "source_size_bytes": 480,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t4_perf_stderr.txt": {
+      "kind": "txt",
+      "sha256": "171bd4553972b630dddff2f9ab17a014655d663d740516fa869777c5196e40fc",
+      "size_bytes": 583,
+      "source_path": "results/aws/graviton/profile/executorch_t4_perf_stderr.txt",
+      "source_sha256": "171bd4553972b630dddff2f9ab17a014655d663d740516fa869777c5196e40fc",
+      "source_size_bytes": 583,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/perf/executorch_t4_workload.json": {
+      "kind": "json",
+      "sha256": "c13958ca73c779205d0393df09f73372b6a7478e04e783ff03a9a7418ab29489",
+      "size_bytes": 1226,
+      "source_path": "results/aws/graviton/profile/executorch_t4_workload.json",
+      "source_sha256": "59c660d46edb946442df22e1b4ddf28bd455b44f93dc959430a5fe2300b10928",
+      "source_size_bytes": 1278,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/platform.json": {
+      "kind": "json",
+      "sha256": "8c63291a2dc8e525f719b096200aa325e7362daf2399b211e4e65ddd832dc351",
+      "size_bytes": 1228
+    },
+    "graviton4/provenance/aws-run.json": {
+      "kind": "json",
+      "sha256": "a31ae07cb4965c878b2293424522ae7def571dc36d8b6642656786d6bc397598",
+      "size_bytes": 3578,
+      "source_path": "reports/aws_graviton_run.json",
+      "source_sha256": "c7567d60eb16c58939d195c145de44359a9b55850f4fdcfd1bab46921ccf601c",
+      "source_size_bytes": 3578,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/provenance/cloudtrail/events.json": {
+      "kind": "json",
+      "sha256": "18979367a2ed96b3666f489b1358db65dc2f2dd293e05aa1db243e70be966b7b",
+      "size_bytes": 3583,
+      "source_path": "results/aws/graviton/provenance/public-sanitized/cloudtrail.json",
+      "source_sha256": "18979367a2ed96b3666f489b1358db65dc2f2dd293e05aa1db243e70be966b7b",
+      "source_size_bytes": 3583,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/provenance/lscpu.json": {
+      "kind": "json",
+      "sha256": "b4197f4254ad545a73c5c5c5c64d562101c4115a6c975a21f8c5149adb790165",
+      "size_bytes": 3150,
+      "source_path": "results/aws/graviton/run/lscpu.json",
+      "source_sha256": "9573625731ea9dc43edcdc85004178ecd8e63da15e9da9c37c4f631e603e50a3",
+      "source_size_bytes": 3267,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/provenance/os-release.txt": {
+      "kind": "txt",
+      "sha256": "3825a192f9940b0211e0819c0456b7ffcae0e51a7c70397f268df9b77dc7a911",
+      "size_bytes": 531,
+      "source_path": "results/aws/graviton/run/os-release.txt",
+      "source_sha256": "3825a192f9940b0211e0819c0456b7ffcae0e51a7c70397f268df9b77dc7a911",
+      "source_size_bytes": 531,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/provenance/source-evidence-manifest.json": {
+      "kind": "json",
+      "sha256": "a6d7110118bcb06ddd29454c4359b8718f2655056d90d34b61bc4a00d0dcb340",
+      "size_bytes": 10204,
+      "source_path": "results/aws/graviton/evidence_manifest.json",
+      "source_sha256": "a6d7110118bcb06ddd29454c4359b8718f2655056d90d34b61bc4a00d0dcb340",
+      "source_size_bytes": 10204,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/provenance/uname.txt": {
+      "kind": "txt",
+      "sha256": "3c00d7d35a237622aa2c0075c5afc7a5c37296b7b017377ea7623601c75d66d7",
+      "size_bytes": 138,
+      "source_path": "results/aws/graviton/run/uname.txt",
+      "source_sha256": "3c00d7d35a237622aa2c0075c5afc7a5c37296b7b017377ea7623601c75d66d7",
+      "source_size_bytes": 138,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/xnnpack/config.json": {
+      "kind": "json",
+      "sha256": "920525485c606a8a22a323fbe7653fe173f538d846d90ec4d61379f35f5f1e5b",
+      "size_bytes": 6001,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/config.json",
+      "source_sha256": "357ce175566c89af96e62318881bce6c19ac891b2786075ec5987f29c4e6177e",
+      "source_size_bytes": 6183,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/xnnpack/environment.json": {
+      "kind": "json",
+      "sha256": "be18deecf6d0440773cbd530f4675ac62b3b15f29b7924fbb13b2cc49fbdc024",
+      "size_bytes": 3676,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/environment.json",
+      "source_sha256": "c4c1286c544aafc56a2f37c41b680057a2586f93b2b1bb160be301ca51d5c670",
+      "source_size_bytes": 3728,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "graviton4/xnnpack/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "size_bytes": 5639,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/events.jsonl",
+      "source_sha256": "34eb07dde874bf6db29576d1fbe96c3aee29b2794c9364b2450cb1dae3971e19",
+      "source_size_bytes": 5639,
+      "transformation": "byte-identical copy"
+    },
+    "graviton4/xnnpack/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "11d848cad8aeb93d881efacf81a1e09d1c92e03f1529ce5b17426410dbfdccdd",
+      "size_bytes": 3759099,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/raw_frames.jsonl",
+      "source_sha256": "54ff6452dd3edabb41dad48edc60b509e15704354b3ffa95787a0c7c901cdfa9",
+      "source_size_bytes": 41731479,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "graviton4/xnnpack/summary.csv": {
+      "kind": "csv",
+      "sha256": "2bcdf8c8e71fb689f682eddb92c945528f8123e1ccb538eb03f2406d8ae6594a",
+      "size_bytes": 13674,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/summary.csv",
+      "source_sha256": "e429176161182801b4380801b288d5291cbe0d3867896f86927e75898fd3cbaf",
+      "source_size_bytes": 13933,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "graviton4/xnnpack/summary.json": {
+      "kind": "json",
+      "sha256": "3f11986190311dadadf261bcf8addbbef1b533173a3366d8b1025f3fdfbf967c",
+      "size_bytes": 11351,
+      "source_path": "results/aws/graviton/test/executorch_xnnpack_fp32_t4/summary.json",
+      "source_sha256": "80b5d2a1bffb00cc1701484aa061bb21c8aa1e6b7a1bfc158fde544c970afa84",
+      "source_size_bytes": 11403,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/executorch-xnnpack/config.json": {
+      "kind": "json",
+      "sha256": "cf76c953f69fc2e9bf46b2fbd965718df84ccc6ca682f1e3a5f3c97982fc29e5",
+      "size_bytes": 6022,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/config.json",
+      "source_sha256": "7905564f6226cb9a1f4be3d6d8eb54a9aef7688dfc9509a8d5e3eac5d7136997",
+      "source_size_bytes": 6310,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/executorch-xnnpack/environment.json": {
+      "kind": "json",
+      "sha256": "5b203639efd99f685b7967fe7bae8ebd3314e6b7e0533f6fa422eb3d819d88a7",
+      "size_bytes": 4394,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/environment.json",
+      "source_sha256": "82b5c763e9ac195a2e247f031a61a9bf3b860649eee5ca31c615873dd4060a61",
+      "source_size_bytes": 4538,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/executorch-xnnpack/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "408c8d38cd4b22b105cfb9b857413271c35ebba39926d41bc13ede40891032c7",
+      "size_bytes": 5534,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/events.jsonl",
+      "source_sha256": "408c8d38cd4b22b105cfb9b857413271c35ebba39926d41bc13ede40891032c7",
+      "source_size_bytes": 5534,
+      "transformation": "byte-identical copy"
+    },
+    "int8/executorch-xnnpack/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "3dc019953e43529b6289250ae6aeb3c6d776634d156c19e799cf37b929840d95",
+      "size_bytes": 2356352,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/raw_frames.jsonl",
+      "source_sha256": "d7f74be2c9b180926b1380528308f9a2fd31fe74e4c47984613dc37a8b040ab5",
+      "source_size_bytes": 40629160,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "int8/executorch-xnnpack/summary.csv": {
+      "kind": "csv",
+      "sha256": "0554a6de1e963dbd1f519e224623646fa0e3cff14793d0841954632887c0a8f8",
+      "size_bytes": 14014,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/summary.csv",
+      "source_sha256": "2fa516306f7ca3d736a11876facd4ee0a97e92c394bf565ee5d6edca404c3736",
+      "source_size_bytes": 14321,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "int8/executorch-xnnpack/summary.json": {
+      "kind": "json",
+      "sha256": "5ee8d7a4a82bb92904cf84bb5581d61bf4e8a0c349d362aeb08d27cc7797830a",
+      "size_bytes": 11693,
+      "source_path": "results/crossing/validation-final/executorch_xnnpack_int8_t2/summary.json",
+      "source_sha256": "f9c1cb756df7fa2b64330ee0c24498c4eae5239384e1e68ff3b24d4b94a8ec76",
+      "source_size_bytes": 11789,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/guardrails.json": {
+      "kind": "json",
+      "sha256": "e52c833c90cb1416b0c20cb0bc19b77fb83179c60fd98f72c19b2539e2da4b39",
+      "size_bytes": 5835
+    },
+    "int8/onnxruntime/config.json": {
+      "kind": "json",
+      "sha256": "ab888971ea4d3e1dbe6b2f231581aa19bf8de930cf777f33312d557bd8df0e14",
+      "size_bytes": 5473,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/config.json",
+      "source_sha256": "b6c29aec1f51d2d36fe8ef1c612532919cb4a3e423b75d10aa48332f24985787",
+      "source_size_bytes": 5713,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/onnxruntime/environment.json": {
+      "kind": "json",
+      "sha256": "68750175f34c78710f8c7a2c734fa2417f77c10de8411022ea44b08b74cdc72e",
+      "size_bytes": 3815,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/environment.json",
+      "source_sha256": "f49f5520b1f5b1e77ee0172f48a1b99ce8779920a7384a409b9f0040aceabdca",
+      "source_size_bytes": 3911,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/onnxruntime/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "063aef6d499ea7175707aa35924a984b452159917197385f5485d5c9945be9b2",
+      "size_bytes": 5489,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/events.jsonl",
+      "source_sha256": "063aef6d499ea7175707aa35924a984b452159917197385f5485d5c9945be9b2",
+      "source_size_bytes": 5489,
+      "transformation": "byte-identical copy"
+    },
+    "int8/onnxruntime/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "5e4343ff53280c606d6b464438607327e9b152f500e215274d6093098e94ebfb",
+      "size_bytes": 2185928,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/raw_frames.jsonl",
+      "source_sha256": "27d9dd7c4d5fa8973e9b334985868dabfa02f37502546df70c8bb26326405a25",
+      "source_size_bytes": 40737197,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "int8/onnxruntime/summary.csv": {
+      "kind": "csv",
+      "sha256": "3d72005f10ac0a35f10c737b5f811de2755178533f8ccafa328aab44908523c7",
+      "size_bytes": 13326,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/summary.csv",
+      "source_sha256": "fabe572229f3b36e2d1a966ad1e69b2ac330fff1fc0cae90428df3e692fabdaf",
+      "source_size_bytes": 13577,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "int8/onnxruntime/summary.json": {
+      "kind": "json",
+      "sha256": "b3014815e920a18ca71f8e6b48c5baf391484e498e7d773b722cd0aa1a20a95c",
+      "size_bytes": 11023,
+      "source_path": "results/crossing/validation-final/onnxruntime_int8/summary.json",
+      "source_sha256": "c644716dae52944794265bddb60fe66ae233c18c9c92a6f4060ee16bc52061d7",
+      "source_size_bytes": 11071,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/reference-eager/config.json": {
+      "kind": "json",
+      "sha256": "bdfaeffa6f191cec727846e1fa6f367f53b3a19db2faacff58453b7379fda9a4",
+      "size_bytes": 5014,
+      "source_path": "results/crossing/validation-final/eager_fp32/config.json",
+      "source_sha256": "d9c58c73fb129ee6d54e6c50ff741de7f28af89c2bcf0b28b313243335f0dda9",
+      "source_size_bytes": 5254,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/reference-eager/environment.json": {
+      "kind": "json",
+      "sha256": "1ac531798129bc0096a77e75e6719ed00258fc470442e9e3c83eab397699c54a",
+      "size_bytes": 3331,
+      "source_path": "results/crossing/validation-final/eager_fp32/environment.json",
+      "source_sha256": "57c5f6e1835d846b2e2525e96cd468e3468fbb8225bd4c0a1ee28537ed49b0f4",
+      "source_size_bytes": 3427,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "int8/reference-eager/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+      "size_bytes": 5543,
+      "source_path": "results/crossing/validation-final/eager_fp32/events.jsonl",
+      "source_sha256": "1d82d6e5a34ae497bc68fd072a0f215345fc598bf38ef1687d15b5478d7b85f3",
+      "source_size_bytes": 5543,
+      "transformation": "byte-identical copy"
+    },
+    "int8/reference-eager/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "55f43152f11df39a91990c77216b4d771e3697144f5501a9bc0138d36dcd3627",
+      "size_bytes": 3488272,
+      "source_path": "results/crossing/validation-final/eager_fp32/raw_frames.jsonl",
+      "source_sha256": "750e916cfb1e7136c0525a6056b6f5ff7d6852ed3447ad8e0780bbd65020eeb1",
+      "source_size_bytes": 40966197,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "int8/reference-eager/summary.csv": {
+      "kind": "csv",
+      "sha256": "3d460037ca72e3795f646741409c506a1d60f054bafbbbcf59880e05af82eff6",
+      "size_bytes": 13222,
+      "source_path": "results/crossing/validation-final/eager_fp32/summary.csv",
+      "source_sha256": "ca387ee994409ccec91bcf7b7d03b4fb9b6af29579720806634908ce9535b1d8",
+      "source_size_bytes": 13469,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "int8/reference-eager/summary.json": {
+      "kind": "json",
+      "sha256": "2bd1a8bc5153b0b2508aed54c2bafb364eed1b8081b98ba7a3a73cc835ada580",
+      "size_bytes": 10883,
+      "source_path": "results/crossing/validation-final/eager_fp32/summary.json",
+      "source_sha256": "497fa222bfb403b1bcaff99b2e437b527a4aa7324ab70f90aae5b58a6d914c76",
+      "source_size_bytes": 10931,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/eager/config.json": {
+      "kind": "json",
+      "sha256": "aa2ef6439346b672782ef31616ec2ca4e48711d64be56a69370956cdda9d8f20",
+      "size_bytes": 5432,
+      "source_path": "results/crossing/test/eager_fp32/config.json",
+      "source_sha256": "90c22c87e584d042888885d18cfe76be78f8108cd3ed649abfba5b4c1573fc9e",
+      "source_size_bytes": 5720,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/eager/environment.json": {
+      "kind": "json",
+      "sha256": "afc1878684c70ac98d85fb6db1b43c1b99aea97cadb8cb1b2d2730c1bfd5095c",
+      "size_bytes": 3387,
+      "source_path": "results/crossing/test/eager_fp32/environment.json",
+      "source_sha256": "932edb3475ea61c961c0b478a332ecba2b6f8df02e1b499b303cbdba89c0336b",
+      "source_size_bytes": 3483,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/eager/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+      "size_bytes": 5651,
+      "source_path": "results/crossing/test/eager_fp32/events.jsonl",
+      "source_sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+      "source_size_bytes": 5651,
+      "transformation": "byte-identical copy"
+    },
+    "m1-max/eager/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "a7ae098b9426df2719289f8279d018018ef194319e473a3e7999c389c296894f",
+      "size_bytes": 3554660,
+      "source_path": "results/crossing/test/eager_fp32/raw_frames.jsonl",
+      "source_sha256": "92b9ee6347c5d7a7dfb629e10fd6885e95b1afbd5ef924bcb964e50182102938",
+      "source_size_bytes": 41928475,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "m1-max/eager/summary.csv": {
+      "kind": "csv",
+      "sha256": "f4a4b6688c920268be1e49ae2c490a5e449ce45e92bfab6a0927a95515b491e8",
+      "size_bytes": 13213,
+      "source_path": "results/crossing/test/eager_fp32/summary.csv",
+      "source_sha256": "339f68e45502f3e1022ad269227ab5567d831f4fd050378ae8f5efda2941cf6d",
+      "source_size_bytes": 13461,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "m1-max/eager/summary.json": {
+      "kind": "json",
+      "sha256": "fba8e14cf7a2e8210d4eb50447345cf74fece3de72ce90644b23f11ef60018b7",
+      "size_bytes": 10880,
+      "source_path": "results/crossing/test/eager_fp32/summary.json",
+      "source_sha256": "9712c61b27d130443b7813385fff4bc5739c1da583725482e10ad73a8ebe3057",
+      "source_size_bytes": 10928,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/platform.json": {
+      "kind": "json",
+      "sha256": "abe4b9c7124e6b60d3fdd9ddb75cb41328319d2184ad70858f4b24927589a27b",
+      "size_bytes": 1126
+    },
+    "m1-max/xnnpack/config.json": {
+      "kind": "json",
+      "sha256": "bfa69dd79f715c0520c8327e0c058926be0699436def3e53449537917b1e3563",
+      "size_bytes": 5988,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/config.json",
+      "source_sha256": "7b989d91a9d8ec528722e606c65be96bc77723dee9db6b6538660c172c385ec8",
+      "source_size_bytes": 6324,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/xnnpack/environment.json": {
+      "kind": "json",
+      "sha256": "441b43fde2b074642a9478d671c3e9bfd6865023d8209f301ad0b7948bca8b7a",
+      "size_bytes": 3977,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/environment.json",
+      "source_sha256": "e70391c13acc78e4e0e688abca1bd5831b5658b243a095337cb662844c5641f9",
+      "source_size_bytes": 4121,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "m1-max/xnnpack/events.jsonl": {
+      "kind": "jsonl",
+      "sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+      "size_bytes": 5651,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/events.jsonl",
+      "source_sha256": "51c9b2bdcf656cfbc16546f7e5be0f06bca2347ce1722da2d6901a1d91751947",
+      "source_size_bytes": 5651,
+      "transformation": "byte-identical copy"
+    },
+    "m1-max/xnnpack/raw/raw_frames.jsonl.gz": {
+      "kind": "compressed_raw_jsonl",
+      "sha256": "496d39b9fe83b31306fa6879ac431018239c68f11c5622624d5df84ae72a7c6c",
+      "size_bytes": 3477868,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/raw_frames.jsonl",
+      "source_sha256": "fedcee0cb8517811198e164dfd829dce8002dd5f515ea5c051430e762ebd7b07",
+      "source_size_bytes": 41744951,
+      "transformation": "lossless deterministic gzip (mtime=0, no filename)"
+    },
+    "m1-max/xnnpack/summary.csv": {
+      "kind": "csv",
+      "sha256": "a0d6205aaff01fc19493e138f47a70baef67258436ce79141d8d373b564b0e17",
+      "size_bytes": 13713,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/summary.csv",
+      "source_sha256": "7dea75dda23282dbb38f90104a5ac950a1d2052e64a767f4a92f6905da78e3ea",
+      "source_size_bytes": 14016,
+      "transformation": "CSV preservation plus private absolute-path normalization"
+    },
+    "m1-max/xnnpack/summary.json": {
+      "kind": "json",
+      "sha256": "b134e6a216c95f242b0f2ecda7bd779365cba0e1dab84d1ae10b2996e69434c9",
+      "size_bytes": 11390,
+      "source_path": "results/crossing/test/executorch_xnnpack_fp32_t2/summary.json",
+      "source_sha256": "1783db27dc406367a030cfabeaa186c3344eb058d546d7c3b81c880dcb5ee575",
+      "source_size_bytes": 11486,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "reports/ARM_CROSS_PLATFORM_VALIDATION.md": {
+      "kind": "md",
+      "sha256": "b235da5e24e5d7996c312005cad24a59b29f68d1e35177f35aa4f66ae1e53fce",
+      "size_bytes": 4827,
+      "source_path": "reports/ARM_CROSS_PLATFORM_VALIDATION.md",
+      "source_sha256": "b235da5e24e5d7996c312005cad24a59b29f68d1e35177f35aa4f66ae1e53fce",
+      "source_size_bytes": 4827,
+      "transformation": "byte-identical copy"
+    },
+    "reports/AWS_GRAVITON_RUN.md": {
+      "kind": "md",
+      "sha256": "168ae772da542db667ec07294f8b9c14d17534efc33bcc26758141cdda8d086e",
+      "size_bytes": 2039,
+      "source_path": "reports/AWS_GRAVITON_RUN.md",
+      "source_sha256": "168ae772da542db667ec07294f8b9c14d17534efc33bcc26758141cdda8d086e",
+      "source_size_bytes": 2039,
+      "transformation": "byte-identical copy"
+    },
+    "reports/CROSSING_MODEL_ARM_OPTIMIZATION.md": {
+      "kind": "md",
+      "sha256": "f83690d18311a6515e0a9d9216aa993d872219ceeb1ce3925fd24d330be0dc09",
+      "size_bytes": 16561,
+      "source_path": "reports/CROSSING_MODEL_ARM_OPTIMIZATION.md",
+      "source_sha256": "f83690d18311a6515e0a9d9216aa993d872219ceeb1ce3925fd24d330be0dc09",
+      "source_size_bytes": 16561,
+      "transformation": "byte-identical copy"
+    },
+    "reports/arm_cross_platform_validation.json": {
+      "kind": "json",
+      "sha256": "a9c57403d1c132e05bb0c80c57799d1409334ce3101dccc6c13acb7a32998145",
+      "size_bytes": 43242,
+      "source_path": "reports/arm_cross_platform_validation.json",
+      "source_sha256": "a9c57403d1c132e05bb0c80c57799d1409334ce3101dccc6c13acb7a32998145",
+      "source_size_bytes": 43242,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "reports/crossing_error_analysis.json": {
+      "kind": "json",
+      "sha256": "57b8e3442c767371a8bf8c0597e57112cfd28bbdf3e0f039d0d8ce7df28e74ea",
+      "size_bytes": 36208,
+      "source_path": "reports/crossing_error_analysis/report.json",
+      "source_sha256": "57b8e3442c767371a8bf8c0597e57112cfd28bbdf3e0f039d0d8ce7df28e74ea",
+      "source_size_bytes": 36208,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "reports/crossing_error_analysis.md": {
+      "kind": "md",
+      "sha256": "227ff441de03585e66719636db9089e520a05ab1e6372f1c2f2f3c0131e57b37",
+      "size_bytes": 6050,
+      "source_path": "reports/crossing_error_analysis/report.md",
+      "source_sha256": "227ff441de03585e66719636db9089e520a05ab1e6372f1c2f2f3c0131e57b37",
+      "source_size_bytes": 6050,
+      "transformation": "byte-identical copy"
+    },
+    "reports/crossing_model_arm_optimization.json": {
+      "kind": "json",
+      "sha256": "bcf5d92387cb9fed4d71472ee77fd46eba2497fdd4797a3b6f3628e034719934",
+      "size_bytes": 149042,
+      "source_path": "reports/crossing_model_arm_optimization.json",
+      "source_sha256": "c4a58ab9a26ea93c525c84e5fe9f3c8de29c474e3a67caf90ef0dcb4967a0470",
+      "source_size_bytes": 149666,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "reports/plots/deadline_violations.svg": {
+      "kind": "svg",
+      "sha256": "0ec3d19d3054515bf3ab579af922e454c20862ed8e1c170b062f55a4e34adbe5",
+      "size_bytes": 41256,
+      "source_path": "reports/arm_cross_platform_validation_plots/deadline_violations.svg",
+      "source_sha256": "0ec3d19d3054515bf3ab579af922e454c20862ed8e1c170b062f55a4e34adbe5",
+      "source_size_bytes": 41256,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/final_confusion_matrix.svg": {
+      "kind": "svg",
+      "sha256": "c046f7c68b0ca3aaaa9a402fdc60beea9972064d69f6b2eca31d2aeb39f1c671",
+      "size_bytes": 37578,
+      "source_path": "reports/crossing_model_arm_optimization_plots/final_confusion_matrix.svg",
+      "source_sha256": "c046f7c68b0ca3aaaa9a402fdc60beea9972064d69f6b2eca31d2aeb39f1c671",
+      "source_size_bytes": 37578,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/graviton_ablation.svg": {
+      "kind": "svg",
+      "sha256": "0ef549961112aed9abe6286ed6e0b9aca004c1cb13d090dac848f55207919589",
+      "size_bytes": 33964,
+      "source_path": "reports/arm_cross_platform_validation_plots/graviton_ablation.svg",
+      "source_sha256": "0ef549961112aed9abe6286ed6e0b9aca004c1cb13d090dac848f55207919589",
+      "source_size_bytes": 33964,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/graviton_latency.svg": {
+      "kind": "svg",
+      "sha256": "9e00933b4784f619bccf8202c67002161650c32809b62b7e644842d88d1af6fa",
+      "size_bytes": 32654,
+      "source_path": "reports/arm_cross_platform_validation_plots/graviton_latency.svg",
+      "source_sha256": "9e00933b4784f619bccf8202c67002161650c32809b62b7e644842d88d1af6fa",
+      "source_size_bytes": 32654,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/heldout_test_latency_p95_p99.svg": {
+      "kind": "svg",
+      "sha256": "9d56182a7f70b43f942da7e85b173a09978d8b7ceed2d985334be21dde4e8eb4",
+      "size_bytes": 34487,
+      "source_path": "reports/crossing_model_arm_optimization_plots/heldout_test_latency_p95_p99.svg",
+      "source_sha256": "9d56182a7f70b43f942da7e85b173a09978d8b7ceed2d985334be21dde4e8eb4",
+      "source_size_bytes": 34487,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/m1_latency.svg": {
+      "kind": "svg",
+      "sha256": "7317dbaeaaf29371c8f3fd5c0d324554ae562253897286ee3d4f43d1a8b2e67b",
+      "size_bytes": 30858,
+      "source_path": "reports/arm_cross_platform_validation_plots/m1_latency.svg",
+      "source_sha256": "7317dbaeaaf29371c8f3fd5c0d324554ae562253897286ee3d4f43d1a8b2e67b",
+      "source_size_bytes": 30858,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/quality_preservation.svg": {
+      "kind": "svg",
+      "sha256": "b93c8712de9d350c828f9d0778a8c2c98f9bc9fc63738d0fa9fa60dcef46e06c",
+      "size_bytes": 34413,
+      "source_path": "reports/arm_cross_platform_validation_plots/quality_preservation.svg",
+      "source_sha256": "b93c8712de9d350c828f9d0778a8c2c98f9bc9fc63738d0fa9fa60dcef46e06c",
+      "source_size_bytes": 34413,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/relative_p95_speedup.svg": {
+      "kind": "svg",
+      "sha256": "73c982ccf913dd42853973531508fedf8a69d8d6e5eebc405890f9ab35519aac",
+      "size_bytes": 31219,
+      "source_path": "reports/arm_cross_platform_validation_plots/relative_p95_speedup.svg",
+      "source_sha256": "73c982ccf913dd42853973531508fedf8a69d8d6e5eebc405890f9ab35519aac",
+      "source_size_bytes": 31219,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/throughput.svg": {
+      "kind": "svg",
+      "sha256": "f21b1e6cadd86735679ebbb51bd69fec438401e2e0f790430d4fe97daeaa7884",
+      "size_bytes": 38064,
+      "source_path": "reports/arm_cross_platform_validation_plots/throughput.svg",
+      "source_sha256": "f21b1e6cadd86735679ebbb51bd69fec438401e2e0f790430d4fe97daeaa7884",
+      "source_size_bytes": 38064,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_deadline_violations.svg": {
+      "kind": "svg",
+      "sha256": "bea6071753607fe0c4b1a11cb2683f5a97c365ed33760d014b353a6cee94f06b",
+      "size_bytes": 54249,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_deadline_violations.svg",
+      "source_sha256": "bea6071753607fe0c4b1a11cb2683f5a97c365ed33760d014b353a6cee94f06b",
+      "source_size_bytes": 54249,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_latency_p95_p99.svg": {
+      "kind": "svg",
+      "sha256": "45470a23be0b2ff69613ad0910f4fbef62912c2d2e3617613526471b48da5095",
+      "size_bytes": 45393,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_latency_p95_p99.svg",
+      "source_sha256": "45470a23be0b2ff69613ad0910f4fbef62912c2d2e3617613526471b48da5095",
+      "source_size_bytes": 45393,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_model_size.svg": {
+      "kind": "svg",
+      "sha256": "a70d9188a4b2a1b40d423ddd7743bb5c75b8c993c0b24fa0f59051b6f32464ce",
+      "size_bytes": 38916,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_model_size.svg",
+      "source_sha256": "a70d9188a4b2a1b40d423ddd7743bb5c75b8c993c0b24fa0f59051b6f32464ce",
+      "source_size_bytes": 38916,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_quality_latency.svg": {
+      "kind": "svg",
+      "sha256": "229569089ea7bb4f4bf14f9c89e8fceca0224b44674731c71021f9fa0c2a06ff",
+      "size_bytes": 55913,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_quality_latency.svg",
+      "source_sha256": "229569089ea7bb4f4bf14f9c89e8fceca0224b44674731c71021f9fa0c2a06ff",
+      "source_size_bytes": 55913,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_throughput.svg": {
+      "kind": "svg",
+      "sha256": "fe5d92397d694dd453e9286f1c5f937e86f76fb2a394047dc860eec37d29a5c1",
+      "size_bytes": 43682,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_throughput.svg",
+      "source_sha256": "fe5d92397d694dd453e9286f1c5f937e86f76fb2a394047dc860eec37d29a5c1",
+      "source_size_bytes": 43682,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/validation_weather_recall.svg": {
+      "kind": "svg",
+      "sha256": "63a18f8cfbe329b74ab414c7c08cc4f2b0f1337055e8d3778a9e9043d721e66a",
+      "size_bytes": 45792,
+      "source_path": "reports/crossing_model_arm_optimization_plots/validation_weather_recall.svg",
+      "source_sha256": "63a18f8cfbe329b74ab414c7c08cc4f2b0f1337055e8d3778a9e9043d721e66a",
+      "source_size_bytes": 45792,
+      "transformation": "byte-identical copy"
+    },
+    "reports/plots/weather_recall.svg": {
+      "kind": "svg",
+      "sha256": "e53797421c499d2ee85373a7e96e580c867e50c5deb87bffa0132d8206120d65",
+      "size_bytes": 28337,
+      "source_path": "reports/arm_cross_platform_validation_plots/weather_recall.svg",
+      "source_sha256": "e53797421c499d2ee85373a7e96e580c867e50c5deb87bffa0132d8206120d65",
+      "source_size_bytes": 28337,
+      "transformation": "byte-identical copy"
+    },
+    "shared/benchmark-identity.json": {
+      "kind": "json",
+      "sha256": "55c1d2f08b959e93849690982e48465d1fbb2aaaef7e5681494a03dfd21104d6",
+      "size_bytes": 849
+    },
+    "shared/dataset-audit.json": {
+      "kind": "json",
+      "sha256": "f75d7013b93b710298da58cd2f3cd921fa3c08944302c79192e7616a4a020d68",
+      "size_bytes": 2834,
+      "source_path": "data/crossing-v1/audit.json",
+      "source_sha256": "f75d7013b93b710298da58cd2f3cd921fa3c08944302c79192e7616a4a020d68",
+      "source_size_bytes": 2834,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/dataset-fingerprint.json": {
+      "kind": "json",
+      "sha256": "718349cb50450c568d2544a6fdc950852a6769569d664a861833b50bc4f616b2",
+      "size_bytes": 494,
+      "source_path": "data/crossing-v1/fingerprint.json",
+      "source_sha256": "718349cb50450c568d2544a6fdc950852a6769569d664a861833b50bc4f616b2",
+      "source_size_bytes": 494,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/dataset-manifest.json": {
+      "kind": "json",
+      "sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+      "size_bytes": 71444,
+      "source_path": "data/crossing-v1/manifest.json",
+      "source_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+      "source_size_bytes": 71444,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/dataset.json": {
+      "kind": "json",
+      "sha256": "9ec3eea3a41a03214b1de8e12fe99ef3a41980d68f2abaacf15eb6123af6ab73",
+      "size_bytes": 416
+    },
+    "shared/model-freeze.json": {
+      "kind": "json",
+      "sha256": "3ac89a362b4474d776110d8ca16e211f02ef578926e9a4024c95e656180947b3",
+      "size_bytes": 5293,
+      "source_path": "models/crossing-v1-baseline.json",
+      "source_sha256": "5ada4fb64483aa04975c7eaf98ccb461e413605733642cb317d5062518733ced",
+      "source_size_bytes": 5293,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/model.json": {
+      "kind": "json",
+      "sha256": "32d0a71eb4a44c3fbe4e13e5d1f64154a7756a10555bfb09fdb7457285c73cc6",
+      "size_bytes": 994
+    },
+    "shared/runtime-binding.json": {
+      "kind": "json",
+      "sha256": "98c19f1346d5eada08c9fdfa2d8430c1e0e54e2280e177a4db265a636fa4a91f",
+      "size_bytes": 874,
+      "source_path": "results/crossing/artifacts/executorch-fp32/model.pte.binding.json",
+      "source_sha256": "98c19f1346d5eada08c9fdfa2d8430c1e0e54e2280e177a4db265a636fa4a91f",
+      "source_size_bytes": 874,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/runtime-delegation.json": {
+      "kind": "json",
+      "sha256": "0a59c3dbb98c5fc2999356f7a8cfea02450f0f2b080e66fa2845fe4d858b63ff",
+      "size_bytes": 435,
+      "source_path": "results/crossing/artifacts/executorch-fp32/model.pte.delegation.json",
+      "source_sha256": "0a59c3dbb98c5fc2999356f7a8cfea02450f0f2b080e66fa2845fe4d858b63ff",
+      "source_size_bytes": 435,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "shared/runtime.json": {
+      "kind": "json",
+      "sha256": "abe0b388e2cbe5cbb1fb73f405ef48a1aeb8eb59b7c71698ee592f40d5a26eb2",
+      "size_bytes": 259
+    },
+    "shared/split.json": {
+      "kind": "json",
+      "sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+      "size_bytes": 9827,
+      "source_path": "splits/crossing-v1.json",
+      "source_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+      "source_size_bytes": 9827,
+      "transformation": "canonical JSON plus private absolute-path normalization"
+    },
+    "site/index.html": {
+      "kind": "html",
+      "sha256": "b21b489afd3ee4c8a0e2857ad854cfe9eaf0e9163b8aee624cff4045700319b0",
+      "size_bytes": 3483
+    },
+    "tools/build_competition_evidence.py": {
+      "kind": "py",
+      "sha256": "4221a44046a8b9c5a4160e76b8c999da99c81561644bed1bd184e90f2fc049d5",
+      "size_bytes": 42051,
+      "source_path": "scripts/build_competition_evidence.py",
+      "source_sha256": "4221a44046a8b9c5a4160e76b8c999da99c81561644bed1bd184e90f2fc049d5",
+      "source_size_bytes": 42051,
+      "transformation": "byte-identical copy"
+    },
+    "tools/collect_cloudtrail_evidence.py": {
+      "kind": "py",
+      "sha256": "db15a14f9c149c013b4d56d238c9384212182ebfd8a4cd8e7e69448e06dd81f9",
+      "size_bytes": 8645,
+      "source_path": "scripts/collect_cloudtrail_evidence.py",
+      "source_sha256": "db15a14f9c149c013b4d56d238c9384212182ebfd8a4cd8e7e69448e06dd81f9",
+      "source_size_bytes": 8645,
+      "transformation": "byte-identical copy"
+    },
+    "tools/competition_evidence.py": {
+      "kind": "py",
+      "sha256": "68853210e54d08bff585bb5b4026ff3d93f6e8261f80c42d3a55a1778fbbccb2",
+      "size_bytes": 26699,
+      "source_path": "src/deadlineai/competition_evidence.py",
+      "source_sha256": "68853210e54d08bff585bb5b4026ff3d93f6e8261f80c42d3a55a1778fbbccb2",
+      "source_size_bytes": 26699,
+      "transformation": "byte-identical copy"
+    }
+  },
+  "benchmark_identity": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "runtime_artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "timing_scope": "decoded_rgb_to_decision"
+  },
+  "competition": "Arm AI Optimization Challenge \u2014 Physical AI",
+  "dataset": {
+    "frame_count": 163614,
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "identifier": "crossing-v1@1.0.0",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "sequence_count": 198,
+    "sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359"
+  },
+  "git_commit": "7c8c8e3a564c02a2fca65870895aa87a289afcb9",
+  "git_tag": "competition-benchmark-final",
+  "int8": {
+    "candidate_runs": [
+      "executorch_int8",
+      "onnxruntime_int8"
+    ],
+    "guardrails": {
+      "auprc_max_relative_drop": 0.01,
+      "crossing_recall_max_absolute_drop": 0.01,
+      "event_recall_max_absolute_drop": 0.0,
+      "f1_max_absolute_drop": 0.01
+    },
+    "outcomes": {
+      "executorch_int8": {
+        "failed_guardrails": [
+          "crossing_recall",
+          "event_recall",
+          "auprc",
+          "f1"
+        ],
+        "promotion_status": "REJECTED"
+      },
+      "onnxruntime_int8": {
+        "failed_guardrails": [
+          "crossing_recall",
+          "event_recall",
+          "auprc",
+          "f1"
+        ],
+        "promotion_status": "REJECTED"
+      }
+    },
+    "reference_run": "validation_eager"
+  },
+  "model": {
+    "architecture": "mobilenet_v3_small",
+    "checkpoint_local_path": "results/crossing/training-final/best.pt",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d"
+  },
+  "platforms": {
+    "graviton4": {
+      "record": "graviton4/platform.json"
+    },
+    "m1_max": {
+      "record": "m1-max/platform.json"
+    }
+  },
+  "privacy": {
+    "aws_credentials_or_private_keys_included": false,
+    "checkpoint_or_pte_included": false,
+    "cloudtrail_public_copy_is_sanitized": true,
+    "public_safe": true,
+    "source_dataset_included": false
+  },
+  "project": "DeadlineAI",
+  "quality_verification": {
+    "cross_hardware_eager_state_mismatches": 87,
+    "graviton_within_platform_state_mismatches": 0,
+    "m1_within_platform_state_mismatches": 0
+  },
+  "reports": {
+    "cross_platform_json": "reports/arm_cross_platform_validation.json",
+    "cross_platform_markdown": "reports/ARM_CROSS_PLATFORM_VALIDATION.md"
+  },
+  "runs": {
+    "executorch_int8": {
+      "config": "int8/executorch-xnnpack/config.json",
+      "environment": "int8/executorch-xnnpack/environment.json",
+      "events": "int8/executorch-xnnpack/events.jsonl",
+      "raw": "int8/executorch-xnnpack/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "d7f74be2c9b180926b1380528308f9a2fd31fe74e4c47984613dc37a8b040ab5",
+      "raw_source_size_bytes": 40629160,
+      "split": "validation",
+      "summary": "int8/executorch-xnnpack/summary.json",
+      "summary_csv": "int8/executorch-xnnpack/summary.csv"
+    },
+    "graviton_eager": {
+      "config": "graviton4/eager/config.json",
+      "environment": "graviton4/eager/environment.json",
+      "events": "graviton4/eager/events.jsonl",
+      "raw": "graviton4/eager/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "f0191e21fa225d62b118cb9be0e5e005367d6d74efaef06f0fb27b4c0d90f609",
+      "raw_source_size_bytes": 41733394,
+      "split": "test",
+      "summary": "graviton4/eager/summary.json",
+      "summary_csv": "graviton4/eager/summary.csv"
+    },
+    "graviton_xnnpack": {
+      "config": "graviton4/xnnpack/config.json",
+      "environment": "graviton4/xnnpack/environment.json",
+      "events": "graviton4/xnnpack/events.jsonl",
+      "raw": "graviton4/xnnpack/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "54ff6452dd3edabb41dad48edc60b509e15704354b3ffa95787a0c7c901cdfa9",
+      "raw_source_size_bytes": 41731479,
+      "split": "test",
+      "summary": "graviton4/xnnpack/summary.json",
+      "summary_csv": "graviton4/xnnpack/summary.csv"
+    },
+    "m1_eager": {
+      "config": "m1-max/eager/config.json",
+      "environment": "m1-max/eager/environment.json",
+      "events": "m1-max/eager/events.jsonl",
+      "raw": "m1-max/eager/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "92b9ee6347c5d7a7dfb629e10fd6885e95b1afbd5ef924bcb964e50182102938",
+      "raw_source_size_bytes": 41928475,
+      "split": "test",
+      "summary": "m1-max/eager/summary.json",
+      "summary_csv": "m1-max/eager/summary.csv"
+    },
+    "m1_xnnpack": {
+      "config": "m1-max/xnnpack/config.json",
+      "environment": "m1-max/xnnpack/environment.json",
+      "events": "m1-max/xnnpack/events.jsonl",
+      "raw": "m1-max/xnnpack/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "fedcee0cb8517811198e164dfd829dce8002dd5f515ea5c051430e762ebd7b07",
+      "raw_source_size_bytes": 41744951,
+      "split": "test",
+      "summary": "m1-max/xnnpack/summary.json",
+      "summary_csv": "m1-max/xnnpack/summary.csv"
+    },
+    "onnxruntime_int8": {
+      "config": "int8/onnxruntime/config.json",
+      "environment": "int8/onnxruntime/environment.json",
+      "events": "int8/onnxruntime/events.jsonl",
+      "raw": "int8/onnxruntime/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "27d9dd7c4d5fa8973e9b334985868dabfa02f37502546df70c8bb26326405a25",
+      "raw_source_size_bytes": 40737197,
+      "split": "validation",
+      "summary": "int8/onnxruntime/summary.json",
+      "summary_csv": "int8/onnxruntime/summary.csv"
+    },
+    "validation_eager": {
+      "config": "int8/reference-eager/config.json",
+      "environment": "int8/reference-eager/environment.json",
+      "events": "int8/reference-eager/events.jsonl",
+      "raw": "int8/reference-eager/raw/raw_frames.jsonl.gz",
+      "raw_source_sha256": "750e916cfb1e7136c0525a6056b6f5ff7d6852ed3447ad8e0780bbd65020eeb1",
+      "raw_source_size_bytes": 40966197,
+      "split": "validation",
+      "summary": "int8/reference-eager/summary.json",
+      "summary_csv": "int8/reference-eager/summary.csv"
+    }
+  },
+  "runtime": {
+    "artifact_local_path": "results/crossing/artifacts/executorch-fp32/model.pte",
+    "artifact_sha256": "7e298540489d4a74b655958436bef6d09b7cee76c8e69f0906f515a911f48fc2",
+    "backend": "ExecuTorch/XNNPACK"
+  },
+  "schema_version": 1,
+  "split": {
+    "seed": 20260810,
+    "sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  }
+}

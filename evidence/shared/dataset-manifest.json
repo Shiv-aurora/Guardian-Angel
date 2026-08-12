@@ -1,0 +1,1420 @@
+{
+  "dataset_name": "crossing-v1",
+  "dataset_version": "1.0.0",
+  "label_semantics": {
+    "0": "not crossing in the current frame",
+    "1": "at least one pedestrian actively crossing in the current frame",
+    "derived_actions": false,
+    "future_labels_used": false
+  },
+  "nominal_fps": 30.0,
+  "schema_version": 1,
+  "sequences": [
+    {
+      "id": "001c316f-316f-4166-9b33-fccc1ad22209-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/001c316f-316f-4166-9b33-fccc1ad22209-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "001c316f-316f-4166-9b33-fccc1ad22209-0"
+    },
+    {
+      "id": "00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "00bea53a-6f7b-411d-b7ab-4fdcc7029a04-0"
+    },
+    {
+      "id": "06680cc2-c1d8-4932-bbce-1188f6126e0c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/06680cc2-c1d8-4932-bbce-1188f6126e0c-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "06680cc2-c1d8-4932-bbce-1188f6126e0c-0"
+    },
+    {
+      "id": "06be7b38-bd37-403c-a7b1-b6d9ef7f61dd-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/06be7b38-bd37-403c-a7b1-b6d9ef7f61dd-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "06be7b38-bd37-403c-a7b1-b6d9ef7f61dd-0"
+    },
+    {
+      "id": "09461d9f-2452-41a1-94aa-02e3c6487100-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/09461d9f-2452-41a1-94aa-02e3c6487100-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "09461d9f-2452-41a1-94aa-02e3c6487100-0"
+    },
+    {
+      "id": "09c4e172-f1ec-49e3-9218-d907c21d1c01-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/09c4e172-f1ec-49e3-9218-d907c21d1c01-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "09c4e172-f1ec-49e3-9218-d907c21d1c01-0"
+    },
+    {
+      "id": "09e9c118-a282-448c-9ecc-18dd1433e018-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/09e9c118-a282-448c-9ecc-18dd1433e018-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "09e9c118-a282-448c-9ecc-18dd1433e018-0"
+    },
+    {
+      "id": "0a7f082a-898c-475a-875c-26fc6c4aea0b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/0a7f082a-898c-475a-875c-26fc6c4aea0b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "0a7f082a-898c-475a-875c-26fc6c4aea0b-0"
+    },
+    {
+      "id": "0b2e4e80-e9d7-4c27-9f79-9b9470583126-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/0b2e4e80-e9d7-4c27-9f79-9b9470583126-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "0b2e4e80-e9d7-4c27-9f79-9b9470583126-0"
+    },
+    {
+      "id": "0b66f7fe-f0b6-4fa6-b168-9f2beab86346-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/0b66f7fe-f0b6-4fa6-b168-9f2beab86346-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "0b66f7fe-f0b6-4fa6-b168-9f2beab86346-0"
+    },
+    {
+      "id": "0c00a5c8-93aa-4ebb-a5e8-9ad8dae7e2a4-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/0c00a5c8-93aa-4ebb-a5e8-9ad8dae7e2a4-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "0c00a5c8-93aa-4ebb-a5e8-9ad8dae7e2a4-0"
+    },
+    {
+      "id": "0f559848-4bfe-47de-b4cc-9f23061a6fb2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/0f559848-4bfe-47de-b4cc-9f23061a6fb2-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "0f559848-4bfe-47de-b4cc-9f23061a6fb2-0"
+    },
+    {
+      "id": "10c8a8e7-5837-4fc7-a498-27ffe9559f24-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/10c8a8e7-5837-4fc7-a498-27ffe9559f24-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "10c8a8e7-5837-4fc7-a498-27ffe9559f24-0"
+    },
+    {
+      "id": "10f62124-ca27-4e3e-92bf-d29539599807-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/10f62124-ca27-4e3e-92bf-d29539599807-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "10f62124-ca27-4e3e-92bf-d29539599807-0"
+    },
+    {
+      "id": "11cda51f-725d-4bb1-b265-7ced73476928-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/11cda51f-725d-4bb1-b265-7ced73476928-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "11cda51f-725d-4bb1-b265-7ced73476928-0"
+    },
+    {
+      "id": "13af4c21-4b89-47a6-98df-ef5c938aac14-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/13af4c21-4b89-47a6-98df-ef5c938aac14-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "13af4c21-4b89-47a6-98df-ef5c938aac14-0"
+    },
+    {
+      "id": "1418112d-ea15-4ec1-861d-266d82445d76-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/1418112d-ea15-4ec1-861d-266d82445d76-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "1418112d-ea15-4ec1-861d-266d82445d76-0"
+    },
+    {
+      "id": "141ab61e-9d2b-40d9-a832-82499b971f65-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/141ab61e-9d2b-40d9-a832-82499b971f65-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "141ab61e-9d2b-40d9-a832-82499b971f65-0"
+    },
+    {
+      "id": "1921a03a-d18e-4c89-bf36-22ef5d4f841d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/1921a03a-d18e-4c89-bf36-22ef5d4f841d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "1921a03a-d18e-4c89-bf36-22ef5d4f841d-0"
+    },
+    {
+      "id": "1c674b60-78ec-4686-b634-482f0e4125f0-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/1c674b60-78ec-4686-b634-482f0e4125f0-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "1c674b60-78ec-4686-b634-482f0e4125f0-0"
+    },
+    {
+      "id": "1d39ab14-96dd-4de7-8e84-f0c52de337e8-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/1d39ab14-96dd-4de7-8e84-f0c52de337e8-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "1d39ab14-96dd-4de7-8e84-f0c52de337e8-0"
+    },
+    {
+      "id": "1e085753-80f0-4043-89c5-71a12b6239d5-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/1e085753-80f0-4043-89c5-71a12b6239d5-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "1e085753-80f0-4043-89c5-71a12b6239d5-0"
+    },
+    {
+      "id": "20275750-ff91-4a5c-9457-b4ddbfb4118e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/20275750-ff91-4a5c-9457-b4ddbfb4118e-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "20275750-ff91-4a5c-9457-b4ddbfb4118e-0"
+    },
+    {
+      "id": "202af555-d489-41dd-8c97-87b79959b631-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/202af555-d489-41dd-8c97-87b79959b631-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "202af555-d489-41dd-8c97-87b79959b631-0"
+    },
+    {
+      "id": "20e78418-7269-416b-9cdd-edd93f11e15c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/20e78418-7269-416b-9cdd-edd93f11e15c-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "20e78418-7269-416b-9cdd-edd93f11e15c-0"
+    },
+    {
+      "id": "22198f36-8661-433c-ae69-7a264ce4f5a2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/22198f36-8661-433c-ae69-7a264ce4f5a2-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "22198f36-8661-433c-ae69-7a264ce4f5a2-0"
+    },
+    {
+      "id": "23a9822b-9d1a-4404-9e60-7723e45d6876-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/23a9822b-9d1a-4404-9e60-7723e45d6876-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "23a9822b-9d1a-4404-9e60-7723e45d6876-0"
+    },
+    {
+      "id": "24a255d2-b839-4659-9e0d-4dad3a04b956-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/24a255d2-b839-4659-9e0d-4dad3a04b956-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "24a255d2-b839-4659-9e0d-4dad3a04b956-0"
+    },
+    {
+      "id": "255bbade-922e-4f05-9a49-d6afdc793925-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/255bbade-922e-4f05-9a49-d6afdc793925-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "255bbade-922e-4f05-9a49-d6afdc793925-0"
+    },
+    {
+      "id": "26b2c0e6-608c-487f-aed9-e890944aec13-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/26b2c0e6-608c-487f-aed9-e890944aec13-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "26b2c0e6-608c-487f-aed9-e890944aec13-0"
+    },
+    {
+      "id": "2902f157-dd95-4b87-963a-e6dcb24ccbac-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2902f157-dd95-4b87-963a-e6dcb24ccbac-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2902f157-dd95-4b87-963a-e6dcb24ccbac-0"
+    },
+    {
+      "id": "2abc417b-fe06-4b07-975f-74a5a012c50c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2abc417b-fe06-4b07-975f-74a5a012c50c-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2abc417b-fe06-4b07-975f-74a5a012c50c-0"
+    },
+    {
+      "id": "2dcedbe7-bcbd-4e42-bb14-98bd992874ca-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2dcedbe7-bcbd-4e42-bb14-98bd992874ca-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2dcedbe7-bcbd-4e42-bb14-98bd992874ca-0"
+    },
+    {
+      "id": "2e82a61f-ccdf-4538-a8d9-3965d23cbe7f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2e82a61f-ccdf-4538-a8d9-3965d23cbe7f-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2e82a61f-ccdf-4538-a8d9-3965d23cbe7f-0"
+    },
+    {
+      "id": "2ee59867-fda1-44bf-bfc9-1bf55591115d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2ee59867-fda1-44bf-bfc9-1bf55591115d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2ee59867-fda1-44bf-bfc9-1bf55591115d-0"
+    },
+    {
+      "id": "2fc2c7dc-1fa0-47c2-bacb-f8032e0c2069-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/2fc2c7dc-1fa0-47c2-bacb-f8032e0c2069-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "2fc2c7dc-1fa0-47c2-bacb-f8032e0c2069-0"
+    },
+    {
+      "id": "34d81d01-5f4a-495e-911b-75120c2a4ff1-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/34d81d01-5f4a-495e-911b-75120c2a4ff1-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "34d81d01-5f4a-495e-911b-75120c2a4ff1-0"
+    },
+    {
+      "id": "39b4f4b3-59a7-4df6-9a91-a39eee8bed3d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/39b4f4b3-59a7-4df6-9a91-a39eee8bed3d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "39b4f4b3-59a7-4df6-9a91-a39eee8bed3d-0"
+    },
+    {
+      "id": "3a9c217f-e1fd-44cc-861b-2e22057c86dc-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/3a9c217f-e1fd-44cc-861b-2e22057c86dc-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "3a9c217f-e1fd-44cc-861b-2e22057c86dc-0"
+    },
+    {
+      "id": "3b9a23af-d80f-457b-a196-7808ad936068-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/3b9a23af-d80f-457b-a196-7808ad936068-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "3b9a23af-d80f-457b-a196-7808ad936068-0"
+    },
+    {
+      "id": "3cbcb214-621d-406b-925f-923d2f364401-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/3cbcb214-621d-406b-925f-923d2f364401-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "3cbcb214-621d-406b-925f-923d2f364401-0"
+    },
+    {
+      "id": "43a11e17-0118-486b-bb96-9ba04281b24d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/43a11e17-0118-486b-bb96-9ba04281b24d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "43a11e17-0118-486b-bb96-9ba04281b24d-0"
+    },
+    {
+      "id": "43e60453-054e-4d62-905e-427c8e0ce8e3-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/43e60453-054e-4d62-905e-427c8e0ce8e3-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "43e60453-054e-4d62-905e-427c8e0ce8e3-0"
+    },
+    {
+      "id": "48ab6ebc-16d6-4b58-82b2-9c78c4d749cb-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/48ab6ebc-16d6-4b58-82b2-9c78c4d749cb-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "48ab6ebc-16d6-4b58-82b2-9c78c4d749cb-0"
+    },
+    {
+      "id": "4a022041-d4ac-485b-a58b-4d8ce25fc5f2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4a022041-d4ac-485b-a58b-4d8ce25fc5f2-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4a022041-d4ac-485b-a58b-4d8ce25fc5f2-0"
+    },
+    {
+      "id": "4b0f21e7-4272-43a2-a9fa-8d6e7a571f47-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4b0f21e7-4272-43a2-a9fa-8d6e7a571f47-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4b0f21e7-4272-43a2-a9fa-8d6e7a571f47-0"
+    },
+    {
+      "id": "4d0657f7-fcd3-471c-88f9-cfe4437fda9c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4d0657f7-fcd3-471c-88f9-cfe4437fda9c-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4d0657f7-fcd3-471c-88f9-cfe4437fda9c-0"
+    },
+    {
+      "id": "4df0012f-dd7e-4eeb-a456-6014886efb2d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4df0012f-dd7e-4eeb-a456-6014886efb2d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4df0012f-dd7e-4eeb-a456-6014886efb2d-0"
+    },
+    {
+      "id": "4f60b052-4f90-4a6c-8490-b0429845ef53-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4f60b052-4f90-4a6c-8490-b0429845ef53-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4f60b052-4f90-4a6c-8490-b0429845ef53-0"
+    },
+    {
+      "id": "4f60bdea-4147-40b9-b560-cad6aea289ef-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4f60bdea-4147-40b9-b560-cad6aea289ef-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4f60bdea-4147-40b9-b560-cad6aea289ef-0"
+    },
+    {
+      "id": "4fff93c6-5259-4685-b367-2b2c1a024fe8-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/4fff93c6-5259-4685-b367-2b2c1a024fe8-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "4fff93c6-5259-4685-b367-2b2c1a024fe8-0"
+    },
+    {
+      "id": "50bca079-bef5-40b3-b7cf-6d36bf0e54e7-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/50bca079-bef5-40b3-b7cf-6d36bf0e54e7-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "50bca079-bef5-40b3-b7cf-6d36bf0e54e7-0"
+    },
+    {
+      "id": "51519205-a596-4bc3-b3ea-1d6bd1cf2bb1-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/51519205-a596-4bc3-b3ea-1d6bd1cf2bb1-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "51519205-a596-4bc3-b3ea-1d6bd1cf2bb1-0"
+    },
+    {
+      "id": "55a28951-19dd-49a7-9983-633fd5a226c9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/55a28951-19dd-49a7-9983-633fd5a226c9-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "55a28951-19dd-49a7-9983-633fd5a226c9-0"
+    },
+    {
+      "id": "5804ec28-3244-4a62-883a-0f7e4fb64e5b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/5804ec28-3244-4a62-883a-0f7e4fb64e5b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "5804ec28-3244-4a62-883a-0f7e4fb64e5b-0"
+    },
+    {
+      "id": "59a5b083-c7a6-46b4-8f0d-f13b99a4c87d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/59a5b083-c7a6-46b4-8f0d-f13b99a4c87d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "59a5b083-c7a6-46b4-8f0d-f13b99a4c87d-0"
+    },
+    {
+      "id": "5c1fcc67-12f2-412e-995c-3a821624820a-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/5c1fcc67-12f2-412e-995c-3a821624820a-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "5c1fcc67-12f2-412e-995c-3a821624820a-0"
+    },
+    {
+      "id": "5c41297a-cad7-4ccd-bf4a-de0399165665-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/5c41297a-cad7-4ccd-bf4a-de0399165665-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "5c41297a-cad7-4ccd-bf4a-de0399165665-0"
+    },
+    {
+      "id": "5c837d79-e700-485d-9ead-8ae4ff0f8eca-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/5c837d79-e700-485d-9ead-8ae4ff0f8eca-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "5c837d79-e700-485d-9ead-8ae4ff0f8eca-0"
+    },
+    {
+      "id": "5caabcbc-9ed1-4f59-bcae-bd1838d0b37a-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/5caabcbc-9ed1-4f59-bcae-bd1838d0b37a-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "5caabcbc-9ed1-4f59-bcae-bd1838d0b37a-0"
+    },
+    {
+      "id": "6644660b-fb73-42d4-9a7b-5d219c49bf3b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/6644660b-fb73-42d4-9a7b-5d219c49bf3b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "6644660b-fb73-42d4-9a7b-5d219c49bf3b-0"
+    },
+    {
+      "id": "67aa1f9b-a669-4e55-a91b-7ab03be49a51-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/67aa1f9b-a669-4e55-a91b-7ab03be49a51-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "67aa1f9b-a669-4e55-a91b-7ab03be49a51-0"
+    },
+    {
+      "id": "6b116090-6714-42c7-ab66-7d0b3f03e635-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/6b116090-6714-42c7-ab66-7d0b3f03e635-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "6b116090-6714-42c7-ab66-7d0b3f03e635-0"
+    },
+    {
+      "id": "6c487fa4-0c2c-41ea-bb59-3874b842762b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/6c487fa4-0c2c-41ea-bb59-3874b842762b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "6c487fa4-0c2c-41ea-bb59-3874b842762b-0"
+    },
+    {
+      "id": "6e2773fc-b4c4-43a8-8e1a-035a49886864-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/6e2773fc-b4c4-43a8-8e1a-035a49886864-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "6e2773fc-b4c4-43a8-8e1a-035a49886864-0"
+    },
+    {
+      "id": "70f5662f-8ff4-4b9f-adbb-0a75a08cf590-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/70f5662f-8ff4-4b9f-adbb-0a75a08cf590-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "70f5662f-8ff4-4b9f-adbb-0a75a08cf590-0"
+    },
+    {
+      "id": "73b0e331-079c-4e4c-a79e-b5f4dafd4c92-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/73b0e331-079c-4e4c-a79e-b5f4dafd4c92-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "73b0e331-079c-4e4c-a79e-b5f4dafd4c92-0"
+    },
+    {
+      "id": "775a0340-3492-4bd7-a3a2-554e825c39f7-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/775a0340-3492-4bd7-a3a2-554e825c39f7-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "775a0340-3492-4bd7-a3a2-554e825c39f7-0"
+    },
+    {
+      "id": "77f7d11e-1b5e-4c11-a233-e45b0c30bb6b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/77f7d11e-1b5e-4c11-a233-e45b0c30bb6b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "77f7d11e-1b5e-4c11-a233-e45b0c30bb6b-0"
+    },
+    {
+      "id": "78e3fb67-90d8-4f41-8d72-bf01535c7a0f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/78e3fb67-90d8-4f41-8d72-bf01535c7a0f-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "78e3fb67-90d8-4f41-8d72-bf01535c7a0f-0"
+    },
+    {
+      "id": "79a11687-b694-4196-ad35-f04c5b505bb0-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/79a11687-b694-4196-ad35-f04c5b505bb0-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "79a11687-b694-4196-ad35-f04c5b505bb0-0"
+    },
+    {
+      "id": "7c8ed427-0dc5-4545-b93d-7fe41cc6cede-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/7c8ed427-0dc5-4545-b93d-7fe41cc6cede-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "7c8ed427-0dc5-4545-b93d-7fe41cc6cede-0"
+    },
+    {
+      "id": "818d7267-e973-44d2-b626-6a7877ac90cf-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/818d7267-e973-44d2-b626-6a7877ac90cf-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "818d7267-e973-44d2-b626-6a7877ac90cf-0"
+    },
+    {
+      "id": "829669cb-c62e-43ec-acd8-36d2402b699d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/829669cb-c62e-43ec-acd8-36d2402b699d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "829669cb-c62e-43ec-acd8-36d2402b699d-0"
+    },
+    {
+      "id": "83fb2cc0-8e2a-46e7-8102-101e4695f142-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/83fb2cc0-8e2a-46e7-8102-101e4695f142-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "83fb2cc0-8e2a-46e7-8102-101e4695f142-0"
+    },
+    {
+      "id": "8521a81c-a538-4c9c-ad38-61547b348e1e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/8521a81c-a538-4c9c-ad38-61547b348e1e-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "8521a81c-a538-4c9c-ad38-61547b348e1e-0"
+    },
+    {
+      "id": "87f95945-05e9-48d7-aba9-d648aad47b3f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/87f95945-05e9-48d7-aba9-d648aad47b3f-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "87f95945-05e9-48d7-aba9-d648aad47b3f-0"
+    },
+    {
+      "id": "8a7905f2-6777-4ec7-afff-038a49e1bce3-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/8a7905f2-6777-4ec7-afff-038a49e1bce3-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "8a7905f2-6777-4ec7-afff-038a49e1bce3-0"
+    },
+    {
+      "id": "8ad08ae4-aeac-415e-8953-f013cdfc37fe-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/8ad08ae4-aeac-415e-8953-f013cdfc37fe-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "8ad08ae4-aeac-415e-8953-f013cdfc37fe-0"
+    },
+    {
+      "id": "8f6e2b63-448f-4980-ac93-2c5e32fa818e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/8f6e2b63-448f-4980-ac93-2c5e32fa818e-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "8f6e2b63-448f-4980-ac93-2c5e32fa818e-0"
+    },
+    {
+      "id": "90e639d3-7a57-4ea9-9f84-85b575efa21f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/90e639d3-7a57-4ea9-9f84-85b575efa21f-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "90e639d3-7a57-4ea9-9f84-85b575efa21f-0"
+    },
+    {
+      "id": "91d37f02-088a-4e28-a5ec-65b817d5b679-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/91d37f02-088a-4e28-a5ec-65b817d5b679-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "91d37f02-088a-4e28-a5ec-65b817d5b679-0"
+    },
+    {
+      "id": "92307cdd-cf4f-43aa-9e7f-0b193ba07b63-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/92307cdd-cf4f-43aa-9e7f-0b193ba07b63-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "92307cdd-cf4f-43aa-9e7f-0b193ba07b63-0"
+    },
+    {
+      "id": "931f88db-c04f-4141-a4cd-8fc0ad12a7d4-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/931f88db-c04f-4141-a4cd-8fc0ad12a7d4-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "931f88db-c04f-4141-a4cd-8fc0ad12a7d4-0"
+    },
+    {
+      "id": "96a8c9c2-5f40-435a-9552-80682a58f2be-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/96a8c9c2-5f40-435a-9552-80682a58f2be-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "96a8c9c2-5f40-435a-9552-80682a58f2be-0"
+    },
+    {
+      "id": "9880de69-a2e2-46e1-8272-2477f4b953b2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9880de69-a2e2-46e1-8272-2477f4b953b2-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9880de69-a2e2-46e1-8272-2477f4b953b2-0"
+    },
+    {
+      "id": "99a669a0-7269-4a86-8481-536ba6d541d5-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/99a669a0-7269-4a86-8481-536ba6d541d5-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "99a669a0-7269-4a86-8481-536ba6d541d5-0"
+    },
+    {
+      "id": "9a12cc0d-6a38-42fc-946d-6d69e2bf5ddb-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9a12cc0d-6a38-42fc-946d-6d69e2bf5ddb-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9a12cc0d-6a38-42fc-946d-6d69e2bf5ddb-0"
+    },
+    {
+      "id": "9bd9deb4-52ab-450f-a8c0-d43d4f207f45-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9bd9deb4-52ab-450f-a8c0-d43d4f207f45-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9bd9deb4-52ab-450f-a8c0-d43d4f207f45-0"
+    },
+    {
+      "id": "9dbceb91-3bfc-4953-82de-9d531c632931-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9dbceb91-3bfc-4953-82de-9d531c632931-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9dbceb91-3bfc-4953-82de-9d531c632931-0"
+    },
+    {
+      "id": "9de791dd-283a-4766-98b5-828e8a64abef-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9de791dd-283a-4766-98b5-828e8a64abef-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9de791dd-283a-4766-98b5-828e8a64abef-0"
+    },
+    {
+      "id": "9e78931b-4516-40bf-8848-3f668b53f4c5-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9e78931b-4516-40bf-8848-3f668b53f4c5-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9e78931b-4516-40bf-8848-3f668b53f4c5-0"
+    },
+    {
+      "id": "9fa2e9ce-e006-4b32-aae3-f45af920577e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/9fa2e9ce-e006-4b32-aae3-f45af920577e-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "9fa2e9ce-e006-4b32-aae3-f45af920577e-0"
+    },
+    {
+      "id": "ab22f5cf-42a7-4abb-8c96-672479eed19b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/ab22f5cf-42a7-4abb-8c96-672479eed19b-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "ab22f5cf-42a7-4abb-8c96-672479eed19b-0"
+    },
+    {
+      "id": "b705cb3a-ebac-465b-a809-30e2317cadd7-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/b705cb3a-ebac-465b-a809-30e2317cadd7-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "b705cb3a-ebac-465b-a809-30e2317cadd7-0"
+    },
+    {
+      "id": "bb0e8bf1-2413-49c8-b240-2003410f1f7a-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/bb0e8bf1-2413-49c8-b240-2003410f1f7a-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "bb0e8bf1-2413-49c8-b240-2003410f1f7a-0"
+    },
+    {
+      "id": "c72027d6-6c64-4b7c-9768-d32d7322faad-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/c72027d6-6c64-4b7c-9768-d32d7322faad-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "c72027d6-6c64-4b7c-9768-d32d7322faad-0"
+    },
+    {
+      "id": "c786957e-525a-4300-a18a-13efaf3a04bd-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/c786957e-525a-4300-a18a-13efaf3a04bd-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "c786957e-525a-4300-a18a-13efaf3a04bd-0"
+    },
+    {
+      "id": "cefe5ee9-bc5c-4f5c-87a8-38112a3d6fc5-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/cefe5ee9-bc5c-4f5c-87a8-38112a3d6fc5-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "cefe5ee9-bc5c-4f5c-87a8-38112a3d6fc5-0"
+    },
+    {
+      "id": "d2ec3df5-dcc1-433f-9cc5-95c495802aef-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/d2ec3df5-dcc1-433f-9cc5-95c495802aef-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "d2ec3df5-dcc1-433f-9cc5-95c495802aef-0"
+    },
+    {
+      "id": "d6cb5a8e-3d46-4bc5-8cad-215daa537fbc-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/d6cb5a8e-3d46-4bc5-8cad-215daa537fbc-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "d6cb5a8e-3d46-4bc5-8cad-215daa537fbc-0"
+    },
+    {
+      "id": "d80717b9-d27e-406f-b17e-7fa22f2d8785-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/d80717b9-d27e-406f-b17e-7fa22f2d8785-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "d80717b9-d27e-406f-b17e-7fa22f2d8785-0"
+    },
+    {
+      "id": "de30fd41-dd10-4da5-930e-1a9c89a1c8ab-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/de30fd41-dd10-4da5-930e-1a9c89a1c8ab-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "de30fd41-dd10-4da5-930e-1a9c89a1c8ab-0"
+    },
+    {
+      "id": "e08b07a2-0233-409c-b14c-43c6ec97cd56-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e08b07a2-0233-409c-b14c-43c6ec97cd56-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e08b07a2-0233-409c-b14c-43c6ec97cd56-0"
+    },
+    {
+      "id": "e542bf9f-32b2-48ad-9b8e-479ad6911f4d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e542bf9f-32b2-48ad-9b8e-479ad6911f4d-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e542bf9f-32b2-48ad-9b8e-479ad6911f4d-0"
+    },
+    {
+      "id": "e5be714f-e8c2-41be-8f7d-60422e23aa37-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e5be714f-e8c2-41be-8f7d-60422e23aa37-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e5be714f-e8c2-41be-8f7d-60422e23aa37-0"
+    },
+    {
+      "id": "e63882c5-629b-411a-8af5-e529fd68ec08-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e63882c5-629b-411a-8af5-e529fd68ec08-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e63882c5-629b-411a-8af5-e529fd68ec08-0"
+    },
+    {
+      "id": "e68d0997-2172-424b-8c2e-26c8714a1fc6-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e68d0997-2172-424b-8c2e-26c8714a1fc6-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e68d0997-2172-424b-8c2e-26c8714a1fc6-0"
+    },
+    {
+      "id": "e6c12924-1ff4-4a9a-b471-32134d02c0ac-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e6c12924-1ff4-4a9a-b471-32134d02c0ac-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e6c12924-1ff4-4a9a-b471-32134d02c0ac-0"
+    },
+    {
+      "id": "e7fbea07-82af-4fa2-a83f-38022c68ce65-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e7fbea07-82af-4fa2-a83f-38022c68ce65-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e7fbea07-82af-4fa2-a83f-38022c68ce65-0"
+    },
+    {
+      "id": "e8cf863f-7292-4de6-a598-de18ca132be9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/e8cf863f-7292-4de6-a598-de18ca132be9-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "e8cf863f-7292-4de6-a598-de18ca132be9-0"
+    },
+    {
+      "id": "ec169130-b570-40aa-b5d0-89fdf61aa2b8-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/ec169130-b570-40aa-b5d0-89fdf61aa2b8-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "ec169130-b570-40aa-b5d0-89fdf61aa2b8-0"
+    },
+    {
+      "id": "f2c94191-6ab5-4fe4-bc42-4afbf2dc1983-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/f2c94191-6ab5-4fe4-bc42-4afbf2dc1983-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "f2c94191-6ab5-4fe4-bc42-4afbf2dc1983-0"
+    },
+    {
+      "id": "f492f69a-4b13-4820-ae91-6640bf50d32a-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/f492f69a-4b13-4820-ae91-6640bf50d32a-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "f492f69a-4b13-4820-ae91-6640bf50d32a-0"
+    },
+    {
+      "id": "f7f95fb7-f5ec-4385-94f0-deacb0c88070-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/f7f95fb7-f5ec-4385-94f0-deacb0c88070-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "f7f95fb7-f5ec-4385-94f0-deacb0c88070-0"
+    },
+    {
+      "id": "fdd3f382-dc1f-413d-9bf3-a7721a004ed2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/fdd3f382-dc1f-413d-9bf3-a7721a004ed2-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "fdd3f382-dc1f-413d-9bf3-a7721a004ed2-0"
+    },
+    {
+      "id": "fe3a8b32-0c5a-46d8-a539-b09ad0d4ec25-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_rgb/fe3a8b32-0c5a-46d8-a539-b09ad0d4ec25-0",
+      "source_category": "standard",
+      "source_component": "dataset_rgb",
+      "source_sequence_id": "fe3a8b32-0c5a-46d8-a539-b09ad0d4ec25-0"
+    },
+    {
+      "id": "00f30804-1a8f-4733-aab8-d59d584352e9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/00f30804-1a8f-4733-aab8-d59d584352e9-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "00f30804-1a8f-4733-aab8-d59d584352e9-0"
+    },
+    {
+      "id": "01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "01db01aa-876b-4c1e-9cea-be3a6cec6e9f-0"
+    },
+    {
+      "id": "0c1730a2-91c7-4131-b5c4-41e19471561d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/0c1730a2-91c7-4131-b5c4-41e19471561d-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "0c1730a2-91c7-4131-b5c4-41e19471561d-0"
+    },
+    {
+      "id": "0da5382f-49c6-4d1f-96c2-0c8472f2448c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/0da5382f-49c6-4d1f-96c2-0c8472f2448c-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "0da5382f-49c6-4d1f-96c2-0c8472f2448c-0"
+    },
+    {
+      "id": "11c55313-0b51-44f1-8ddb-6fbca9c52532-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/11c55313-0b51-44f1-8ddb-6fbca9c52532-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "11c55313-0b51-44f1-8ddb-6fbca9c52532-0"
+    },
+    {
+      "id": "1277ecc1-4c0b-4fb7-8c3b-3368c4e9ad70-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/1277ecc1-4c0b-4fb7-8c3b-3368c4e9ad70-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "1277ecc1-4c0b-4fb7-8c3b-3368c4e9ad70-0"
+    },
+    {
+      "id": "132cb57b-fbc9-4b15-a8c7-6b2dd1c67be3-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/132cb57b-fbc9-4b15-a8c7-6b2dd1c67be3-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "132cb57b-fbc9-4b15-a8c7-6b2dd1c67be3-0"
+    },
+    {
+      "id": "1c5ce3e2-f17b-4867-825d-e5c5f6eb995f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/1c5ce3e2-f17b-4867-825d-e5c5f6eb995f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "1c5ce3e2-f17b-4867-825d-e5c5f6eb995f-0"
+    },
+    {
+      "id": "1ee018f2-8ab1-4280-8ce9-5a78d7c84fd9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/1ee018f2-8ab1-4280-8ce9-5a78d7c84fd9-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "1ee018f2-8ab1-4280-8ce9-5a78d7c84fd9-0"
+    },
+    {
+      "id": "2038a3e8-d268-48f4-8208-b8bebecfefac-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/2038a3e8-d268-48f4-8208-b8bebecfefac-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "2038a3e8-d268-48f4-8208-b8bebecfefac-0"
+    },
+    {
+      "id": "20b11dab-6d34-4fde-97e3-9c79f8ccb0fd-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/20b11dab-6d34-4fde-97e3-9c79f8ccb0fd-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "20b11dab-6d34-4fde-97e3-9c79f8ccb0fd-0"
+    },
+    {
+      "id": "23b5b3b2-86f6-4693-bd76-5d87675653ac-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/23b5b3b2-86f6-4693-bd76-5d87675653ac-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "23b5b3b2-86f6-4693-bd76-5d87675653ac-0"
+    },
+    {
+      "id": "25dbc96a-e7a8-4e51-80ef-103093571bff-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/25dbc96a-e7a8-4e51-80ef-103093571bff-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "25dbc96a-e7a8-4e51-80ef-103093571bff-0"
+    },
+    {
+      "id": "2781326e-626d-4ad9-b229-683c3abf5d9f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/2781326e-626d-4ad9-b229-683c3abf5d9f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "2781326e-626d-4ad9-b229-683c3abf5d9f-0"
+    },
+    {
+      "id": "27c6a5c6-b4e5-4222-92fb-e5a50a981225-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/27c6a5c6-b4e5-4222-92fb-e5a50a981225-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "27c6a5c6-b4e5-4222-92fb-e5a50a981225-0"
+    },
+    {
+      "id": "2875a7b7-5375-4c55-b076-ed8134038df9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/2875a7b7-5375-4c55-b076-ed8134038df9-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "2875a7b7-5375-4c55-b076-ed8134038df9-0"
+    },
+    {
+      "id": "2f75d6be-3061-417b-9127-0de049ae9d4e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/2f75d6be-3061-417b-9127-0de049ae9d4e-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "2f75d6be-3061-417b-9127-0de049ae9d4e-0"
+    },
+    {
+      "id": "312620ef-affd-4bec-85c8-fcd9dc35ca7d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/312620ef-affd-4bec-85c8-fcd9dc35ca7d-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "312620ef-affd-4bec-85c8-fcd9dc35ca7d-0"
+    },
+    {
+      "id": "34703e26-9207-41b2-abe5-61a9f914a776-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/34703e26-9207-41b2-abe5-61a9f914a776-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "34703e26-9207-41b2-abe5-61a9f914a776-0"
+    },
+    {
+      "id": "34cdcfec-dd0f-4088-8683-a61cbdb3ee48-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/34cdcfec-dd0f-4088-8683-a61cbdb3ee48-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "34cdcfec-dd0f-4088-8683-a61cbdb3ee48-0"
+    },
+    {
+      "id": "373b4dce-0543-4669-987a-41528ac3c1a1-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/373b4dce-0543-4669-987a-41528ac3c1a1-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "373b4dce-0543-4669-987a-41528ac3c1a1-0"
+    },
+    {
+      "id": "37f67660-8611-446d-9829-4b19065a81b1-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/37f67660-8611-446d-9829-4b19065a81b1-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "37f67660-8611-446d-9829-4b19065a81b1-0"
+    },
+    {
+      "id": "3c14fdae-4680-492b-bcf4-d8fff486214b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/3c14fdae-4680-492b-bcf4-d8fff486214b-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "3c14fdae-4680-492b-bcf4-d8fff486214b-0"
+    },
+    {
+      "id": "3f18bd78-d9aa-46e8-88d1-f09ccf99e36f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/3f18bd78-d9aa-46e8-88d1-f09ccf99e36f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "3f18bd78-d9aa-46e8-88d1-f09ccf99e36f-0"
+    },
+    {
+      "id": "3f797829-6733-4e18-8c2a-77f872805786-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/3f797829-6733-4e18-8c2a-77f872805786-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "3f797829-6733-4e18-8c2a-77f872805786-0"
+    },
+    {
+      "id": "410b58ef-0b66-4908-aec4-69686c95a714-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/410b58ef-0b66-4908-aec4-69686c95a714-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "410b58ef-0b66-4908-aec4-69686c95a714-0"
+    },
+    {
+      "id": "44d5a69a-0d5a-4f32-8b25-fccdee6b2c64-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/44d5a69a-0d5a-4f32-8b25-fccdee6b2c64-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "44d5a69a-0d5a-4f32-8b25-fccdee6b2c64-0"
+    },
+    {
+      "id": "4e13da21-30f1-483d-ba53-a6fee3a8b210-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/4e13da21-30f1-483d-ba53-a6fee3a8b210-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "4e13da21-30f1-483d-ba53-a6fee3a8b210-0"
+    },
+    {
+      "id": "52636e3d-b7f2-41e2-b125-05d9d2112cef-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/52636e3d-b7f2-41e2-b125-05d9d2112cef-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "52636e3d-b7f2-41e2-b125-05d9d2112cef-0"
+    },
+    {
+      "id": "53bdd62c-8ae9-4f2e-8eee-52cd9269e439-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/53bdd62c-8ae9-4f2e-8eee-52cd9269e439-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "53bdd62c-8ae9-4f2e-8eee-52cd9269e439-0"
+    },
+    {
+      "id": "5612b3b6-b1d6-49f5-9a6d-75afbbe2ae04-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/5612b3b6-b1d6-49f5-9a6d-75afbbe2ae04-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "5612b3b6-b1d6-49f5-9a6d-75afbbe2ae04-0"
+    },
+    {
+      "id": "590d81cd-e142-4cfc-a1e0-2470d5d8ca3b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/590d81cd-e142-4cfc-a1e0-2470d5d8ca3b-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "590d81cd-e142-4cfc-a1e0-2470d5d8ca3b-0"
+    },
+    {
+      "id": "60024670-23e0-4d58-a970-e644d3a4948b-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/60024670-23e0-4d58-a970-e644d3a4948b-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "60024670-23e0-4d58-a970-e644d3a4948b-0"
+    },
+    {
+      "id": "668d0dcb-3d1d-4c62-a559-24e24a548867-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/668d0dcb-3d1d-4c62-a559-24e24a548867-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "668d0dcb-3d1d-4c62-a559-24e24a548867-0"
+    },
+    {
+      "id": "67107776-5ee8-44b6-bd77-2347332bd893-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/67107776-5ee8-44b6-bd77-2347332bd893-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "67107776-5ee8-44b6-bd77-2347332bd893-0"
+    },
+    {
+      "id": "682298ce-09e6-4bf0-9ab0-abe12f64d901-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/682298ce-09e6-4bf0-9ab0-abe12f64d901-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "682298ce-09e6-4bf0-9ab0-abe12f64d901-0"
+    },
+    {
+      "id": "682e1f20-eeb5-454e-9c41-3184e209e980-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/682e1f20-eeb5-454e-9c41-3184e209e980-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "682e1f20-eeb5-454e-9c41-3184e209e980-0"
+    },
+    {
+      "id": "6b5a0491-1cc8-4bd7-9f75-ee247f8cff33-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/6b5a0491-1cc8-4bd7-9f75-ee247f8cff33-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "6b5a0491-1cc8-4bd7-9f75-ee247f8cff33-0"
+    },
+    {
+      "id": "6b96ad8f-8edc-4652-a24c-39990db57619-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/6b96ad8f-8edc-4652-a24c-39990db57619-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "6b96ad8f-8edc-4652-a24c-39990db57619-0"
+    },
+    {
+      "id": "6df4fbff-46e9-4439-949b-763e38814500-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/6df4fbff-46e9-4439-949b-763e38814500-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "6df4fbff-46e9-4439-949b-763e38814500-0"
+    },
+    {
+      "id": "6fb70e4b-e991-4c02-9df0-fd44ee19cb48-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/6fb70e4b-e991-4c02-9df0-fd44ee19cb48-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "6fb70e4b-e991-4c02-9df0-fd44ee19cb48-0"
+    },
+    {
+      "id": "72ee9246-4116-461f-99e9-0b7849298ab9-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/72ee9246-4116-461f-99e9-0b7849298ab9-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "72ee9246-4116-461f-99e9-0b7849298ab9-0"
+    },
+    {
+      "id": "74166375-3e31-404f-9ad5-77245eea750c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/74166375-3e31-404f-9ad5-77245eea750c-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "74166375-3e31-404f-9ad5-77245eea750c-0"
+    },
+    {
+      "id": "7cd702c3-4d6a-4585-8789-48b801730a2e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/7cd702c3-4d6a-4585-8789-48b801730a2e-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "7cd702c3-4d6a-4585-8789-48b801730a2e-0"
+    },
+    {
+      "id": "81acc5c2-2bb6-4391-9a55-c008075f3a80-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/81acc5c2-2bb6-4391-9a55-c008075f3a80-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "81acc5c2-2bb6-4391-9a55-c008075f3a80-0"
+    },
+    {
+      "id": "8236b3e9-426f-48df-82ec-382cc83a5e16-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/8236b3e9-426f-48df-82ec-382cc83a5e16-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "8236b3e9-426f-48df-82ec-382cc83a5e16-0"
+    },
+    {
+      "id": "8919763c-93a8-4159-abaf-12f03adf3a5d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/8919763c-93a8-4159-abaf-12f03adf3a5d-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "8919763c-93a8-4159-abaf-12f03adf3a5d-0"
+    },
+    {
+      "id": "898d2a93-de8f-470f-a0f8-5c3fa4913199-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/898d2a93-de8f-470f-a0f8-5c3fa4913199-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "898d2a93-de8f-470f-a0f8-5c3fa4913199-0"
+    },
+    {
+      "id": "8bb172f6-c8aa-4b68-8c60-a9ae92df3dc3-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/8bb172f6-c8aa-4b68-8c60-a9ae92df3dc3-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "8bb172f6-c8aa-4b68-8c60-a9ae92df3dc3-0"
+    },
+    {
+      "id": "8cfc06d7-567b-4895-ab24-4085f306471c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/8cfc06d7-567b-4895-ab24-4085f306471c-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "8cfc06d7-567b-4895-ab24-4085f306471c-0"
+    },
+    {
+      "id": "933c4f50-c4ac-4997-bdef-04a5833f0282-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/933c4f50-c4ac-4997-bdef-04a5833f0282-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "933c4f50-c4ac-4997-bdef-04a5833f0282-0"
+    },
+    {
+      "id": "94957f03-b0d4-44f5-aceb-24568b4ab234-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/94957f03-b0d4-44f5-aceb-24568b4ab234-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "94957f03-b0d4-44f5-aceb-24568b4ab234-0"
+    },
+    {
+      "id": "9889974d-7aa6-4cd1-bb91-8ea21052cf6e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/9889974d-7aa6-4cd1-bb91-8ea21052cf6e-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "9889974d-7aa6-4cd1-bb91-8ea21052cf6e-0"
+    },
+    {
+      "id": "99ae6d42-20c6-475a-b1ff-896e86aafb10-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/99ae6d42-20c6-475a-b1ff-896e86aafb10-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "99ae6d42-20c6-475a-b1ff-896e86aafb10-0"
+    },
+    {
+      "id": "9ccf88e6-2a30-4a99-8633-b344f91766c2-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/9ccf88e6-2a30-4a99-8633-b344f91766c2-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "9ccf88e6-2a30-4a99-8633-b344f91766c2-0"
+    },
+    {
+      "id": "a2e0b356-55fe-45dc-b753-1cccae945274-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/a2e0b356-55fe-45dc-b753-1cccae945274-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "a2e0b356-55fe-45dc-b753-1cccae945274-0"
+    },
+    {
+      "id": "a50ba7d5-331f-4684-bd96-3e807fef532f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/a50ba7d5-331f-4684-bd96-3e807fef532f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "a50ba7d5-331f-4684-bd96-3e807fef532f-0"
+    },
+    {
+      "id": "a7e3555c-cbf0-4e99-9bb8-7b01da92d3d7-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/a7e3555c-cbf0-4e99-9bb8-7b01da92d3d7-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "a7e3555c-cbf0-4e99-9bb8-7b01da92d3d7-0"
+    },
+    {
+      "id": "af6ba642-50e7-4bed-8e45-ecad620a8907-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/af6ba642-50e7-4bed-8e45-ecad620a8907-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "af6ba642-50e7-4bed-8e45-ecad620a8907-0"
+    },
+    {
+      "id": "afeb448f-fc1c-4467-80b3-ca89045a9b7d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/afeb448f-fc1c-4467-80b3-ca89045a9b7d-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "afeb448f-fc1c-4467-80b3-ca89045a9b7d-0"
+    },
+    {
+      "id": "c04e4e66-31d4-46e3-a7f8-9b20703b8204-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/c04e4e66-31d4-46e3-a7f8-9b20703b8204-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "c04e4e66-31d4-46e3-a7f8-9b20703b8204-0"
+    },
+    {
+      "id": "c3870f10-c1bd-499d-9817-55b18c495ad4-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/c3870f10-c1bd-499d-9817-55b18c495ad4-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "c3870f10-c1bd-499d-9817-55b18c495ad4-0"
+    },
+    {
+      "id": "c7690c3e-5131-4b6b-98dc-7b6e1511a187-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/c7690c3e-5131-4b6b-98dc-7b6e1511a187-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "c7690c3e-5131-4b6b-98dc-7b6e1511a187-0"
+    },
+    {
+      "id": "c7fd2e73-58b8-4cef-910a-529653662f85-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/c7fd2e73-58b8-4cef-910a-529653662f85-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "c7fd2e73-58b8-4cef-910a-529653662f85-0"
+    },
+    {
+      "id": "cb07fe63-312d-4092-b279-74189b0129b8-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/cb07fe63-312d-4092-b279-74189b0129b8-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "cb07fe63-312d-4092-b279-74189b0129b8-0"
+    },
+    {
+      "id": "cc03fbb1-35cc-432a-ac08-44939d9d980e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/cc03fbb1-35cc-432a-ac08-44939d9d980e-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "cc03fbb1-35cc-432a-ac08-44939d9d980e-0"
+    },
+    {
+      "id": "cfcc82ec-342e-4119-a263-0ad478b41a7f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/cfcc82ec-342e-4119-a263-0ad478b41a7f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "cfcc82ec-342e-4119-a263-0ad478b41a7f-0"
+    },
+    {
+      "id": "d0d39e4d-6e67-4818-9773-543916541b49-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/d0d39e4d-6e67-4818-9773-543916541b49-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "d0d39e4d-6e67-4818-9773-543916541b49-0"
+    },
+    {
+      "id": "d2b1b37a-021f-4ce6-921c-04e452709c4f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/d2b1b37a-021f-4ce6-921c-04e452709c4f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "d2b1b37a-021f-4ce6-921c-04e452709c4f-0"
+    },
+    {
+      "id": "d4696b71-f2e0-4189-ba33-879a4e3b9b09-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/d4696b71-f2e0-4189-ba33-879a4e3b9b09-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "d4696b71-f2e0-4189-ba33-879a4e3b9b09-0"
+    },
+    {
+      "id": "d74e05a5-ec7c-424a-a022-acaaabfc8d20-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/d74e05a5-ec7c-424a-a022-acaaabfc8d20-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "d74e05a5-ec7c-424a-a022-acaaabfc8d20-0"
+    },
+    {
+      "id": "d7afb51a-4ffe-43a1-a954-0f770413298c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/d7afb51a-4ffe-43a1-a954-0f770413298c-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "d7afb51a-4ffe-43a1-a954-0f770413298c-0"
+    },
+    {
+      "id": "ddcbc32e-32d2-4525-aad4-a39d07907c8e-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/ddcbc32e-32d2-4525-aad4-a39d07907c8e-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "ddcbc32e-32d2-4525-aad4-a39d07907c8e-0"
+    },
+    {
+      "id": "e6a298e0-e86e-4032-9c83-60ee3668385d-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/e6a298e0-e86e-4032-9c83-60ee3668385d-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "e6a298e0-e86e-4032-9c83-60ee3668385d-0"
+    },
+    {
+      "id": "e889b1af-bb22-42ff-bac3-e76c3e634565-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/e889b1af-bb22-42ff-bac3-e76c3e634565-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "e889b1af-bb22-42ff-bac3-e76c3e634565-0"
+    },
+    {
+      "id": "eb26bc47-0838-48b1-8c95-4401a98ce58c-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/eb26bc47-0838-48b1-8c95-4401a98ce58c-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "eb26bc47-0838-48b1-8c95-4401a98ce58c-0"
+    },
+    {
+      "id": "ebb376e8-4190-4197-9685-729487a68559-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/ebb376e8-4190-4197-9685-729487a68559-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "ebb376e8-4190-4197-9685-729487a68559-0"
+    },
+    {
+      "id": "ee39d7ba-6b6e-4d3b-a58e-a1012cb7a587-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/ee39d7ba-6b6e-4d3b-a58e-a1012cb7a587-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "ee39d7ba-6b6e-4d3b-a58e-a1012cb7a587-0"
+    },
+    {
+      "id": "f2668d3a-7f9a-4c77-bc99-4690a815ade8-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/f2668d3a-7f9a-4c77-bc99-4690a815ade8-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "f2668d3a-7f9a-4c77-bc99-4690a815ade8-0"
+    },
+    {
+      "id": "fb81fe13-baec-4bd0-871d-0e1554611f68-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/fb81fe13-baec-4bd0-871d-0e1554611f68-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "fb81fe13-baec-4bd0-871d-0e1554611f68-0"
+    },
+    {
+      "id": "fc311c3a-9ee1-457a-88e6-71ab00a3823f-0",
+      "image_sequence": "../source/dvs-pedx/full-extracted/DVS_PedX_CARLA_FULL/dataset_weather_rgb/fc311c3a-9ee1-457a-88e6-71ab00a3823f-0",
+      "source_category": "adverse_weather",
+      "source_component": "dataset_weather_rgb",
+      "source_sequence_id": "fc311c3a-9ee1-457a-88e6-71ab00a3823f-0"
+    }
+  ],
+  "source": {
+    "archive_filename": "DVS_PedX_CARLA_FULL.tar.xz",
+    "archive_md5": "a97a58fb1d87aa82cb81c69da6c5e777",
+    "archive_sha256": "c94f291d88a4dce058e0319ac2cdb497aec2f5d7042b04217072be3ad89df805",
+    "archive_size_bytes": 9024759492,
+    "dataset": "DVS-PedX",
+    "doi": "10.5281/zenodo.18226882",
+    "license": "CC BY 4.0",
+    "rgb_components": {
+      "dataset_rgb": "standard",
+      "dataset_weather_rgb": "adverse_weather"
+    }
+  },
+  "timing_provenance": {
+    "descriptor_doi": "10.1038/s41597-026-06969-y",
+    "fps": 30.0,
+    "kind": "nominal_frame_rate",
+    "per_frame_source_timestamps": false,
+    "statement": "DVS-PedX Scientific Data descriptor: the CARLA RGB camera recorded at 30 Hz"
+  }
+}

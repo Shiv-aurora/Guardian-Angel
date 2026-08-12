@@ -1,0 +1,97 @@
+{
+  "events": [
+    {
+      "aws_region": "us-east-1",
+      "event_name": "RunInstances",
+      "event_source": "ec2.amazonaws.com",
+      "event_time": "2026-08-11T23:09:16Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "launch": {
+        "availability_zone": "us-east-1a",
+        "image_id": "ami-09317ccfac89b432d",
+        "instance_type": "c8g.xlarge",
+        "tags": {
+          "ManagedBy": "Codex",
+          "Project": "DeadlineAI",
+          "Purpose": "ArmAIChallenge"
+        }
+      }
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "AssumeRole",
+      "event_source": "sts.amazonaws.com",
+      "event_time": "2026-08-11T23:09:17Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "resource_kind": "supplemental_lifecycle_control"
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "AssumeRole",
+      "event_source": "sts.amazonaws.com",
+      "event_time": "2026-08-11T23:09:17Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "resource_kind": "supplemental_lifecycle_control"
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "CreateTags",
+      "event_source": "ec2.amazonaws.com",
+      "event_time": "2026-08-11T23:09:29Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "resource_kind": "supplemental_lifecycle_control"
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "AssumeRole",
+      "event_source": "sts.amazonaws.com",
+      "event_time": "2026-08-11T23:57:12Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "resource_kind": "supplemental_lifecycle_control"
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "AssumeRole",
+      "event_source": "sts.amazonaws.com",
+      "event_time": "2026-08-11T23:57:12Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "resource_kind": "supplemental_lifecycle_control"
+    },
+    {
+      "aws_region": "us-east-1",
+      "event_name": "TerminateInstances",
+      "event_source": "ec2.amazonaws.com",
+      "event_time": "2026-08-12T00:46:15Z",
+      "instance_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+      "termination": {
+        "current_state_code": 32,
+        "current_state_name": "shutting-down"
+      }
+    }
+  ],
+  "query": {
+    "end_time": "2026-08-12T02:00:00Z",
+    "region": "us-east-1",
+    "resource_identity_sha256": "9461d4c35a66f8ed455461547996bcabb3b6f90ad6e4b459a281b382db5d1725",
+    "start_time": "2026-08-11T22:30:00Z"
+  },
+  "raw_local_path": "results/aws/graviton/provenance/raw-local/cloudtrail.json",
+  "schema_version": 1,
+  "scope": "public_sanitized_cloudtrail_management_event_history",
+  "source_raw_local_sha256": "f31ffc2d0ae264d0b72df880fa802daae0f88e4e81aa4afcbc5022b00e001138",
+  "source_raw_local_size_bytes": 28425,
+  "transformation": {
+    "byte_identical_to_raw": false,
+    "preserved": [
+      "event name/source/time/region",
+      "instance type, AMI, availability zone, and DeadlineAI tags",
+      "termination state"
+    ],
+    "redacted_or_hashed": [
+      "AWS account and user identity",
+      "resource IDs and ARNs",
+      "request IDs, IP addresses, security groups, and network identifiers"
+    ],
+    "script": "scripts/collect_cloudtrail_evidence.py"
+  }
+}

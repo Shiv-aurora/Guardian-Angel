@@ -1,0 +1,92 @@
+{
+  "benchmark_runtime": {
+    "backend": "torch-cpu",
+    "cpu_threads": 1,
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "device": "cpu",
+    "execution_mode": "eager",
+    "experiment": "graviton_eager_fp32_t1",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "optimization_stage": 0,
+    "precision": "fp32",
+    "preprocess_mode": "letterbox-imagenet-fp32",
+    "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "collected_at_utc": "2026-08-12T00:22:53.523816+00:00",
+  "crossing_benchmark": {
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "evaluation_split": "test",
+    "frozen_test_evaluation_receipt_identity_sha256": "525ae7f6d2a1cee017b2b028f55e0c7c07fe076a177c056a945bfca09c77f4e0",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "opencv_threading_control": "cv2.setNumThreads(0)",
+    "opencv_threads": 1,
+    "pinned_protocol_identity": {
+      "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+      "dataset_identifier": "crossing-v1@1.0.0",
+      "split_ratios": {
+        "test": 0.15,
+        "train": 0.7,
+        "validation": 0.15
+      },
+      "split_seed": 20260810,
+      "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+      "split_strategy": "sequence_stratified_by_category_and_has_positive_v1"
+    },
+    "runtime": {
+      "artifact_path": "results/crossing/training-final/best.pt",
+      "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+      "artifact_size_bytes": 6200347,
+      "backend": "torch-cpu",
+      "conversion_ns": 0,
+      "cpu_threads": 1,
+      "device": "cpu",
+      "execution_mode": "eager",
+      "interop_threads": 1,
+      "model_name": "mobilenet_v3_small",
+      "precision": "fp32",
+      "startup_ns": 18635874
+    },
+    "timing_scope": "decoded_rgb_to_decision"
+  },
+  "dependencies": {
+    "deadlineai": "0.1.0",
+    "numpy": "2.5.1",
+    "onnx": null,
+    "onnxruntime": null,
+    "opencv_python_headless": "4.14.0.94",
+    "psutil": "7.2.2",
+    "torch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu"
+  },
+  "git": {
+    "commit": "fd966ae717b5cdd33ecaf14bff4d6b0b0227899d",
+    "dirty": false
+  },
+  "machine": {
+    "architecture": "aarch64",
+    "cpu_description": "aarch64",
+    "efficiency_core_count": null,
+    "logical_cpu_count": 4,
+    "performance_core_count": null,
+    "physical_cpu_count": null,
+    "processor": "aarch64"
+  },
+  "operating_system": {
+    "macos_version": null,
+    "release": "6.1.177-224.371.amzn2023.aarch64",
+    "system": "Linux",
+    "version": "#1 SMP Mon Jul 27 20:29:17 UTC 2026"
+  },
+  "power_and_thermal": {
+    "power_source": null,
+    "settings_modified": false,
+    "thermal_state": null
+  },
+  "python": {
+    "executable": "<private-home>/.venvs/deadlineai-main/bin/python",
+    "implementation": "CPython",
+    "version": "3.13.14"
+  },
+  "schema_version": 1
+}

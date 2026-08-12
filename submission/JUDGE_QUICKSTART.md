@@ -15,6 +15,17 @@ delegated ExecuTorch/XNNPACK FP32.
 Start with [the cross-platform report](../reports/ARM_CROSS_PLATFORM_VALIDATION.md) and its
 [machine-readable companion](../reports/arm_cross_platform_validation.json).
 
+Or verify the full public chain immediately, offline:
+
+```bash
+pip install -e .
+deadlineai evidence verify --quick
+```
+
+This recomputes the frozen results from the complete public raw streams. See the
+[evidence README](../evidence/README.md) and
+[technical attestation](../evidence/TECHNICAL_ATTESTATION.md).
+
 ## What to inspect
 
 1. [Cross-platform result](../reports/ARM_CROSS_PLATFORM_VALIDATION.md): the main measured claim,
@@ -29,6 +40,8 @@ Start with [the cross-platform report](../reports/ARM_CROSS_PLATFORM_VALIDATION.
    budget action, evidence collection, and zero-resource verification.
 6. [Evidence-only error audit](../reports/crossing_error_analysis/report.md): confidence and
    adverse-weather limitations without post-TEST tuning.
+7. [Public evidence package](../evidence/README.md): platform proofs, raw streams, SHA-256 manifest,
+   one-command verifier, and offline static page.
 
 ## Install and verify the software
 

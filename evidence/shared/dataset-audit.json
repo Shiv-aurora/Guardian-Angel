@@ -1,0 +1,118 @@
+{
+  "by_source_category": {
+    "adverse_weather": {
+      "crossing_events": 41,
+      "frames": 58314,
+      "negative_frames": 48379,
+      "positive_frames": 9935,
+      "sequences": 81,
+      "sequences_with_positive": 41
+    },
+    "standard": {
+      "crossing_events": 89,
+      "frames": 105300,
+      "negative_frames": 83570,
+      "positive_frames": 21730,
+      "sequences": 117,
+      "sequences_with_positive": 89
+    }
+  },
+  "by_split": {
+    "test": {
+      "crossing_events": 20,
+      "frames": 24759,
+      "negative_frames": 19511,
+      "positive_frames": 5248,
+      "sequences": 30,
+      "sequences_with_positive": 20
+    },
+    "train": {
+      "crossing_events": 91,
+      "frames": 114879,
+      "negative_frames": 92754,
+      "positive_frames": 22125,
+      "sequences": 139,
+      "sequences_with_positive": 91
+    },
+    "validation": {
+      "crossing_events": 19,
+      "frames": 23976,
+      "negative_frames": 19684,
+      "positive_frames": 4292,
+      "sequences": 29,
+      "sequences_with_positive": 19
+    }
+  },
+  "by_split_and_source_category": {
+    "test": {
+      "adverse_weather": {
+        "crossing_events": 6,
+        "frames": 8559,
+        "negative_frames": 6759,
+        "positive_frames": 1800,
+        "sequences": 12,
+        "sequences_with_positive": 6
+      },
+      "standard": {
+        "crossing_events": 14,
+        "frames": 16200,
+        "negative_frames": 12752,
+        "positive_frames": 3448,
+        "sequences": 18,
+        "sequences_with_positive": 14
+      }
+    },
+    "train": {
+      "adverse_weather": {
+        "crossing_events": 29,
+        "frames": 41079,
+        "negative_frames": 34343,
+        "positive_frames": 6736,
+        "sequences": 57,
+        "sequences_with_positive": 29
+      },
+      "standard": {
+        "crossing_events": 62,
+        "frames": 73800,
+        "negative_frames": 58411,
+        "positive_frames": 15389,
+        "sequences": 82,
+        "sequences_with_positive": 62
+      }
+    },
+    "validation": {
+      "adverse_weather": {
+        "crossing_events": 6,
+        "frames": 8676,
+        "negative_frames": 7277,
+        "positive_frames": 1399,
+        "sequences": 12,
+        "sequences_with_positive": 6
+      },
+      "standard": {
+        "crossing_events": 13,
+        "frames": 15300,
+        "negative_frames": 12407,
+        "positive_frames": 2893,
+        "sequences": 17,
+        "sequences_with_positive": 13
+      }
+    }
+  },
+  "crossing_events": 130,
+  "dataset_identifier": "crossing-v1@1.0.0",
+  "decoded_dimensions": [
+    {
+      "height": 150,
+      "width": 400
+    }
+  ],
+  "frames": 163614,
+  "negative_frames": 131949,
+  "nominal_fps": 30.0,
+  "positive_frames": 31665,
+  "schema_version": 1,
+  "sequences": 198,
+  "sequences_with_positive": 130,
+  "sequences_without_positive": 68
+}

@@ -1,0 +1,152 @@
+{
+  "alert_threshold": 0.8422244787216187,
+  "checkpoint": "results/crossing/training-final/best.pt",
+  "checkpoint_metadata": {
+    "alert_threshold": 0.8422244787216187,
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "model": {
+      "architecture": "mobilenet_v3_small",
+      "initialization_seed": 0,
+      "input_height": 128,
+      "input_width": 320,
+      "output_logits": 1,
+      "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+    },
+    "preprocessing": {
+      "height": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "pad_rgb": [
+        124,
+        116,
+        104
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "width": 320
+    },
+    "schema_version": 1,
+    "selected_epoch": 2,
+    "split_fingerprint_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "threshold_selection": "validation-only: maximize crossing recall subject to specificity floor; checkpoint ranked by AUPRC then crossing recall",
+    "training_seed": 20260810
+  },
+  "checkpoint_size_bytes": 6200347,
+  "dataset_fingerprint": {
+    "algorithm": "sha256",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "digest": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "frame_bytes": 3762341366,
+    "frame_count": 163614,
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "sequence_count": 198,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  },
+  "dataset_identifier": "crossing-v1@1.0.0",
+  "deadline_ms": 20.0,
+  "effective_config_sha256": "f9a48d11bdc74ae1ff31ded79ccd55a191e0beee50b8d4528e42fce84454376c",
+  "evaluation_split": "validation",
+  "experiment": "onnxruntime_int8",
+  "frozen_test_evaluation_receipt": null,
+  "identities": {
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "runtime_artifact_sha256": "4b44ad404d74567d53a13200c8852fefd6b94e32ef258e4868c73b6a4c874579",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26"
+  },
+  "manifest": "data/crossing-v1/manifest.json",
+  "model": {
+    "architecture": "mobilenet_v3_small",
+    "initialization_seed": 0,
+    "input_height": 128,
+    "input_width": 320,
+    "output_logits": 1,
+    "weights_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "opencv_threading_control": "cv2.setNumThreads(0)",
+  "opencv_threads": 1,
+  "optimization_stage": 1,
+  "output": "results/crossing/validation/onnxruntime_int8",
+  "pinned_protocol_identity": {
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "split_ratios": {
+      "test": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "split_seed": 20260810,
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "split_strategy": "sequence_stratified_by_category_and_has_positive_v1"
+  },
+  "preprocessing": {
+    "height": 128,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "pad_rgb": [
+      124,
+      116,
+      104
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "width": 320
+  },
+  "report_deadlines_ms": [
+    5.0,
+    10.0,
+    20.0,
+    30.0,
+    50.0,
+    100.0
+  ],
+  "runs": 3,
+  "runtime": {
+    "artifact_path": "results/crossing/artifacts/ort-int8/model.int8.qdq.onnx",
+    "artifact_sha256": "4b44ad404d74567d53a13200c8852fefd6b94e32ef258e4868c73b6a4c874579",
+    "artifact_size_bytes": 1844576,
+    "backend": "onnxruntime-cpu",
+    "calibration_source_sha256": "9a36ad37101c03bb7a0305b1da7af86f98aaf8413371a7b593f71a8ee4a9771e",
+    "calibration_tensor_sha256": "4673d9834f523f1e4e1c95e98dfacbb97ff6432da1637a5cdb874aab9166fa63",
+    "conversion_ns": 0,
+    "cpu_threads": 1,
+    "device": "cpu",
+    "execution_mode": "onnxruntime-static-qdq",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "precision": "int8",
+    "quantization_config_sha256": "9d3a301345883112e036ee4a377e038666325ab52667e98438b0e40b5a7789ae",
+    "quantization_metadata_sha256": "cbbfaefe7822fe61c82a33dff183135f1e8306ad69ac1f88e418bd53ee70c87f",
+    "startup_ns": 51916708
+  },
+  "schema_version": 1,
+  "seed": 0,
+  "split": "splits/crossing-v1.json",
+  "timing": {
+    "clock": "time.perf_counter_ns",
+    "decoded_rgb_to_decision_scope": "decoded RGB through deterministic threshold decision",
+    "jpeg_decode_in_decoded_rgb_to_decision_timing": false,
+    "runtime_initialization_timed": false,
+    "warmup_timed": false
+  },
+  "warmup": 50
+}

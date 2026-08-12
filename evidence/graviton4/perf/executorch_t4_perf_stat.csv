@@ -1,0 +1,10 @@
+# started on Wed Aug 12 00:44:13 2026
+
+8495.78,msec,task-clock:u,8495781767,100.00,1.556,CPUs utilized
+20157708894,,cycles:u,5766501537,60.00,2.373,GHz
+44086852713,,instructions:u,5631954668,58.00,2.19,insn per cycle
+<not supported>,,branches:u,0,100.00,,
+82942249,,branch-misses:u,5687235198,59.00,,
+16409661382,,cache-references:u,3949828661,41.00,1.932,G/sec
+414545914,,cache-misses:u,3894548131,40.00,2.526,of all cache refs
+0,,context-switches:u,8495781767,100.00,0.000,/sec

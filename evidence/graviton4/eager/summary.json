@@ -1,0 +1,320 @@
+{
+  "deadline": {
+    "crossing_frame_violation_rate": 0.0,
+    "crossing_frame_violations": 0,
+    "crossing_frames": 15744,
+    "deadline_ms": 20.0,
+    "thresholds": [
+      {
+        "crossing_frame_violation_rate": 1.0,
+        "crossing_frame_violations": 15744,
+        "crossing_frames": 15744,
+        "deadline_ms": 5.0,
+        "violation_percentage": 100.0,
+        "violation_rate": 1.0,
+        "violations": 74277
+      },
+      {
+        "crossing_frame_violation_rate": 6.351626016260163e-05,
+        "crossing_frame_violations": 1,
+        "crossing_frames": 15744,
+        "deadline_ms": 10.0,
+        "violation_percentage": 0.0026926235577635067,
+        "violation_rate": 2.692623557763507e-05,
+        "violations": 2
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 20.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 30.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 50.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      },
+      {
+        "crossing_frame_violation_rate": 0.0,
+        "crossing_frame_violations": 0,
+        "crossing_frames": 15744,
+        "deadline_ms": 100.0,
+        "violation_percentage": 0.0,
+        "violation_rate": 0.0,
+        "violations": 0
+      }
+    ],
+    "timing_scope": "decoded_rgb_to_decision",
+    "violation_percentage": 0.0,
+    "violation_rate": 0.0,
+    "violations": 0
+  },
+  "measurement_notes": {
+    "decode_scope": "JPEG read, decode, and BGR-to-RGB conversion; informational and excluded from decoded-RGB-to-decision latency",
+    "decoded_rgb_to_decision_scope": "shared preprocessing, synchronous raw-logit inference, and deterministic sigmoid plus checkpoint-threshold decision",
+    "observed_wall_scope": "repeated frame loop including JPEG decode and orchestration",
+    "opencv_threading": "cv2.setNumThreads(0) disables OpenCV internal threading; effective count is recorded in config and environment evidence",
+    "percentile_method": "linear interpolation between adjacent ordered observations",
+    "quality_scope": "run_index 0 only; repeated runs do not multiply quality samples",
+    "rss_scope": "absolute process RSS sampled after each measured decision",
+    "throughput_scope": "sum of decoded-RGB-to-decision frame timings"
+  },
+  "memory": {
+    "peak_process_rss_bytes": 537325568,
+    "peak_rss_delta_from_post_warmup_bytes": 18440192,
+    "post_warmup_rss_bytes": 518885376
+  },
+  "performance": {
+    "decision_latency": {
+      "count": 74277,
+      "max_ms": 0.048203,
+      "mean_ms": 0.007729277245984626,
+      "min_ms": 0.006211,
+      "p50_ms": 0.007653,
+      "p95_ms": 0.008378,
+      "p99_ms": 0.008789
+    },
+    "decode_latency_informational": {
+      "count": 74277,
+      "max_ms": 0.627613,
+      "mean_ms": 0.44307989537811165,
+      "min_ms": 0.289274,
+      "p50_ms": 0.45294,
+      "p95_ms": 0.503647,
+      "p99_ms": 0.55162024
+    },
+    "decoded_rgb_to_decision_latency": {
+      "count": 74277,
+      "max_ms": 11.587991,
+      "mean_ms": 7.867576647306704,
+      "min_ms": 7.264886,
+      "p50_ms": 7.859405,
+      "p95_ms": 8.134052,
+      "p99_ms": 8.2535506
+    },
+    "inference_latency": {
+      "count": 74277,
+      "max_ms": 10.777413,
+      "mean_ms": 7.053750699045465,
+      "min_ms": 6.482805,
+      "p50_ms": 7.045799,
+      "p95_ms": 7.3108264,
+      "p99_ms": 7.426482920000001
+    },
+    "observed_wall_elapsed_s": 629.499981546,
+    "observed_wall_throughput_fps": 117.99364920961843,
+    "pipeline_elapsed_s": 584.379990632,
+    "preprocessing_latency": {
+      "count": 74277,
+      "max_ms": 1.098732,
+      "mean_ms": 0.8060966710152536,
+      "min_ms": 0.772946,
+      "p50_ms": 0.802707,
+      "p95_ms": 0.8349095999999999,
+      "p99_ms": 0.8495969600000001
+    },
+    "throughput_fps": 127.10394125519306
+  },
+  "quality": {
+    "by_source_category": {
+      "adverse_weather": {
+        "events": {
+          "detected_events": 5,
+          "detection_delay_frames": {
+            "mean": 25.8,
+            "p50": 6.0,
+            "p95": 62.4
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 860.0,
+            "p50": 200.0,
+            "p95": 2080.0,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 6,
+          "event_recall": 0.8333333333333334,
+          "false_alert_segments": 18
+        },
+        "frame": {
+          "accuracy": 0.8533707208786073,
+          "auprc": 0.7035252846832013,
+          "auroc": 0.8353422597031119,
+          "balanced_accuracy": 0.6605599940819648,
+          "confusion_matrix": {
+            "false_negative": 1210,
+            "false_positive": 45,
+            "true_negative": 6714,
+            "true_positive": 590
+          },
+          "crossing_recall": 0.3277777777777778,
+          "evaluated_frames": 8559,
+          "f1": 0.48459958932238195,
+          "negative_labels": 6759,
+          "negative_predictions": 7924,
+          "positive_labels": 1800,
+          "positive_predictions": 635,
+          "precision": 0.9291338582677166,
+          "specificity": 0.9933422103861518,
+          "threshold": 0.8422244787216187
+        }
+      },
+      "standard": {
+        "events": {
+          "detected_events": 14,
+          "detection_delay_frames": {
+            "mean": 4.0,
+            "p50": 0.0,
+            "p95": 15.049999999999999
+          },
+          "detection_delay_ms_nominal": {
+            "mean": 133.33333333333331,
+            "p50": 0.0,
+            "p95": 501.66666666666663,
+            "timing_source": "nominal_fps_from_dataset_descriptor"
+          },
+          "distinct_events": 14,
+          "event_recall": 1.0,
+          "false_alert_segments": 52
+        },
+        "frame": {
+          "accuracy": 0.9581481481481482,
+          "auprc": 0.9638423363613906,
+          "auroc": 0.9862246029556894,
+          "balanced_accuracy": 0.9443203668338636,
+          "confusion_matrix": {
+            "false_negative": 275,
+            "false_positive": 403,
+            "true_negative": 12349,
+            "true_positive": 3173
+          },
+          "crossing_recall": 0.9202436194895591,
+          "evaluated_frames": 16200,
+          "f1": 0.9034738041002278,
+          "negative_labels": 12752,
+          "negative_predictions": 12624,
+          "positive_labels": 3448,
+          "positive_predictions": 3576,
+          "precision": 0.8873042505592841,
+          "specificity": 0.9683971141781681,
+          "threshold": 0.8422244787216187
+        }
+      }
+    },
+    "events": {
+      "detected_events": 19,
+      "detection_delay_frames": {
+        "mean": 9.736842105263158,
+        "p50": 0.0,
+        "p95": 60.300000000000004
+      },
+      "detection_delay_ms_nominal": {
+        "mean": 324.56140350877195,
+        "p50": 0.0,
+        "p95": 2010.0000000000002,
+        "timing_source": "nominal_fps_from_dataset_descriptor"
+      },
+      "distinct_events": 20,
+      "event_recall": 0.95,
+      "false_alert_segments": 70
+    },
+    "frame": {
+      "accuracy": 0.9219273799426471,
+      "auprc": 0.8762223188586178,
+      "auroc": 0.9308715471322618,
+      "balanced_accuracy": 0.8470368272947343,
+      "confusion_matrix": {
+        "false_negative": 1485,
+        "false_positive": 448,
+        "true_negative": 19063,
+        "true_positive": 3763
+      },
+      "crossing_recall": 0.7170350609756098,
+      "evaluated_frames": 24759,
+      "f1": 0.7956443598689079,
+      "negative_labels": 19511,
+      "negative_predictions": 20548,
+      "positive_labels": 5248,
+      "positive_predictions": 4211,
+      "precision": 0.8936119686535264,
+      "specificity": 0.9770385936138588,
+      "threshold": 0.8422244787216187
+    },
+    "majority_baseline": {
+      "accuracy": 0.7880366735328568,
+      "auprc": 0.21196332646714325,
+      "auroc": 0.5,
+      "balanced_accuracy": 0.5,
+      "confusion_matrix": {
+        "false_negative": 5248,
+        "false_positive": 0,
+        "true_negative": 19511,
+        "true_positive": 0
+      },
+      "crossing_recall": 0.0,
+      "evaluated_frames": 24759,
+      "f1": 0.0,
+      "negative_labels": 19511,
+      "negative_predictions": 24759,
+      "positive_labels": 5248,
+      "positive_predictions": 0,
+      "precision": null,
+      "specificity": 1.0,
+      "threshold": 0.5
+    }
+  },
+  "run": {
+    "alert_threshold": 0.8422244787216187,
+    "checkpoint_metadata_sha256": "c7b15865726bd93f13029f75b9420f2950b69130fbff07f08059ee108ebfa6c2",
+    "checkpoint_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "dataset_fingerprint_sha256": "e06bb17fa809c102e1719d8102984d585fc83c8cf9e74285fe853e8790d63359",
+    "dataset_identifier": "crossing-v1@1.0.0",
+    "effective_config_sha256": "e0a9f1211b808db0d724bdb010c636dfd7681e405508a91ea97cc6d356f9732b",
+    "evaluated_frames_per_run": 24759,
+    "evaluated_frames_total": 74277,
+    "evaluation_split": "test",
+    "experiment": "graviton_eager_fp32_t1",
+    "frames_sha256": "3776a7be8100ab4da416506d82311c38ce4713c30f15560b9c5da5c4426afa83",
+    "frozen_test_evaluation_receipt_identity_sha256": "525ae7f6d2a1cee017b2b028f55e0c7c07fe076a177c056a945bfca09c77f4e0",
+    "manifest_sha256": "d5b60ec4c7032f155aa7f875b4e61862f2a6d33920a4259e0ca2b2747734673d",
+    "model_config_sha256": "16f710b86f51179aeafbf0042b49912721e320ce54d3a008acfe255286b561af",
+    "model_state_sha256": "e04efb02dbd8271342b997447414319d833e6a09fea9577fa1038778003dffb2",
+    "optimization_stage": 0,
+    "preprocessing_config_sha256": "e65a3113cb6a393530e286f93f28ce34d6fd2116298a1cbe78469eb0ea03e00d",
+    "quality_scored_run_index": 0,
+    "runs": 3,
+    "runtime_artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "split_sha256": "9f33c362d529862da260eeb7b5a6606d71e0c4d1d24397b9d2fc29e1c247fc26",
+    "warmup": 50
+  },
+  "runtime": {
+    "artifact_path": "results/crossing/training-final/best.pt",
+    "artifact_sha256": "72d498eabb89781f08f967027cc0b385926bb23669dff4d3d2bb0c610e0b847f",
+    "artifact_size_bytes": 6200347,
+    "backend": "torch-cpu",
+    "conversion_ns": 0,
+    "cpu_threads": 1,
+    "device": "cpu",
+    "execution_mode": "eager",
+    "interop_threads": 1,
+    "model_name": "mobilenet_v3_small",
+    "precision": "fp32",
+    "startup_ns": 18635874
+  },
+  "schema_version": 1
+}
