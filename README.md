@@ -21,21 +21,10 @@ safety or certification.
 
 ## Current competition workload
 
-```text
-official DVS-PedX CARLA RGB archive
-        ↓ verify bytes and selectively extract RGB only
-crossing-v1 manifest + sequence-level train/validation/test split
-        ↓
-400×150 decoded RGB current frame
-        ↓ 320×120 aspect-preserving resize + 4 px vertical padding per side
-320×128 ImageNet-normalized FP32 tensor
-        ↓
-torchvision MobileNetV3 Small, one crossing logit
-        ↓ deterministic sigmoid + validation-selected threshold
-CLEAR / CROSSING_ALERT
-        ↓
-raw quality, latency, deadline, memory, identity, and environment evidence
-```
+![Guardian Angel system and timing architecture](assets/figures/guardian-angel-system-timing.png)
+
+*Figure 1. One frozen perception pipeline is measured through two interchangeable Arm CPU runtime
+paths. The timing boundary and exclusions are explicit. [Open scalable SVG.](assets/figures/guardian-angel-system-timing.svg)*
 
 The model is `torchvision.models.mobilenet_v3_small` initialized from the official
 `MobileNet_V3_Small_Weights.IMAGENET1K_V1` parameters. Guardian Angel replaces the final classifier
@@ -69,6 +58,11 @@ The full governing methodology is [docs/CROSSING_PROTOCOL.md](docs/CROSSING_PROT
 The portable FP32 ExecuTorch/XNNPACK path reproduced on two independent Arm64 systems using the
 same dataset, split, checkpoint, preprocessing, and frozen threshold:
 
+![Held-out p95 latency on Apple M1 Max and AWS Graviton4](assets/figures/guardian-angel-arm-latency.png)
+
+*Figure 2. Within-platform held-out p95 comparisons on two Arm systems. Every selected XNNPACK
+decision matches its platform's eager reference. [Open scalable SVG.](assets/figures/guardian-angel-arm-latency.svg)*
+
 | Platform | Eager p95 | XNNPACK p95 | p95 speedup | Discrete agreement |
 |---|---:|---:|---:|---:|
 | Apple M1 Max | 11.650 ms (1 thread) | 2.240 ms (2 threads) | 5.201× | 24,759/24,759 |
@@ -88,6 +82,11 @@ Overall Graviton crossing recall was 0.717035, F1 was 0.795644, and event recall
 standard/adverse-weather recall split (0.920244 versus 0.327778) remains the project's clearest
 quality limitation. Two local INT8 candidates were rejected by the frozen validation guardrails
 and were not revived on AWS.
+
+![Quality-constrained runtime selection and held-out weather limitation](assets/figures/guardian-angel-quality-guardrails.png)
+
+*Figure 3. Validation quality guardrails reject faster INT8 candidates before latency ranking;
+the inset reports the held-out weather limitation. [Open scalable SVG.](assets/figures/guardian-angel-quality-guardrails.svg)*
 
 See the [cross-platform review](reports/ARM_CROSS_PLATFORM_VALIDATION.md),
 [machine-readable evidence summary](reports/arm_cross_platform_validation.json), and
