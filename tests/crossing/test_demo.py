@@ -293,7 +293,9 @@ def test_demo_html_has_synchronized_playback_and_parallel_arm_runtime_panels(tmp
     assert "▶ PLAY" in page
     assert "PyTorch eager" in page
     assert "ExecuTorch / XNNPACK" in page
-    assert "CROSSING DETECTED · ARM CPU" in page
+    assert "ARM CPU BASELINE" in page
+    assert "ARM-OPTIMIZED XNNPACK" in page
+    assert '"CROSSING DETECTED · "+path' in page
     assert "First alert" in page
     assert "REACTION SLOW-MO · 75&times;" in page
     assert "SAME DECISION" in page

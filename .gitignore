@@ -12,6 +12,8 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+.vercel/
+.vercel-demo/
 results/*
 !results/.gitkeep
 

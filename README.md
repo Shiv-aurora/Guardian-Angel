@@ -466,6 +466,8 @@ both recorded latencies by the same explicitly displayed 75× presentation scale
 see which result becomes available first; the cards continue to show the unscaled measurements.
 It performs no live inference. Submission demo assets remain derived from the frozen evidence:
 
+**Public synchronized replay:** [guardianangel-demo.vercel.app](https://guardianangel-demo.vercel.app)
+
 | Demo input/artifact | Population rule |
 |---|---|
 | Baseline evidence directory | canonical Stage-0 run only |
@@ -501,6 +503,18 @@ representative quality sample and supports no aggregate claim. Full claims use a
 frames. The diagnostic bundle below separately emits `e6a298e0-e86e-4032-9c83-60ee3668385d-0`
 under a deterministic coverage/balance/length rule that never consults error rate or runtime; it is
 a neutral robustness replay candidate, not the showcase identity.
+
+The public Vercel site is a static export of the same validated payload. It contains only the
+selected 900-frame replay and includes DVS-PedX CC BY 4.0 attribution; source frames remain
+Git-ignored. Reproduce the deployment bundle locally with:
+
+```bash
+python scripts/export_vercel_demo.py
+vercel deploy .vercel-demo --project guardianangel-demo --prod
+```
+
+The exporter refuses to overwrite an existing `.vercel-demo` directory. Remove or archive an old
+local bundle intentionally before rebuilding it.
 
 The tracked evidence-only diagnostic bundle was generated without running inference or changing
 the frozen model, threshold, candidate, or TEST receipt. The command below records that provenance;
