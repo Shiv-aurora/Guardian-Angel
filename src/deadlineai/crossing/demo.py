@@ -55,6 +55,7 @@ class DemoPayload:
 
     dataset_identifier: str
     sequence_id: str
+    nominal_fps: float
     deadline_ms: float
     identities: dict[str, Any]
     runs: dict[str, dict[str, Any]]
@@ -68,6 +69,7 @@ class DemoPayload:
             "dataset_identifier": self.dataset_identifier,
             "sequence_id": self.sequence_id,
             "evaluation_split": SplitName.TEST.value,
+            "nominal_fps": self.nominal_fps,
             "selected_deadline_ms": self.deadline_ms,
             "identities": self.identities,
             "runs": self.runs,
@@ -467,6 +469,7 @@ def build_demo_payload(
         for evidence in (baseline, optimized)
     }
     frames: list[dict[str, Any]] = []
+    first_frame_index = selected_records[0].frame_index
     for source in selected_records:
         measurements: dict[str, dict[str, Any]] = {}
         for label in _RUN_LABELS:
@@ -488,6 +491,9 @@ def build_demo_payload(
         frames.append(
             {
                 "frame_index": source.frame_index,
+                "sequence_time_seconds": (
+                    (source.frame_index - first_frame_index) / report.manifest.nominal_fps
+                ),
                 "source_frame": source.path.name,
                 "source_category": source.source_category.value,
                 "image_url": f"/frames/{source.frame_index}.jpg",
@@ -503,6 +509,7 @@ def build_demo_payload(
     return DemoPayload(
         dataset_identifier=report.manifest.identifier,
         sequence_id=sequence_id,
+        nominal_fps=report.manifest.nominal_fps,
         deadline_ms=selected_deadline,
         identities=identities,
         runs={
@@ -524,7 +531,7 @@ def _safe_embedded_json(value: dict[str, Any]) -> str:
 
 
 def render_demo_html(payload: DemoPayload) -> str:
-    """Render a deterministic, dependency-free replay page."""
+    """Render a deterministic, dependency-free synchronized replay page."""
     data = _safe_embedded_json(payload.to_dict())
     title = html.escape(payload.sequence_id, quote=True)
     return f"""<!doctype html>
@@ -532,33 +539,42 @@ def render_demo_html(payload: DemoPayload) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guardian Angel evidence replay — {title}</title>
+<link rel="icon" href="data:,">
+<title>Guardian Angel synchronized evidence replay — {title}</title>
 <style>
-:root{{--bg:#0b1018;--panel:#141c28;--text:#eef4ff;--muted:#9aabc2;--good:#43d17c;--bad:#ff5b6e;--accent:#75a7ff}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}}
-main{{max-width:1060px;margin:auto;padding:28px}}h1{{font-size:24px;margin:0 0 6px}}.muted{{color:var(--muted)}}
-.toolbar,.metrics{{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}}button{{border:1px solid #314056;background:#1c2737;color:var(--text);padding:9px 14px;border-radius:8px;cursor:pointer}}button.active{{border-color:var(--accent);background:#203c68}}
-.viewer{{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px}}img{{display:block;width:100%;background:#05070a;border-radius:10px;image-rendering:auto}}.panel{{background:var(--panel);border-radius:10px;padding:16px}}dl{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}}dt{{color:var(--muted)}}dd{{margin:0;text-align:right}}.MET{{color:var(--good)}}.MISSED{{color:var(--bad)}}input{{width:100%}}@media(max-width:720px){{.viewer{{grid-template-columns:1fr}}}}
+:root{{--bg:#071018;--panel:#101c27;--panel2:#152432;--text:#f3f7fb;--muted:#9eb0bf;--line:#294052;--good:#20c997;--bad:#ff5d68;--baseline:#aab4bd;--optimized:#31d5c8;--amber:#ffcc66}}
+*{{box-sizing:border-box}}body{{margin:0;background:radial-gradient(circle at top,#102433 0,var(--bg) 46%);color:var(--text);font:15px system-ui,-apple-system,sans-serif}}
+main{{max-width:1440px;margin:auto;padding:18px 26px 24px}}header{{margin-bottom:12px}}h1{{font-size:31px;margin:0 0 2px;letter-spacing:-.03em}}.subtitle{{color:var(--optimized);font-weight:750;font-size:14px}}.muted{{color:var(--muted)}}
+.controls{{display:grid;grid-template-columns:auto auto auto auto 1fr;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:12px;margin-bottom:12px}}button,select{{border:1px solid #395166;background:#1b2c3a;color:var(--text);padding:9px 13px;border-radius:8px;font-weight:750;cursor:pointer}}button:hover,button.active{{border-color:var(--optimized);color:var(--optimized)}}input{{width:100%;accent-color:var(--optimized)}}.clock{{font-variant-numeric:tabular-nums;font-weight:800;min-width:150px;text-align:right}}
+.truth{{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px;margin-bottom:14px;border:1px solid var(--line);border-radius:10px;background:#0c1720;font-weight:750}}.truth strong{{color:var(--amber)}}
+.comparison{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}.runtime-card{{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 35px #0005}}.runtime-card.baseline{{border-top:4px solid var(--baseline)}}.runtime-card.optimized{{border-top:4px solid var(--optimized)}}.card-head{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:var(--panel2)}}.card-head h2{{font-size:18px;margin:0}}.runtime-name{{font-size:12px;color:var(--muted);margin-top:2px}}.chip{{border-radius:999px;padding:5px 9px;font-size:11px;font-weight:850;letter-spacing:.05em}}.baseline .chip{{background:#aab4bd22;color:#d7dee4}}.optimized .chip{{background:#31d5c822;color:var(--optimized)}}
+.frame-wrap{{position:relative;background:#030609;aspect-ratio:8/3;overflow:hidden}}.frame-wrap img{{display:block;width:100%;height:100%;object-fit:cover}}.decision-overlay{{position:absolute;inset:auto 12px 12px 12px;padding:11px 13px;border-radius:9px;background:#061018ed;border:1px solid var(--line);backdrop-filter:blur(5px);transition:opacity .12s,transform .12s}}.decision-overlay.alert{{background:#651923ed;border-color:var(--bad)}}.decision-overlay.pending{{opacity:.42;transform:scale(.985)}}.decision-title{{font-size:18px;font-weight:900;letter-spacing:.035em}}.decision-time{{font-size:12px;margin-top:2px;color:#d5e0e8}}
+.metrics{{padding:13px 16px 15px}}dl{{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:0}}dt{{color:var(--muted)}}dd{{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-size:17px;font-weight:850}}dd.score.alert-value{{color:var(--bad);font-size:24px}}.MET{{color:var(--good)}}.MISSED{{color:var(--bad)}}
+.delta{{margin-top:12px;padding:12px;text-align:center;border-radius:11px;background:#0d1d25;border:1px solid #24515a;font-size:19px;font-weight:900;color:var(--optimized)}}.delta small{{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:2px}}
+@media(max-width:850px){{.comparison{{grid-template-columns:1fr}}.controls{{grid-template-columns:auto auto auto}}.controls input,.clock{{grid-column:1/-1}}.clock{{text-align:left}}}}
 </style>
 </head>
 <body><main>
-<h1>Guardian Angel</h1>
-<div class="muted">Pedestrian crossing perception · Physical AI · Arm CPU</div>
-<div class="muted">Held-out TEST sequence <strong>{title}</strong> · frozen threshold · no live inference</div>
-<div class="toolbar"><button id="BASELINE" class="active">BASELINE</button><button id="OPTIMIZED">OPTIMIZED</button></div>
-<div class="viewer"><div><img id="frame" alt="Current source RGB frame"><input id="seek" type="range" min="0" step="1"></div>
-<section class="panel"><dl>
-<dt>Frame</dt><dd id="frameIndex"></dd><dt>Ground truth</dt><dd id="groundTruth"></dd>
-<dt>Prediction</dt><dd id="prediction"></dd><dt>Crossing probability</dt><dd id="probability"></dd>
-<dt>Decoded RGB → decision latency</dt><dd id="decodedRgbToDecisionLatency"></dd><dt>Inference latency</dt><dd id="inferenceLatency"></dd>
-<dt>Deadline</dt><dd id="deadline"></dd><dt>Backend</dt><dd id="backend"></dd><dt>Runtime</dt><dd id="runtime"></dd>
-</dl></section></div>
-<p class="muted">The toggle changes only the recorded implementation evidence; the source frame index remains identical.</p>
+<header><h1>Guardian Angel</h1><div class="subtitle">Synchronized Arm AI Replay · Pedestrian Crossing</div></header>
+<div class="controls"><button id="play" type="button">▶ PLAY</button><button id="restart" type="button">↺ RESTART</button><select id="speed" aria-label="Playback speed"><option value="0.1">0.1&times;</option><option value="0.25" selected>0.25&times;</option><option value="0.5">0.5&times;</option><option value="1">1&times;</option></select><button id="reaction" type="button" class="active">REACTION SLOW-MO · 75&times;</button><input id="seek" aria-label="Replay timeline" type="range" min="0" step="1"><div class="clock" id="clock"></div></div>
+<div class="truth">GROUND TRUTH <strong id="groundTruth"></strong><span class="muted" id="frameIndex"></span></div>
+<div class="comparison">
+<section class="runtime-card baseline"><div class="card-head"><div><h2>PyTorch eager</h2><div class="runtime-name" id="baselineRuntime"></div></div><span class="chip">BASELINE · ARM CPU</span></div><div class="frame-wrap"><img id="baselineFrame" alt="Baseline source RGB frame"><div class="decision-overlay" id="baselineOverlay"><div class="decision-title" id="baselineDecision"></div><div class="decision-time" id="baselineDecisionTime"></div></div></div><div class="metrics"><dl><dt>Crossing score</dt><dd class="score" id="baselineProbability"></dd><dt>First alert</dt><dd id="baselineFirstAlert"></dd><dt>Decision latency</dt><dd id="baselineLatency"></dd><dt>10 ms deadline</dt><dd id="baselineDeadline"></dd></dl></div></section>
+<section class="runtime-card optimized"><div class="card-head"><div><h2>ExecuTorch / XNNPACK</h2><div class="runtime-name" id="optimizedRuntime"></div></div><span class="chip">OPTIMIZED · ARM CPU</span></div><div class="frame-wrap"><img id="optimizedFrame" alt="Optimized source RGB frame"><div class="decision-overlay" id="optimizedOverlay"><div class="decision-title" id="optimizedDecision"></div><div class="decision-time" id="optimizedDecisionTime"></div></div></div><div class="metrics"><dl><dt>Crossing score</dt><dd class="score" id="optimizedProbability"></dd><dt>First alert</dt><dd id="optimizedFirstAlert"></dd><dt>Decision latency</dt><dd id="optimizedLatency"></dd><dt>10 ms deadline</dt><dd id="optimizedDeadline"></dd></dl></div></section>
+</div>
+<div class="delta" id="delta"></div>
 </main><script>
-const DATA={data};let selected="BASELINE";let cursor=0;
-const byId=id=>document.getElementById(id);const seek=byId("seek");seek.max=String(DATA.frames.length-1);
-function draw(){{const f=DATA.frames[cursor],m=f.measurements[selected],r=DATA.runs[selected];byId("frame").src=f.image_url;byId("frameIndex").textContent=String(f.frame_index);byId("groundTruth").textContent=f.ground_truth_state;byId("prediction").textContent=m.predicted_state;byId("probability").textContent=(m.probability*100).toFixed(2)+"%";byId("decodedRgbToDecisionLatency").textContent=m.decoded_rgb_to_decision_latency_ms.toFixed(3)+" ms";byId("inferenceLatency").textContent=m.inference_latency_ms.toFixed(3)+" ms";const d=byId("deadline");d.textContent=m.deadline_status+" ("+DATA.selected_deadline_ms.toFixed(1)+" ms)";d.className=m.deadline_status;byId("backend").textContent=r.backend;byId("runtime").textContent=r.execution_mode;seek.value=String(cursor)}}
-for(const label of ["BASELINE","OPTIMIZED"]){{byId(label).onclick=()=>{{selected=label;byId("BASELINE").classList.toggle("active",label==="BASELINE");byId("OPTIMIZED").classList.toggle("active",label==="OPTIMIZED");draw()}}}}seek.oninput=()=>{{cursor=Number(seek.value);draw()}};draw();
+const DATA={data};const LABELS=["BASELINE","OPTIMIZED"],REACTION_SCALE=75;const byId=id=>document.getElementById(id);const seek=byId("seek");let cursor=0;let playing=false;let lastTick=null;let accumulated=0;let reactionSlow=true;let reactionShown=false;let reactionTimer=[];
+seek.max=String(DATA.frames.length-1);
+const firstAlert={{}};for(const label of LABELS){{const found=DATA.frames.find(frame=>frame.measurements[label].predicted_state==="CROSSING_ALERT");firstAlert[label]=found?found.sequence_time_seconds:null}}
+function seconds(value){{return value===null?"None":value.toFixed(2)+" s"}}
+function revealPanel(prefix,label,frame){{const measurement=frame.measurements[label],isAlert=measurement.predicted_state==="CROSSING_ALERT",overlay=byId(prefix+"Overlay"),score=byId(prefix+"Probability");overlay.classList.remove("pending");overlay.classList.toggle("alert",isAlert);byId(prefix+"Decision").textContent=isAlert?"CROSSING DETECTED · ARM CPU":"CLEAR · ARM CPU MONITORING";byId(prefix+"DecisionTime").textContent=(isAlert?"Alert":"Decision")+" at t="+seconds(frame.sequence_time_seconds);score.textContent=(measurement.probability*100).toFixed(2)+"%";score.classList.toggle("alert-value",isAlert)}}
+function panel(prefix,label,frame,reaction){{const measurement=frame.measurements[label],runtime=DATA.runs[label],overlay=byId(prefix+"Overlay");byId(prefix+"Frame").src=frame.image_url;byId(prefix+"Runtime").textContent=runtime.execution_mode+" · "+runtime.precision.toUpperCase();byId(prefix+"FirstAlert").textContent=seconds(firstAlert[label]);byId(prefix+"Latency").textContent=measurement.decoded_rgb_to_decision_latency_ms.toFixed(3)+" ms";const deadline=byId(prefix+"Deadline");deadline.textContent=measurement.deadline_status;deadline.className=measurement.deadline_status;if(reaction){{overlay.classList.add("pending");overlay.classList.remove("alert");byId(prefix+"Decision").textContent="PROCESSING ON ARM CPU…";byId(prefix+"DecisionTime").textContent="Recorded latency at "+REACTION_SCALE+"x presentation scale";byId(prefix+"Probability").textContent="—";byId(prefix+"Probability").classList.remove("alert-value");reactionTimer.push(setTimeout(()=>revealPanel(prefix,label,frame),measurement.decoded_rgb_to_decision_latency_ms*REACTION_SCALE))}}else{{revealPanel(prefix,label,frame)}}}}
+function preload(){{for(let offset=1;offset<=8;offset++){{const next=DATA.frames[cursor+offset];if(next){{const image=new Image();image.src=next.image_url}}}}}}
+function draw(reaction=false){{for(const timer of reactionTimer)clearTimeout(timer);reactionTimer=[];const frame=DATA.frames[cursor];panel("baseline","BASELINE",frame,reaction);panel("optimized","OPTIMIZED",frame,reaction);byId("groundTruth").textContent=frame.ground_truth_state;byId("frameIndex").textContent="frame "+frame.frame_index;byId("clock").textContent="t="+seconds(frame.sequence_time_seconds)+" / "+seconds(DATA.frames.at(-1).sequence_time_seconds);seek.value=String(cursor);const baseline=frame.measurements.BASELINE.decoded_rgb_to_decision_latency_ms,optimized=frame.measurements.OPTIMIZED.decoded_rgb_to_decision_latency_ms,saved=baseline-optimized,ratio=baseline/optimized,same=frame.measurements.BASELINE.predicted_state===frame.measurements.OPTIMIZED.predicted_state;byId("delta").innerHTML=(same?"SAME DECISION · ":"DECISIONS DIFFER · ")+saved.toFixed(3)+" ms earlier · "+ratio.toFixed(2)+"&times; faster<small>ExecuTorch / XNNPACK response on this frame</small>";preload()}}
+function setPlaying(value){{playing=value;byId("play").textContent=playing?"❚❚ PAUSE":"▶ PLAY";lastTick=null;accumulated=0}}
+function animate(now){{if(playing){{if(lastTick!==null){{accumulated+=(now-lastTick)*Number(byId("speed").value);const frameDuration=1000/DATA.nominal_fps;const advance=Math.floor(accumulated/frameDuration);if(advance>0){{accumulated-=advance*frameDuration;const previous=DATA.frames[cursor];cursor=Math.min(cursor+advance,DATA.frames.length-1);const current=DATA.frames[cursor],firstReaction=reactionSlow&&!reactionShown&&previous.measurements.OPTIMIZED.predicted_state!=="CROSSING_ALERT"&&current.measurements.OPTIMIZED.predicted_state==="CROSSING_ALERT";if(firstReaction){{reactionShown=true;setPlaying(false);draw(true);const longest=Math.max(current.measurements.BASELINE.decoded_rgb_to_decision_latency_ms,current.measurements.OPTIMIZED.decoded_rgb_to_decision_latency_ms)*REACTION_SCALE;reactionTimer.push(setTimeout(()=>setPlaying(true),longest+900))}}else draw();if(cursor===DATA.frames.length-1)setPlaying(false)}}}}lastTick=now}}requestAnimationFrame(animate)}}
+byId("play").onclick=()=>setPlaying(!playing);byId("restart").onclick=()=>{{cursor=0;reactionShown=false;setPlaying(false);draw()}};byId("reaction").onclick=()=>{{reactionSlow=!reactionSlow;byId("reaction").classList.toggle("active",reactionSlow);byId("reaction").innerHTML=reactionSlow?"REACTION SLOW-MO · 75&times;":"REACTION SLOW-MO · OFF"}};seek.oninput=()=>{{cursor=Number(seek.value);setPlaying(false);const alert=DATA.frames[cursor].measurements.OPTIMIZED.predicted_state==="CROSSING_ALERT";draw(reactionSlow&&alert)}};draw();requestAnimationFrame(animate);
 </script></body></html>
 """
 
@@ -604,7 +620,11 @@ class _DemoHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                # Browsers cancel preloaded frames as the shared timeline advances.
+                return
 
     def do_GET(self) -> None:
         response = resolve_demo_request(self.server.payload, self.path)

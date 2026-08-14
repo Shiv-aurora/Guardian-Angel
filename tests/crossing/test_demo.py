@@ -267,12 +267,14 @@ def test_payload_is_aligned_deterministic_and_contains_recorded_toggle_evidence(
     public = payload.to_dict()
 
     assert public["evaluation_split"] == "test"
+    assert public["nominal_fps"] == 20.0
     assert public["selected_deadline_ms"] == 1.0
     assert set(public["runs"]) == {"BASELINE", "OPTIMIZED"}
     assert public["runs"]["BASELINE"]["backend"] == "torch-cpu"
     assert public["runs"]["OPTIMIZED"]["execution_mode"] == "delegated"
     assert len(public["frames"]) == 4
     frame = public["frames"][1]
+    assert frame["sequence_time_seconds"] == 0.05
     assert frame["ground_truth_state"] == "CROSSING_ALERT"
     assert frame["measurements"]["BASELINE"]["deadline_status"] == "MISSED"
     assert frame["measurements"]["OPTIMIZED"]["deadline_status"] == "MET"
@@ -280,7 +282,25 @@ def test_payload_is_aligned_deterministic_and_contains_recorded_toggle_evidence(
     assert "evidence_directory" not in public["runs"]["BASELINE"]
     assert render_demo_html(payload) == render_demo_html(payload)
     assert "BASELINE" in render_demo_html(payload)
-    assert "no live inference" in render_demo_html(payload)
+
+
+def test_demo_html_has_synchronized_playback_and_parallel_arm_runtime_panels(tmp_path):
+    manifest, split, baseline, optimized = _fixture(tmp_path)
+    payload = build_demo_payload(manifest, split, baseline, optimized, "held-out-sequence")
+
+    page = render_demo_html(payload)
+
+    assert "▶ PLAY" in page
+    assert "PyTorch eager" in page
+    assert "ExecuTorch / XNNPACK" in page
+    assert "CROSSING DETECTED · ARM CPU" in page
+    assert "First alert" in page
+    assert "REACTION SLOW-MO · 75&times;" in page
+    assert "SAME DECISION" in page
+    assert "REACTION_SCALE=75" in page
+    assert "DATA.nominal_fps" in page
+    assert 'id="baselineFrame"' in page
+    assert 'id="optimizedFrame"' in page
 
 
 def test_http_routes_serve_only_page_payload_and_declared_source_jpegs(tmp_path, monkeypatch):

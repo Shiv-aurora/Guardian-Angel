@@ -459,8 +459,12 @@ screens are rejected.
 
 The local replay is likewise evidence-only: it aligns the same held-out sequence between a
 baseline and selected candidate and serves recorded source frames, probabilities, decisions,
-stage timings, and deadline status. It performs no live inference. Submission demo assets remain
-derived from the frozen evidence:
+stage timings, and deadline status. A single play control advances synchronized PyTorch-eager and
+ExecuTorch/XNNPACK panels, marks the exact clip time of each decision and first crossing alert, and
+shows the per-frame response-time difference. The optional reaction slow-motion mode magnifies
+both recorded latencies by the same explicitly displayed 75× presentation scale so a viewer can
+see which result becomes available first; the cards continue to show the unscaled measurements.
+It performs no live inference. Submission demo assets remain derived from the frozen evidence:
 
 | Demo input/artifact | Population rule |
 |---|---|
@@ -484,8 +488,10 @@ guardian-angel crossing demo \
 ```
 
 The demo binds only to `127.0.0.1`, validates aligned receipt-gated TEST evidence with canonical
-`decoded_rgb_to_decision` timings, and performs no live inference. Add `--no-open` when a browser
-must not be launched. The post-freeze illustrative 900-frame replay has one boundary-adjacent false
+`decoded_rgb_to_decision` timings, and performs no live inference. Both panels use the same source
+frame and shared timeline; the Arm CPU runtime path, latency, and deadline status are presented in
+parallel. Add `--no-open` when a browser must not be launched. The post-freeze illustrative
+900-frame replay has one boundary-adjacent false
 alert, detects its single crossing event with zero-frame delay, and records 900/900 eager versus
 0/900 optimized
 violations at 10 ms. Ten milliseconds is a secondary experimental budget, not an automotive safety
